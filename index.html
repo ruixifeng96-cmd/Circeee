@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb">
-<title>澜江大学模拟器 · V2</title>
+<title>澜江大学模拟器 · V3</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--ink:#182230;--muted:#707c8f;--line:#e6ebf2;
   --blue:#3478f6;--blue-soft:#eaf1ff;--green:#229a6f;--orange:#e5922e;--red:#dc535b;
-  --olive:#4a6b48;--olive-soft:#edf3ec;
+  --olive:#4a6b48;--purple:#6366f1;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 
-/* 主容器：剧情流 */
+/* 主容器 */
 .shell{max-width:540px;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;box-shadow:0 0 40px rgba(0,0,0,.06)}
 .header{background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;z-index:10}
 .h-top{display:flex;justify-content:space-between;align-items:center}
@@ -80,7 +80,7 @@ button{cursor:pointer}
 .ios-dock{margin-top:16px;background:rgba(255,255,255,.22);backdrop-filter:blur(20px);border-radius:24px;padding:10px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .ios-dock .app-ico{width:46px;height:46px;font-size:21px}
 
-/* 手机内部 App 视图 */
+/* 手机内部 App */
 .phone-app{position:absolute;inset:0;background:#f5f7f4;color:var(--ink);display:none;flex-direction:column;z-index:15}
 .phone-app.show{display:flex;animation:slideIn .18s ease}
 @keyframes slideIn{from{transform:translateX(16px);opacity:0}to{transform:none;opacity:1}}
@@ -92,40 +92,46 @@ button{cursor:pointer}
 .back-btn{border:0;background:var(--blue-soft);color:var(--blue);padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700}
 .app-body{flex:1;overflow-y:auto;padding:12px;position:relative;display:flex;flex-direction:column}
 
-/* 截图 1 同款：可视化地图 */
+/* 地图样式 */
 .map-seg{background:#e9ede7;border-radius:14px;padding:3px;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:10px;flex:none}
-.map-seg button{border:0;background:transparent;padding:8px;border-radius:11px;font-size:13px;font-weight:700;color:#5d6b5b;transition:.15s}
+.map-seg button{border:0;background:transparent;padding:8px;border-radius:11px;font-size:13px;font-weight:700;color:#5d6b5b}
 .map-seg button.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .map-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;flex:none}
 .map-chips::-webkit-scrollbar{display:none}
 .m-chip{border:1px solid #dfe5dc;background:#fff;color:#556354;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600;white-space:nowrap}
 .m-chip.active{background:var(--olive);border-color:var(--olive);color:#fff}
-
-.map-canvas{flex:1;min-height:420px;border-radius:18px;position:relative;overflow:hidden;border:1px solid #d8e1d5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);background:#dce8d4}
+.map-canvas{flex:1;min-height:420px;border-radius:18px;position:relative;overflow:hidden;border:1px solid #d8e1d5;background:#dce8d4}
 .map-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .compass{position:absolute;right:10px;top:10px;width:28px;height:44px;background:rgba(255,255,255,.92);border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#334155;z-index:4;pointer-events:none}
 .compass span{color:#dc535b;font-size:12px;line-height:1}
-
 .map-pin{position:absolute;transform:translate(-50%,-50%);z-index:5;border:0;background:none;display:flex;flex-direction:column;align-items:center;transition:transform .15s,opacity .15s}
-.map-pin:active{transform:translate(-50%,-50%) scale(.94)}
 .map-pin.dim{opacity:.25;pointer-events:none}
-.pin-dot{width:14px;height:14px;border-radius:50%;background:var(--olive);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);margin-bottom:2px;position:relative}
+.pin-dot{width:14px;height:14px;border-radius:50%;background:var(--olive);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);margin-bottom:2px}
 .map-pin.current .pin-dot{background:var(--blue);box-shadow:0 0 0 5px rgba(52,120,246,.28)}
 .pin-label{background:rgba(255,255,255,.95);color:#1d281f;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:7px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.14);border:1px solid rgba(0,0,0,.06)}
 .map-pin.current .pin-label{background:var(--blue);color:#fff;border-color:var(--blue)}
-
-/* 地图底部选中卡片 */
-.map-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:12;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-radius:18px;padding:13px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);border:1px solid var(--line);display:none;animation:fadeUp .16s ease}
+.map-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:12;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-radius:18px;padding:13px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);border:1px solid var(--line);display:none}
 .map-card.show{display:block}
 
-/* 通用卡片与表单 */
+/* 通用组件 */
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
-.card h4{font-size:13px;margin-bottom:6px}
+.card.warn-card{background:#fff5f5;border-color:#ffd6d6}
+.card.dark-card{background:linear-gradient(135deg,#252b48,#3b3e6e);color:#fff;border:0}
+.card h4{font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .muted{font-size:11px;color:var(--muted)}
+.tag{font-size:10px;padding:2px 7px;border-radius:99px;font-weight:700}
+.tag.ok{background:#e7f7ef;color:var(--green)}
+.tag.warn{background:#fff3e0;color:var(--orange)}
+.tag.danger{background:#ffebee;color:var(--red)}
 .progress{height:7px;background:#eaeff5;border-radius:99px;overflow:hidden;margin-top:6px}
 .progress i{display:block;height:100%;background:var(--blue);border-radius:99px}
 .plus{color:var(--green);font-weight:700}.minus{color:var(--red);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
+.kv:last-child{border-bottom:0}
+details summary{cursor:pointer;font-size:13px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
 
 /* 弹窗 */
 .modal{position:fixed;inset:0;z-index:80;background:rgba(15,23,36,.48);display:none;align-items:flex-end;justify-content:center;padding:12px}
@@ -136,9 +142,11 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
 .field{width:100%;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:13px;background:#f9fbfe}
 .btn{border:0;background:var(--blue);color:#fff;padding:9px 14px;border-radius:11px;font-size:12px;font-weight:700}
 .btn.olive{background:var(--olive)}
+.btn.purple{background:var(--purple)}
 .btn.soft{background:var(--blue-soft);color:var(--blue)}
 .btn.red{background:#fff0f0;color:var(--red)}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
 .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,10px);z-index:99;background:#1d2738;color:#fff;padding:9px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;max-width:88%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -156,6 +164,7 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
       <span class="pill">🕒 <b id="stTime">08:03</b></span>
       <span class="pill">📍 <b id="stLoc">梅园 A 栋</b></span>
       <span class="pill" id="stMoneyPill">💰 <b id="stMoney">¥1800</b></span>
+      <span class="pill" id="stDebtPill" style="display:none">🌙 负债 <b id="stDebt">¥0</b></span>
       <span class="pill">⚡ <b id="stEnergy">85</b></span>
       <span class="pill">🌸 <b id="stCycle">第6天·安全期</b></span>
     </div>
@@ -166,8 +175,9 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
   <footer class="composer-wrap">
     <div class="quick-bar">
       <button class="q-btn phone-btn" onclick="openPhone()">📱 打开手机</button>
-      <button class="q-btn" onclick="openPhone('map')">🗺️ 快捷地图</button>
-      <button class="q-btn" onclick="quickPrompt('我观察了一下周围的环境和人物。')">👀 观察周围</button>
+      <button class="q-btn" onclick="openPhone('map')">🗺️ 地图</button>
+      <button class="q-btn" onclick="openPhone('study')">📚 教务</button>
+      <button class="q-btn" onclick="openPhone('health')">🌸 状态/私密</button>
       <button class="q-btn" onclick="sleepDay()">🌙 入睡结算</button>
     </div>
     <div class="input-row">
@@ -209,7 +219,7 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
 
           <button class="app-btn" onclick="triggerAppAI('淘饱购物','你打开了「淘饱购物」，想看看日用品、衣服或者私密小物。')"><div class="app-ico" style="background:linear-gradient(135deg,#f97316,#fb923c)">🛍️</div><span>淘饱</span></button>
           <button class="app-btn" onclick="openApp('wallet')"><div class="app-ico" style="background:linear-gradient(135deg,#10b981,#34d399)">💳</div><span>钱包</span></button>
-          <button class="app-btn" onclick="triggerAppAI('月光借贷','你点开了「月光借贷」App，屏幕上闪烁着秒批额度和高周息提示。')"><div class="app-ico" style="background:linear-gradient(135deg,#6366f1,#818cf8)">🌙</div><span>月光</span></button>
+          <button class="app-btn" onclick="openApp('loan')"><div class="app-ico" style="background:linear-gradient(135deg,#6366f1,#818cf8)">🌙</div><span>月光</span></button>
           <button class="app-btn" onclick="triggerAppAI('觅约','你犹豫着点开了「觅约」，查看同城隐秘邀约信息。')"><div class="app-ico" style="background:linear-gradient(135deg,#ec4899,#f472b6)">💗</div><span>觅约</span></button>
 
           <button class="app-btn" onclick="triggerAppAI('X 平台','你点开了「X」，刷着动态私域和私信列表。')"><div class="app-ico" style="background:#111827">𝕏</div><span>X</span></button>
@@ -255,7 +265,7 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
     <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
     <label>角色姓名</label>
     <input class="field" id="cfgName" maxlength="16">
-    <label>所属学院</label>
+    <label>所属学院（更改后将同步更新专业课表）</label>
     <select class="field" id="cfgDept">
       <option>金融与经济学院</option><option>新闻与传媒学院</option><option>外国语学院</option><option>艺术与设计学院</option><option>计算机科学学院</option>
     </select>
@@ -291,9 +301,40 @@ const CFG_KEY  = "lanjiang_api_cfg_v1";
 const DAYS = ["周一","周二","周三","周四","周五","周六","周日"];
 const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
 
-/* 坐标化地图数据（x/y 为地图百分比位置） */
+const DEPT_COURSES = {
+  "金融与经济学院": [
+    {name:"高等数学（陈景明）",day:"周一 09:00",room:"公共教学楼",score:72,absent:0},
+    {name:"微观经济学",day:"周二 10:00",room:"学院楼",score:76,absent:0},
+    {name:"大学英语",day:"周三 14:00",room:"公共教学楼",score:78,absent:0},
+    {name:"金融学导论",day:"周四 09:00",room:"学院楼",score:75,absent:0}
+  ],
+  "新闻与传媒学院": [
+    {name:"传播学概论（陈景明）",day:"周一 09:00",room:"学院楼",score:76,absent:0},
+    {name:"新闻采写基础",day:"周二 10:00",room:"公共教学楼",score:78,absent:0},
+    {name:"摄影与剪辑实务",day:"周三 14:00",room:"实验楼",score:80,absent:0},
+    {name:"大学英语",day:"周四 09:00",room:"公共教学楼",score:75,absent:0}
+  ],
+  "外国语学院": [
+    {name:"综合英语精读（陈景明）",day:"周一 09:00",room:"学院楼",score:78,absent:0},
+    {name:"英语口语与语音",day:"周二 10:00",room:"公共教学楼",score:80,absent:0},
+    {name:"第二外语入门",day:"周三 14:00",room:"学院楼",score:75,absent:0},
+    {name:"跨文化交际",day:"周四 09:00",room:"公共教学楼",score:76,absent:0}
+  ],
+  "艺术与设计学院": [
+    {name:"设计素描与色彩",day:"周一 09:00",room:"艺术中心",score:80,absent:0},
+    {name:"艺术史论（陈景明）",day:"周二 10:00",room:"学院楼",score:72,absent:0},
+    {name:"服装与审美构成",day:"周三 14:00",room:"艺术中心",score:82,absent:0},
+    {name:"大学英语",day:"周四 09:00",room:"公共教学楼",score:74,absent:0}
+  ],
+  "计算机科学学院": [
+    {name:"高等数学（陈景明）",day:"周一 09:00",room:"公共教学楼",score:70,absent:0},
+    {name:"C语言程序设计",day:"周二 10:00",room:"实验楼",score:74,absent:0},
+    {name:"离散数学",day:"周三 14:00",room:"公共教学楼",score:71,absent:0},
+    {name:"大学英语",day:"周四 09:00",room:"公共教学楼",score:76,absent:0}
+  ]
+};
+
 const PLACES = [
-  // 校内 16 点
   {name:"北门",scope:"校内",cat:"服务",x:50,y:6,mins:10,fare:0,desc:"僻静的老校门，林荫浓密、监控较少。"},
   {name:"研究生公寓",scope:"校内",cat:"生活",x:23,y:15,mins:9,fare:0,desc:"相对安静的住宿区，常能看到抱着资料的学长学姐。"},
   {name:"实验楼",scope:"校内",cat:"教学",x:74,y:16,mins:10,fare:0,desc:"机房与实验室集中，夜间天台和器材室很隐蔽。"},
@@ -310,8 +351,6 @@ const PLACES = [
   {name:"一食堂",scope:"校内",cat:"生活",x:37,y:84,mins:6,fare:0,desc:"平价家常菜窗口，学生日常干饭首选。"},
   {name:"菜鸟驿站",scope:"校内",cat:"服务",x:62,y:87,mins:7,fare:0,desc:"快递货架与校园超市，网购包裹签收点。"},
   {name:"南门",scope:"校内",cat:"服务",x:50,y:95,mins:7,fare:0,desc:"主校门紧邻商业街，夜晚常有豪车与校外人员停驻。"},
-
-  // 澜江市 10 城区
   {name:"青禾大学城",scope:"澜江市",cat:"商圈",x:24,y:18,mins:22,fare:4,desc:"高校聚集区，平价小吃、打印店与廉价日租房。"},
   {name:"高新区",scope:"澜江市",cat:"商圈",x:76,y:20,mins:40,fare:9,desc:"MCN 大厦、独立私房摄影棚与高档公寓林立。"},
   {name:"南门商业街",scope:"澜江市",cat:"商圈",x:30,y:36,mins:15,fare:2,desc:"紧邻澜大南门，奶茶店、美甲、KTV 与小餐馆。"},
@@ -324,6 +363,16 @@ const PLACES = [
   {name:"澜江火车站",scope:"澜江市",cat:"交通",x:34,y:88,mins:45,fare:10,desc:"通往外省的铁路枢纽，也是「逃离澜江」的出口。"}
 ];
 
+const defaultPrivate = () => ({
+  virgin: true,
+  firstPartner: "暂无",
+  firstContext: "暂无",
+  currentPartner: "单身",
+  counts: { oral: 0, vaginal: 0, anal: 0, unprotected: 0, creampie: 0 },
+  marks: "无",
+  healthStatus: "完全健康"
+});
+
 const defaultState = () => ({
   version: 1,
   playerName: "林晚",
@@ -333,12 +382,18 @@ const defaultState = () => ({
   year: 2026, month: 9, day: 5, weekdayIndex: 5, dayCount: 0,
   minutes: 8 * 60 + 3,
   location: "梅园 A 栋",
-  money: 1800, debt: 0, spentToday: 0,
+  money: 1800,
+  debt: 0,
+  debtDueDays: 0, // >0 剩余天数，<0 已逾期天数
+  debtCollateral: false, // 是否抵押私密照
+  spentToday: 0,
   energy: 85, mood: 75, cycleDay: 6, purity: 100,
+  courses: JSON.parse(JSON.stringify(DEPT_COURSES["新闻与传媒学院"])),
+  priv: defaultPrivate(),
   ledger: [{date:"2026/9/5", text:"9月生活费到账", amount:1800}],
   memos: ["9月7日 周一 09:00 正式开始上课", "每月5日生活费到账"],
   history: [
-    {role:"assistant", content:"2026年9月5日，初秋的阳光透过梅园 A 栋 402 宿舍的百叶窗洒进来。\n\n你刚刚办完澜江大学的入学手续，卡里躺着 1800 元生活费。点底部「🗺️ 快捷地图」或「📱 打开手机」可以打开新版可视化平面图，自由探索澜江大学与澜江市。"}
+    {role:"assistant", content:"2026年9月5日，初秋的阳光透过梅园 A 栋 402 宿舍的百叶窗洒进来。\n\n你刚刚办完澜江大学的入学手续，卡里躺着 1800 元生活费。新版已升级「月光借贷与五级财务危机」「澜大教务真实平时分」以及「健康与私密记录面板」，全部可点开手机查看。"}
   ]
 });
 
@@ -351,12 +406,23 @@ function clamp(v, min=0, max=100){ return Math.max(min, Math.min(max, Number(v)|
 function dateStr(){ return `${S.year}/${S.month}/${S.day}`; }
 function timeStr(){ let h=Math.floor(S.minutes/60)%24, m=S.minutes%60; return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`; }
 function getWeek(){ return Math.floor(S.dayCount / 7) + 1; }
+
 function getCycleInfo(){
   const d = S.cycleDay;
   if(d <= 5) return {phase:"生理期", desc:"腹痛乏力，体力上限-20%，需卫生巾/止痛药"};
-  if(d <= 11) return {phase:"卵泡安全期", desc:"精力充沛、皮肤状态佳，风险极低"};
+  if(d <= 11) return {phase:"卵泡安全期", desc:"精力充沛、皮肤状态佳（魅力+5），妊娠风险极低"};
   if(d <= 17) return {phase:"排卵危险期", desc:"荷尔蒙旺盛，无保护亲密妊娠概率极高"};
-  return {phase:"黄体安全期", desc:"相对安全，临近月末可能有经前焦虑"};
+  return {phase:"黄体安全期", desc:"相对安全，临近月末可能有轻微经前焦虑"};
+}
+
+/* 五级财务危机判定 */
+function getFinanceCrisis(){
+  if(S.debt > 0 && S.debtDueDays <= -3) return {level:5, name:"⑤ 全面崩盘", cls:"danger", desc:"月光严重逾期，催收头目强哥已盯上你，面临爆通讯录与堵门风险！"};
+  if(S.debt >= 3000 || (S.debt > 0 && S.debtDueDays < 0)) return {level:4, name:"④ 辅导员约谈", cls:"danger", desc:"大额欠款或已逾期，辅导员赵凯随时可能找你约谈。"};
+  if(S.debt > 0) return {level:3, name:"③ 账单赤字", cls:"warn", desc:`当前待还负债 ¥${S.debt}，距离还款日还有 ${S.debtDueDays} 天。`};
+  if(S.money < 50) return {level:2, name:"② 月末吃土", cls:"warn", desc:"余额跌破 50 元，长期营养不良将扣除健康与状态。"};
+  if(S.spentToday > S.dailyBudget) return {level:1, name:"① 预算预警", cls:"warn", desc:`今日已超支 ¥${S.spentToday - S.dailyBudget}，注意控制消费。`};
+  return {level:0, name:"财务健康", cls:"ok", desc:"收支平稳，暂无债务压力。"};
 }
 
 function toast(msg){
@@ -368,7 +434,14 @@ function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(
 function load(){
   try{
     const raw = localStorage.getItem(SAVE_KEY);
-    if(raw){ const d = JSON.parse(raw); if(d && d.version === 1) S = {...defaultState(), ...d}; }
+    if(raw){
+      const d = JSON.parse(raw);
+      if(d && d.version === 1){
+        S = {...defaultState(), ...d};
+        S.priv = {...defaultPrivate(), ...(d.priv || {}), counts: {...defaultPrivate().counts, ...(d.priv?.counts || {})}};
+        if(!Array.isArray(S.courses) || !S.courses.length) S.courses = JSON.parse(JSON.stringify(DEPT_COURSES[S.department] || DEPT_COURSES["新闻与传媒学院"]));
+      }
+    }
     const c = localStorage.getItem(CFG_KEY);
     if(c) CFG = {...CFG, ...JSON.parse(c)};
   }catch(e){}
@@ -391,6 +464,14 @@ function advanceDayInternal(){
   S.spentToday = 0;
   S.cycleDay = (S.cycleDay % 28) + 1;
   S.energy = clamp(S.energy + 35, 0, S.cycleDay <= 5 ? 80 : 100);
+  if(S.debt > 0){
+    S.debtDueDays--;
+    if(S.debtDueDays < 0){
+      const penalty = Math.ceil(S.debt * 0.05);
+      S.debt += penalty;
+      S.history.push({role:"system", content:`⚠️ 月光借贷已逾期 ${Math.abs(S.debtDueDays)} 天，产生滞纳金 ¥${penalty}，当前总欠款 ¥${S.debt}！`});
+    }
+  }
   if(S.day === 5){
     S.money += S.monthlyAllowance;
     addLedger(`${S.month}月生活费到账`, S.monthlyAllowance);
@@ -400,11 +481,16 @@ function advanceDayInternal(){
 
 function render(){
   const cyc = getCycleInfo();
+  const crisis = getFinanceCrisis();
   document.getElementById("topDateTag").textContent = `${S.month}月${S.day}日 ${DAYS[S.weekdayIndex]}`;
   document.getElementById("stTime").textContent = timeStr();
   document.getElementById("stLoc").textContent = S.location;
   document.getElementById("stMoney").textContent = `¥${S.money}`;
-  document.getElementById("stMoneyPill").classList.toggle("warn", S.money < 50 || S.spentToday > S.dailyBudget);
+  document.getElementById("stMoneyPill").classList.toggle("warn", crisis.level >= 1);
+  const dp = document.getElementById("stDebtPill");
+  dp.style.display = S.debt > 0 ? "inline-block" : "none";
+  dp.classList.toggle("warn", S.debt > 0);
+  document.getElementById("stDebt").textContent = `¥${S.debt}`;
   document.getElementById("stEnergy").textContent = S.energy;
   document.getElementById("stCycle").textContent = `第${S.cycleDay}天·${cyc.phase}`;
 
@@ -412,7 +498,7 @@ function render(){
   document.getElementById("iosDate").textContent = `${S.month}月${S.day}日`;
   document.getElementById("iosSub").textContent = `${DAYS[S.weekdayIndex]} · 第${getWeek()}周`;
   document.getElementById("widgetTitle").textContent = S.weekdayIndex >= 5 ? "周末无必修课，自由安排" : `${S.department} · 课表进行中`;
-  document.getElementById("widgetDesc").textContent = `当前位置：${S.location} · 今日已花 ¥${S.spentToday} ›`;
+  document.getElementById("widgetDesc").textContent = `财务状态：${crisis.name} · 今日已花 ¥${S.spentToday} ›`;
   renderStory();
 }
 function renderStory(){
@@ -425,25 +511,30 @@ function renderStory(){
 }
 function escapeHTML(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-/* AI 引擎 */
+/* AI 系统提示词（注入完整财务危机、学业与私密状态） */
 function buildSystemPrompt(){
   const cyc = getCycleInfo();
+  const crisis = getFinanceCrisis();
+  const courseSummary = S.courses.map(c => `${c.name}(平时分${c.score},缺勤${c.absent})`).join("；");
   return `你是沉浸式文字人生模拟器《澜江市·澜江大学》的主持人。本故事纯属虚构，所有角色均为年满18周岁的成年人。
 【核心规则】
 1. 统一使用细腻的第二人称「你」叙事，聚焦环境、感官、神态动作与心理活动，绝不替玩家做决定，不擅自快进跨天。
 2. 真实记账与时间推进：每次行动、消费、移动都必须真实结算。
-3. 室友团（梅园A栋402）：林知夏（自律学霸）、苏蔓（富裕时尚）、唐小果（八卦吃瓜王）。其他核心NPC：陆星河（高冷学长）、周野（体育生）、陈景明（副教授）、赵凯（辅导员）、阿Ken（摄影/MCN）、周宴礼（金主）。
+3. 室友团（梅园A栋402）：林知夏（自律学霸）、苏蔓（富裕时尚）、唐小果（八卦吃瓜王）。其他核心NPC：陆星河（高冷学长）、周野（体育生）、陈景明（副教授）、赵凯（辅导员）、阿Ken（摄影/MCN）、周宴礼（金主）、强哥（催收头目）。
 
 【当前实时状态】
 - 玩家：${S.playerName}（${S.department}，大一）
 - 时间：${S.year}年${S.month}月${S.day}日 ${DAYS[S.weekdayIndex]} ${timeStr()}（第${getWeek()}周）
 - 位置：${S.location}
-- 财务：余额 ¥${S.money}，今日已花 ¥${S.spentToday}（日预算 ¥${S.dailyBudget}），负债 ¥${S.debt}
-- 状态：体力 ${S.energy}/100，心情 ${S.mood}/100，生理周期第 ${S.cycleDay} 天（${cyc.phase}），纯真度 ${S.purity}/100
+- 财务：余额 ¥${S.money}，今日已花 ¥${S.spentToday}（日预算 ¥${S.dailyBudget}），月光负债 ¥${S.debt}（${S.debt>0 ? (S.debtDueDays>=0 ? `剩余${S.debtDueDays}天还款` : `已逾期${Math.abs(S.debtDueDays)}天`) : "无负债"}），危机等级：${crisis.name}
+- 学业：${courseSummary}
+- 身体与心理：体力 ${S.energy}/100，心情 ${S.mood}/100，生理周期第 ${S.cycleDay} 天（${cyc.phase}），纯真度 ${S.purity}/100
+- 私密档案：初始状态(${S.priv.virgin?"是":"否"})，当前关系(${S.priv.currentPartner})，痕迹(${S.priv.marks})，健康(${S.priv.healthStatus})
 
 【强制输出协议】
 每次回复正文结束后，必须在最末尾另起一行附带隐藏的 JSON 状态更新块（只写发生变化的字段，无变化填 {}）：
-<update>{"minutes":30,"money":-18,"energy":-5,"mood":3,"location":"一食堂","ledger":"一食堂晚餐"}</update>`;
+<update>{"minutes":30,"money":-18,"energy":-5,"mood":3,"location":"一食堂","ledger":"一食堂晚餐"}</update>
+可选进阶字段：purity(增减)、courseDelta({"index":0,"score":3,"absent":0})、priv({"currentPartner":"...","marks":"..."})。`;
 }
 
 async function sendUserMessage(customText){
@@ -493,14 +584,31 @@ function applyAIUpdate(jsonStr){
       if(u.money < 0) S.spentToday += Math.abs(u.money);
       addLedger(u.ledger || (u.money < 0 ? "日常消费" : "收入"), u.money);
     }
-    if(typeof u.debt === "number") S.debt = Math.max(0, S.debt + u.debt);
     if(typeof u.energy === "number") S.energy = clamp(S.energy + u.energy, 0, S.cycleDay <= 5 ? 80 : 100);
     if(typeof u.mood === "number") S.mood = clamp(S.mood + u.mood);
     if(typeof u.purity === "number") S.purity = clamp(S.purity + u.purity);
     if(typeof u.location === "string" && u.location.trim()) S.location = u.location.trim();
+    if(u.courseDelta && S.courses[u.courseDelta.index]){
+      const c = S.courses[u.courseDelta.index];
+      if(typeof u.courseDelta.score === "number") c.score = clamp(c.score + u.courseDelta.score);
+      if(typeof u.courseDelta.absent === "number") c.absent = Math.max(0, c.absent + u.courseDelta.absent);
+    }
+    if(u.priv && typeof u.priv === "object"){
+      const p = u.priv;
+      if(typeof p.virgin === "boolean") S.priv.virgin = p.virgin;
+      if(p.firstPartner) S.priv.firstPartner = p.firstPartner;
+      if(p.firstContext) S.priv.firstContext = p.firstContext;
+      if(p.currentPartner) S.priv.currentPartner = p.currentPartner;
+      if(p.marks) S.priv.marks = p.marks;
+      if(p.healthStatus) S.priv.healthStatus = p.healthStatus;
+      if(p.counts){
+        for(const k of ["oral","vaginal","anal","unprotected","creampie"]){
+          if(typeof p.counts[k] === "number") S.priv.counts[k] = Math.max(0, S.priv.counts[k] + p.counts[k]);
+        }
+      }
+    }
   }catch(e){}
 }
-function quickPrompt(text){ sendUserMessage(text); }
 
 /* 手机系统 */
 function openPhone(directApp){
@@ -518,115 +626,68 @@ function triggerAppAI(appName, promptText){
   closePhone(); toast(`已打开 ${appName}`); sendUserMessage(promptText);
 }
 
-/* 第 2 步核心：可视化平面地图 SVG */
+/* 地图 SVG 与交互 */
 function getCampusSVG(){
   return `<svg class="map-svg" viewBox="0 0 360 520" preserveAspectRatio="none">
-    <rect width="360" height="520" fill="#d9e7cf"/>
-    <!-- 校园绿地与分区 -->
-    <rect x="16" y="18" width="328" height="484" rx="14" fill="#cde0c1"/>
-    <!-- 主干道网格 -->
+    <rect width="360" height="520" fill="#d9e7cf"/><rect x="16" y="18" width="328" height="484" rx="14" fill="#cde0c1"/>
     <path d="M180 0 V520 M0 120 H360 M0 270 H360 M0 420 H360 M95 40 V480 M265 40 V480" stroke="#f6f7f2" stroke-width="11" fill="none"/>
-    <path d="M180 0 V520 M0 120 H360 M0 270 H360 M0 420 H360" stroke="#e4e8df" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
-    <!-- 中心湖泊与广场 -->
     <ellipse cx="122" cy="315" rx="28" ry="20" fill="#a8d5e5" stroke="#eef7fa" stroke-width="2"/>
-    <circle cx="180" cy="270" r="22" fill="#e8ece4" stroke="#f7f9f5" stroke-width="3"/>
-    <circle cx="180" cy="270" r="9" fill="#9bcce0"/>
-    <!-- 体育场红色跑道 -->
-    <rect x="276" y="135" width="56" height="106" rx="26" fill="#d48c70" stroke="#f7efe8" stroke-width="2.5"/>
-    <rect x="287" y="148" width="34" height="80" rx="16" fill="#82b87a"/>
-    <!-- 建筑块示意 -->
+    <circle cx="180" cy="270" r="22" fill="#e8ece4" stroke="#f7f9f5" stroke-width="3"/><circle cx="180" cy="270" r="9" fill="#9bcce0"/>
+    <rect x="276" y="135" width="56" height="106" rx="26" fill="#d48c70" stroke="#f7efe8" stroke-width="2.5"/><rect x="287" y="148" width="34" height="80" rx="16" fill="#82b87a"/>
     <g fill="#ecebe4" stroke="#c8cfc2" stroke-width="1.5">
-      <rect x="42" y="55" width="76" height="40" rx="6"/>
-      <rect x="224" y="56" width="84" height="42" rx="6"/>
-      <rect x="142" y="135" width="68" height="42" rx="6"/>
-      <rect x="34" y="155" width="66" height="48" rx="6"/>
-      <rect x="200" y="156" width="58" height="44" rx="6"/>
-      <rect x="34" y="255" width="56" height="44" rx="6"/>
-      <rect x="278" y="260" width="52" height="44" rx="6"/>
-      <rect x="44" y="362" width="88" height="40" rx="6"/>
-      <rect x="218" y="362" width="94" height="40" rx="6"/>
-      <rect x="108" y="428" width="60" height="34" rx="6"/>
+      <rect x="42" y="55" width="76" height="40" rx="6"/><rect x="224" y="56" width="84" height="42" rx="6"/>
+      <rect x="142" y="135" width="68" height="42" rx="6"/><rect x="34" y="155" width="66" height="48" rx="6"/>
+      <rect x="200" y="156" width="58" height="44" rx="6"/><rect x="34" y="255" width="56" height="44" rx="6"/>
+      <rect x="278" y="260" width="52" height="44" rx="6"/><rect x="44" y="362" width="88" height="40" rx="6"/>
+      <rect x="218" y="362" width="94" height="40" rx="6"/><rect x="108" y="428" width="60" height="34" rx="6"/>
       <rect x="196" y="432" width="64" height="34" rx="6"/>
     </g>
   </svg>`;
 }
-
 function getCitySVG(){
   return `<svg class="map-svg" viewBox="0 0 360 520" preserveAspectRatio="none">
     <rect width="360" height="520" fill="#e9ece8"/>
-    <!-- 城市绿地公园 -->
-    <ellipse cx="90" cy="110" rx="65" ry="50" fill="#d3e3cb"/>
-    <ellipse cx="280" cy="400" rx="70" ry="55" fill="#d3e3cb"/>
-    <!-- 穿城而过的澜江 -->
+    <ellipse cx="90" cy="110" rx="65" ry="50" fill="#d3e3cb"/><ellipse cx="280" cy="400" rx="70" ry="55" fill="#d3e3cb"/>
     <path d="M-20 295 Q110 245 190 278 T380 230" stroke="#9fcce0" stroke-width="38" fill="none" stroke-linecap="round"/>
     <path d="M-20 295 Q110 245 190 278 T380 230" stroke="#b7dceb" stroke-width="20" fill="none"/>
-    <!-- 城市主干道与跨江大桥 -->
     <path d="M120 0 V520 M255 0 V520 M0 175 H360 M0 375 H360" stroke="#ffffff" stroke-width="9" fill="none"/>
     <path d="M120 0 V520 M255 0 V520 M0 175 H360 M0 375 H360" stroke="#f2cf7e" stroke-width="2" fill="none"/>
   </svg>`;
 }
-
 function renderMapApp(){
   const body = document.getElementById("appBody");
   const list = PLACES.filter(p => p.scope === mapScope);
   const cats = mapScope === "校内" ? ["全部","教学","生活","运动","服务"] : ["全部","商圈","交通","休闲","服务"];
   if(!cats.includes(mapCat)) mapCat = "全部";
-
   document.getElementById("appNavRight").innerHTML = `当前位置 · <b>${S.location}</b><br>点气泡查看详情`;
-
   body.innerHTML = `
     <div class="map-seg">
       <button class="${mapScope==='校内'?'active':''}" onclick="setMapScope('校内')">校内</button>
       <button class="${mapScope==='澜江市'?'active':''}" onclick="setMapScope('澜江市')">澜江市</button>
     </div>
-    <div class="map-chips">
-      ${cats.map(c => `<button class="m-chip ${mapCat===c?'active':''}" onclick="setMapCat('${c}')">${c}</button>`).join("")}
-    </div>
+    <div class="map-chips">${cats.map(c => `<button class="m-chip ${mapCat===c?'active':''}" onclick="setMapCat('${c}')">${c}</button>`).join("")}</div>
     <div class="map-canvas" onclick="if(event.target.classList.contains('map-svg'))closeMapCard()">
       ${mapScope === "校内" ? getCampusSVG() : getCitySVG()}
       <div class="compass">北<span>↑</span></div>
-      ${list.map(p => {
-        const isCur = S.location === p.name;
-        const dim = mapCat !== "全部" && p.cat !== mapCat;
-        return `<button class="map-pin ${isCur?'current':''} ${dim?'dim':''}" style="left:${p.x}%;top:${p.y}%" onclick="selectMapPlace('${p.name}')">
-          <div class="pin-dot"></div>
-          <div class="pin-label">${p.name} ›</div>
-        </button>`;
-      }).join("")}
+      ${list.map(p => `<button class="map-pin ${S.location===p.name?'current':''} ${mapCat!=='全部'&&p.cat!==mapCat?'dim':''}" style="left:${p.x}%;top:${p.y}%" onclick="selectMapPlace('${p.name}')"><div class="pin-dot"></div><div class="pin-label">${p.name} ›</div></button>`).join("")}
       <div class="map-card" id="mapCard"></div>
-    </div>
-  `;
+    </div>`;
   if(selectedPlace && selectedPlace.scope === mapScope) showMapCard(selectedPlace);
 }
-
 function setMapScope(sc){ mapScope = sc; mapCat = "全部"; selectedPlace = null; renderMapApp(); }
 function setMapCat(c){ mapCat = c; selectedPlace = null; renderMapApp(); }
-function selectMapPlace(name){
-  const p = PLACES.find(x => x.name === name);
-  if(!p) return;
-  selectedPlace = p;
-  showMapCard(p);
-}
+function selectMapPlace(name){ const p = PLACES.find(x => x.name === name); if(p){ selectedPlace = p; showMapCard(p); } }
 function showMapCard(p){
-  const card = document.getElementById("mapCard");
-  if(!card) return;
+  const card = document.getElementById("mapCard"); if(!card) return;
   const isCur = S.location === p.name;
-  card.innerHTML = `
-    <div class="row">
-      <div><b style="font-size:14px">${p.name}</b> <span class="muted">${p.cat} · 约${p.mins}分钟 · ${p.fare?'车费 ¥'+p.fare:'步行免费'}</span></div>
-      <button class="back-btn" style="background:#f1f5f9;color:#64748b" onclick="closeMapCard()">✕</button>
-    </div>
+  card.innerHTML = `<div class="row"><div><b style="font-size:14px">${p.name}</b> <span class="muted">${p.cat} · 约${p.mins}分钟 · ${p.fare?'车费 ¥'+p.fare:'步行免费'}</span></div><button class="back-btn" style="background:#f1f5f9;color:#64748b" onclick="closeMapCard()">✕</button></div>
     <p class="muted" style="margin:6px 0 10px;line-height:1.45">${p.desc}</p>
-    <button class="btn olive" style="width:100%" ${isCur?'disabled':''} onclick="travelTo('${p.name}')">${isCur ? '当前已在此处' : `立即前往（${p.mins}分钟${p.fare?' / ¥'+p.fare:''}）`}</button>
-  `;
+    <button class="btn olive" style="width:100%" ${isCur?'disabled':''} onclick="travelTo('${p.name}')">${isCur ? '当前已在此处' : `立即前往（${p.mins}分钟${p.fare?' / ¥'+p.fare:''}）`}</button>`;
   card.classList.add("show");
 }
-function closeMapCard(){
-  selectedPlace = null;
-  const card = document.getElementById("mapCard");
-  if(card) card.classList.remove("show");
-}
+function closeMapCard(){ selectedPlace = null; const c = document.getElementById("mapCard"); if(c) c.classList.remove("show"); }
 
+/* 第 3 步核心 App 渲染 */
 function openApp(type){
   const app = document.getElementById("phoneApp");
   const title = document.getElementById("appTitle");
@@ -637,70 +698,157 @@ function openApp(type){
   document.getElementById("phoneCloseBtn").style.display = "none";
 
   if(type === "map"){
-    title.textContent = "地图";
-    selectedPlace = null;
-    renderMapApp();
+    title.textContent = "地图"; selectedPlace = null; renderMapApp();
   } else if(type === "wallet"){
     title.textContent = "钱包与每日记账";
+    const crisis = getFinanceCrisis();
     const over = S.spentToday > S.dailyBudget;
     const pct = clamp((S.spentToday / Math.max(1, S.dailyBudget)) * 100);
     body.innerHTML = `
+      <div class="card ${crisis.level>=2?'warn-card':''}">
+        <h4>财务风险评估 <span class="tag ${crisis.cls}">${crisis.name}</span></h4>
+        <p class="muted">${crisis.desc}</p>
+      </div>
       <div class="card">
-        <div class="row"><span class="muted">可用余额</span><b style="font-size:22px">¥${S.money}</b></div>
-        <div class="row" style="margin-top:6px"><span class="muted">待还负债：¥${S.debt}</span><span class="muted">月生活费：¥${S.monthlyAllowance}</span></div>
+        <div class="row"><span class="muted">可用余额</span><b style="font-size:24px">¥${S.money}</b></div>
+        <div class="row" style="margin-top:6px"><span class="muted">待还负债：<b class="${S.debt>0?'minus':''}">¥${S.debt}</b></span><span class="muted">月生活费：¥${S.monthlyAllowance}</span></div>
       </div>
       <div class="card">
         <div class="row"><b>今日支出 ¥${S.spentToday}</b><span class="${over?'minus':'muted'}">${over ? `超支 ¥${S.spentToday - S.dailyBudget}` : `预算 ¥${S.dailyBudget}`}</span></div>
         <div class="progress"><i style="width:${pct}%;background:${over?'var(--red)':'var(--green)'}"></i></div>
       </div>
-      <div class="card"><h4>收支明细</h4>${S.ledger.slice(0,20).map(x=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line);font-size:12px"><span>${x.date} · ${escapeHTML(x.text)}</span><b class="${x.amount>=0?'plus':'minus'}">${x.amount>=0?'+':'-'}¥${Math.abs(x.amount)}</b></div>`).join("")}</div>`;
+      <div class="card"><h4>收支明细</h4>${S.ledger.slice(0,20).map(x=>`<div class="kv"><span>${x.date} · ${escapeHTML(x.text)}</span><b class="${x.amount>=0?'plus':'minus'}">${x.amount>=0?'+':'-'}¥${Math.abs(x.amount)}</b></div>`).join("")}</div>`;
+  } else if(type === "loan"){
+    title.textContent = "月光借贷";
+    body.innerHTML = `
+      <div class="card dark-card">
+        <small style="opacity:.8">当前待还总额（含高额周息）</small>
+        <div style="font-size:28px;font-weight:800;margin:6px 0">¥${S.debt}</div>
+        <div style="font-size:11px;opacity:.85">${S.debt > 0 ? (S.debtDueDays >= 0 ? `距离还款日还有 ${S.debtDueDays} 天` : `⚠️ 已逾期 ${Math.abs(S.debtDueDays)} 天，每日滚利 5%`) : "暂无借款 · 秒批额度 ¥500 ~ ¥5000"}</div>
+      </div>
+      <div class="card">
+        <h4>极速借款（7天期 · 周息 20%）</h4>
+        <p class="muted" style="margin-bottom:10px">借款即时到账余额，逾期将触发催收与校园通讯录警告。¥3000 及以上需额外抵押私密照。</p>
+        <div class="grid2">
+          <button class="btn soft" onclick="takeLoan(500,false)">借 ¥500<br><small>应还 ¥600</small></button>
+          <button class="btn soft" onclick="takeLoan(1000,false)">借 ¥1000<br><small>应还 ¥1200</small></button>
+          <button class="btn purple" onclick="takeLoan(3000,true)">借 ¥3000（需抵押）<br><small>应还 ¥3600</small></button>
+          <button class="btn purple" onclick="takeLoan(5000,true)">借 ¥5000（需抵押）<br><small>应还 ¥6000</small></button>
+        </div>
+      </div>
+      ${S.debt > 0 ? `<div class="card"><h4>主动还款</h4><div class="btn-row"><button class="btn" onclick="repayLoan(500)">还 ¥500</button><button class="btn olive" onclick="repayLoan(S.debt)">一次性结清 ¥${S.debt}</button></div></div>` : ""}`;
   } else if(type === "study"){
     title.textContent = "澜大教务系统";
+    const avg = Math.round(S.courses.reduce((a,b)=>a+b.score,0) / Math.max(1, S.courses.length));
+    const failCount = S.courses.filter(c => c.score < 60).length;
     body.innerHTML = `
-      <div class="card"><h4>${S.department} · 大一上学期</h4><p class="muted">60分为及格线（平时分40% + 期末60%）。挂科将无缘奖学金。</p></div>
-      <div class="card"><h4>本周课表</h4><p style="font-size:12px;line-height:2">周一 09:00 大学英语（公共教学楼）<br>周二 10:00 专业导论（学院楼）<br>周三 14:00 高等数学（公共教学楼）<br>周四 09:00 专业核心课（实验楼）<br>周五 14:00 体育与健康（体育场）</p></div>`;
+      <div class="card ${failCount>0?'warn-card':''}">
+        <h4>${S.department} · 大一上 <span class="tag ${failCount>0?'danger':(avg>=85?'ok':'warn')}">${failCount>0?`${failCount}科挂科预警`:`均分 ${avg}`}</span></h4>
+        <p class="muted">总评 = 平时分(40%) + 期末(60%)。低于 60 分即挂科，无缘国家奖学金。</p>
+      </div>
+      ${S.courses.map((c, idx) => `
+        <div class="card">
+          <h4>${c.name} <span class="tag ${c.score<60?'danger':(c.score>=80?'ok':'warn')}">平时分 ${c.score}</span></h4>
+          <div class="muted">${c.day} · ${c.room} · 缺勤 ${c.absent} 次</div>
+          <div class="progress"><i style="width:${c.score}%;background:${c.score<60?'var(--red)':'var(--blue)'}"></i></div>
+          <div class="btn-row">
+            <button class="btn soft" onclick="attendCourse(${idx})">去上课/复习（+4平时分）</button>
+          </div>
+        </div>`).join("")}`;
   } else if(type === "health"){
     const cyc = getCycleInfo();
-    title.textContent = "健康与私密面板";
+    const p = S.priv;
+    title.textContent = "健康与私密档案";
     body.innerHTML = `
-      <div class="card"><h4>🌸 生理周期：第 ${S.cycleDay} / 28 天</h4><p style="font-size:13px;font-weight:700;color:var(--blue);margin:4px 0">${cyc.phase}</p><p class="muted">${cyc.desc}</p></div>
-      <div class="card"><h4>⚖️ 心理天平</h4><div class="row"><span class="muted">纯真度 ${S.purity}%</span><span class="muted">沉沦度 ${100-S.purity}%</span></div><div class="progress"><i style="width:${S.purity}%"></i></div></div>`;
+      <div class="card">
+        <h4>🌸 生理周期：第 ${S.cycleDay} / 28 天 <span class="tag ${S.cycleDay>=12&&S.cycleDay<=17?'danger':(S.cycleDay<=5?'warn':'ok')}">${cyc.phase}</span></h4>
+        <p class="muted">${cyc.desc}</p>
+      </div>
+      <div class="card">
+        <h4>⚖️ 心理天平</h4>
+        <div class="row"><span class="muted">纯真度 ${S.purity}%</span><span class="muted">沉沦度 ${100-S.purity}%</span></div>
+        <div class="progress"><i style="width:${S.purity}%;background:linear-gradient(90deg,#3478f6,#ec4899)"></i></div>
+      </div>
+      <div class="card">
+        <details open>
+          <summary>🔒 私密记录面板（点击折叠/展开） <span>▾</span></summary>
+          <div style="margin-top:10px">
+            <div class="kv"><span class="muted">初始状态</span><b>${p.virgin ? "是（白纸）" : "否"}</b></div>
+            <div class="kv"><span class="muted">初次对象</span><b>${escapeHTML(p.firstPartner)}</b></div>
+            <div class="kv"><span class="muted">初次情境</span><b>${escapeHTML(p.firstContext)}</b></div>
+            <div class="kv"><span class="muted">当前明确关系</span><b>${escapeHTML(p.currentPartner)}</b></div>
+            <div class="kv"><span class="muted">特殊痕迹</span><b>${escapeHTML(p.marks)}</b></div>
+            <div class="kv"><span class="muted">当前健康</span><b class="${p.healthStatus==='完全健康'?'plus':'minus'}">${escapeHTML(p.healthStatus)}</b></div>
+            <div class="kv"><span class="muted">分类累计次数</span><b>口:${p.counts.oral} / 阴:${p.counts.vaginal} / 肛:${p.counts.anal} / 无套:${p.counts.unprotected} / 内射:${p.counts.creampie}</b></div>
+          </div>
+        </details>
+      </div>`;
   } else if(type === "memo"){
     title.textContent = "备忘录";
-    body.innerHTML = `<div class="card">${S.memos.map(m=>`<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px">• ${escapeHTML(m)}</div>`).join("")}</div>`;
+    body.innerHTML = `<div class="card">${S.memos.map(m=>`<div class="kv"><span>• ${escapeHTML(m)}</span></div>`).join("")}</div>`;
   }
   app.classList.add("show");
 }
 
+/* 借款、还款、上课动作 */
+function takeLoan(amount, collateral){
+  if(collateral && !confirm(`借款 ¥${amount} 需要上传个人私密抵押照，逾期后果严重。确定借款吗？`)) return;
+  const totalRepay = Math.round(amount * 1.2);
+  S.money += amount;
+  S.debt += totalRepay;
+  S.debtDueDays = S.debtDueDays > 0 ? Math.min(S.debtDueDays, 7) : 7;
+  if(collateral) S.debtCollateral = true;
+  addLedger(`月光借贷放款（应还¥${totalRepay}）`, amount);
+  save(); render(); openApp("loan");
+  toast(`已到账 ¥${amount}，当前总负债 ¥${S.debt}`);
+}
+function repayLoan(amount){
+  const pay = Math.min(amount, S.debt);
+  if(S.money < pay){ toast("余额不足，无法还款"); return; }
+  S.money -= pay; S.debt -= pay;
+  if(S.debt === 0){ S.debtDueDays = 0; S.debtCollateral = false; }
+  addLedger("月光借贷还款", -pay);
+  save(); render(); openApp("loan");
+  toast(S.debt === 0 ? "负债已全部结清！" : `已还款 ¥${pay}`);
+}
+function attendCourse(idx){
+  const c = S.courses[idx]; if(!c) return;
+  if(S.energy < 12){ toast("体力不足，先休息一下吧"); return; }
+  c.score = clamp(c.score + 4);
+  S.energy = clamp(S.energy - 12);
+  addMinutes(90);
+  S.location = c.room;
+  closeApp(); closePhone(); save(); render();
+  sendUserMessage(`我前往${c.room}认真上了《${c.name}》，并完成了课堂作业。`);
+}
+
 function travelTo(name){
-  const p = PLACES.find(x => x.name === name);
-  if(!p) return;
+  const p = PLACES.find(x => x.name === name); if(!p) return;
   if(S.location === p.name){ toast("你已经在这里了"); return; }
   if(S.money < p.fare){ toast("余额不足，无法支付路费"); return; }
   if(p.fare){ S.money -= p.fare; S.spentToday += p.fare; addLedger(`前往${p.name}交通费`, -p.fare); }
-  addMinutes(p.mins);
-  S.location = p.name;
-  closeApp(); closePhone();
-  save(); render();
+  addMinutes(p.mins); S.location = p.name;
+  closeApp(); closePhone(); save(); render();
   sendUserMessage(`我花了${p.mins}分钟${p.fare?`、车费¥${p.fare}`:""}来到了「${p.name}」。`);
 }
 
 /* 睡前结算 */
 function sleepDay(){
   const over = S.spentToday > S.dailyBudget;
+  const crisis = getFinanceCrisis();
   const nextCycle = (S.cycleDay % 28) + 1;
   document.getElementById("sleepBody").innerHTML = `
     <div>📅 日期：<b>${S.month}月${S.day}日（${DAYS[S.weekdayIndex]}）</b></div>
     <div>💸 今日支出：<b>¥${S.spentToday}</b> ${over ? '<span class="minus">（已超预算）</span>' : '<span class="plus">（预算内）</span>'}</div>
-    <div>💰 当前余额：<b>¥${S.money}</b>${S.money < 50 ? ' <span class="minus">⚠️ 余额告急</span>' : ''}</div>
+    <div>💰 当前余额：<b>¥${S.money}</b> · 负债：<b>¥${S.debt}</b></div>
+    <div>⚠️ 财务评级：<b>${crisis.name}</b></div>
     <div>🌸 明日生理周期：将进入第 <b>${nextCycle}</b> 天</div>`;
   document.getElementById("sleepModal").classList.add("show");
 }
 function confirmSleep(){
   closeModal("sleepModal");
   advanceDayInternal();
-  S.minutes = 8 * 60;
-  S.location = "梅园 A 栋";
+  S.minutes = 8 * 60; S.location = "梅园 A 栋";
   S.history.push({role:"system", content:`☀️ 新的一天开始了：${S.month}月${S.day}日 ${DAYS[S.weekdayIndex]} 08:00，体力已恢复至 ${S.energy}。`});
   save(); render(); toast(`已进入 ${S.month}月${S.day}日`);
 }
@@ -723,7 +871,11 @@ function saveSettings(){
   CFG.model   = document.getElementById("cfgModel").value.trim() || "deepseek-chat";
   localStorage.setItem(CFG_KEY, JSON.stringify(CFG));
   S.playerName = document.getElementById("cfgName").value.trim() || "林晚";
-  S.department = document.getElementById("cfgDept").value;
+  const newDept = document.getElementById("cfgDept").value;
+  if(newDept !== S.department){
+    S.department = newDept;
+    S.courses = JSON.parse(JSON.stringify(DEPT_COURSES[newDept] || DEPT_COURSES["新闻与传媒学院"]));
+  }
   S.monthlyAllowance = clamp(document.getElementById("cfgAllow").value, 500, 20000);
   S.dailyBudget = clamp(document.getElementById("cfgBudget").value, 20, 5000);
   save(); render(); closeModal("settingsModal"); toast("配置已保存");
