@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb">
-<title>澜江大学模拟器 · V1</title>
+<title>澜江大学模拟器 · V2</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--ink:#182230;--muted:#707c8f;--line:#e6ebf2;
   --blue:#3478f6;--blue-soft:#eaf1ff;--green:#229a6f;--orange:#e5922e;--red:#dc535b;
-  --shadow:0 10px 30px rgba(24,34,48,.08);
+  --olive:#4a6b48;--olive-soft:#edf3ec;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
@@ -22,7 +22,6 @@ button{cursor:pointer}
 .h-top{display:flex;justify-content:space-between;align-items:center}
 .h-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px}
 .h-tag{font-size:10px;padding:2px 7px;border-radius:99px;background:var(--blue-soft);color:var(--blue);font-weight:700}
-.h-btns{display:flex;gap:6px}
 .icon-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:5px 9px;font-size:12px;font-weight:600}
 .status-bar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
 .status-bar::-webkit-scrollbar{display:none}
@@ -55,17 +54,18 @@ button{cursor:pointer}
 .send-btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* iOS 拟真手机覆盖层 */
-.phone-overlay{position:fixed;inset:0;z-index:50;background:rgba(15,23,36,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:12px}
+.phone-overlay{position:fixed;inset:0;z-index:50;background:rgba(15,23,36,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:10px}
 .phone-overlay.show{display:flex;animation:fadeIn .18s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.phone-frame{width:min(390px,100%);height:min(780px,94dvh);border-radius:42px;background:#111;padding:9px;box-shadow:0 24px 70px rgba(0,0,0,.45);display:flex;flex-direction:column;position:relative}
+.phone-frame{width:min(395px,100%);height:min(800px,95dvh);border-radius:42px;background:#111;padding:9px;box-shadow:0 24px 70px rgba(0,0,0,.45);display:flex;flex-direction:column;position:relative}
 .phone-screen{flex:1;border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:linear-gradient(165deg,#4f6578 0%,#5f6e80 42%,#6f758b 78%,#7c7991 100%);color:#fff}
-.ios-status{padding:12px 22px 6px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;position:relative;z-index:5}
+.ios-status{padding:11px 22px 6px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;position:relative;z-index:25;pointer-events:none}
+.ios-status.dark{color:#182230}
 .notch{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:92px;height:24px;background:#0e1116;border-radius:99px}
-.phone-close{position:absolute;right:14px;top:44px;z-index:20;border:0;background:rgba(0,0,0,.28);color:#fff;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:700;backdrop-filter:blur(8px)}
+.phone-close{position:absolute;right:14px;top:42px;z-index:20;border:0;background:rgba(0,0,0,.28);color:#fff;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:700;backdrop-filter:blur(8px)}
 
 /* 手机桌面 */
-.phone-home{flex:1;display:flex;flex-direction:column;padding:10px 18px 16px;overflow-y:auto}
+.phone-home{flex:1;display:flex;flex-direction:column;padding:8px 18px 16px;overflow-y:auto}
 .ios-date-box{text-align:center;margin:10px 0 14px}
 .ios-date{font-size:34px;font-weight:700;letter-spacing:.5px}
 .ios-sub{font-size:12px;opacity:.85;margin-top:2px}
@@ -81,25 +81,53 @@ button{cursor:pointer}
 .ios-dock .app-ico{width:46px;height:46px;font-size:21px}
 
 /* 手机内部 App 视图 */
-.phone-app{position:absolute;inset:0;background:#f5f7fb;color:var(--ink);display:none;flex-direction:column;z-index:15}
+.phone-app{position:absolute;inset:0;background:#f5f7f4;color:var(--ink);display:none;flex-direction:column;z-index:15}
 .phone-app.show{display:flex;animation:slideIn .18s ease}
 @keyframes slideIn{from{transform:translateX(16px);opacity:0}to{transform:none;opacity:1}}
-.app-nav{padding:44px 14px 10px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.app-nav b{font-size:15px}
-.back-btn{border:0;background:var(--blue-soft);color:var(--blue);padding:6px 11px;border-radius:10px;font-size:12px;font-weight:700}
-.app-body{flex:1;overflow-y:auto;padding:12px}
+.app-nav{padding:42px 14px 10px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app-nav-left{display:flex;align-items:center;gap:8px}
+.app-nav b{font-size:16px}
+.app-nav-right{text-align:right;font-size:11px;color:var(--muted);line-height:1.35}
+.app-nav-right b{font-size:11px;color:var(--ink)}
+.back-btn{border:0;background:var(--blue-soft);color:var(--blue);padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700}
+.app-body{flex:1;overflow-y:auto;padding:12px;position:relative;display:flex;flex-direction:column}
+
+/* 截图 1 同款：可视化地图 */
+.map-seg{background:#e9ede7;border-radius:14px;padding:3px;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:10px;flex:none}
+.map-seg button{border:0;background:transparent;padding:8px;border-radius:11px;font-size:13px;font-weight:700;color:#5d6b5b;transition:.15s}
+.map-seg button.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.map-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;flex:none}
+.map-chips::-webkit-scrollbar{display:none}
+.m-chip{border:1px solid #dfe5dc;background:#fff;color:#556354;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.m-chip.active{background:var(--olive);border-color:var(--olive);color:#fff}
+
+.map-canvas{flex:1;min-height:420px;border-radius:18px;position:relative;overflow:hidden;border:1px solid #d8e1d5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);background:#dce8d4}
+.map-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.compass{position:absolute;right:10px;top:10px;width:28px;height:44px;background:rgba(255,255,255,.92);border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#334155;z-index:4;pointer-events:none}
+.compass span{color:#dc535b;font-size:12px;line-height:1}
+
+.map-pin{position:absolute;transform:translate(-50%,-50%);z-index:5;border:0;background:none;display:flex;flex-direction:column;align-items:center;transition:transform .15s,opacity .15s}
+.map-pin:active{transform:translate(-50%,-50%) scale(.94)}
+.map-pin.dim{opacity:.25;pointer-events:none}
+.pin-dot{width:14px;height:14px;border-radius:50%;background:var(--olive);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);margin-bottom:2px;position:relative}
+.map-pin.current .pin-dot{background:var(--blue);box-shadow:0 0 0 5px rgba(52,120,246,.28)}
+.pin-label{background:rgba(255,255,255,.95);color:#1d281f;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:7px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.14);border:1px solid rgba(0,0,0,.06)}
+.map-pin.current .pin-label{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* 地图底部选中卡片 */
+.map-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:12;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-radius:18px;padding:13px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);border:1px solid var(--line);display:none;animation:fadeUp .16s ease}
+.map-card.show{display:block}
+
+/* 通用卡片与表单 */
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
 .card h4{font-size:13px;margin-bottom:6px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .muted{font-size:11px;color:var(--muted)}
 .progress{height:7px;background:#eaeff5;border-radius:99px;overflow:hidden;margin-top:6px}
 .progress i{display:block;height:100%;background:var(--blue);border-radius:99px}
-.list-btn{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:13px;padding:11px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
-.list-btn b{font-size:13px;display:block}
-.list-btn small{font-size:11px;color:var(--muted)}
 .plus{color:var(--green);font-weight:700}.minus{color:var(--red);font-weight:700}
 
-/* 弹窗（设置 / 结算） */
+/* 弹窗 */
 .modal{position:fixed;inset:0;z-index:80;background:rgba(15,23,36,.48);display:none;align-items:flex-end;justify-content:center;padding:12px}
 .modal.show{display:flex}
 .sheet{width:min(520px,100%);background:#fff;border-radius:24px;padding:18px;max-height:86dvh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.22)}
@@ -107,6 +135,7 @@ button{cursor:pointer}
 label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4px}
 .field{width:100%;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:13px;background:#f9fbfe}
 .btn{border:0;background:var(--blue);color:#fff;padding:9px 14px;border-radius:11px;font-size:12px;font-weight:700}
+.btn.olive{background:var(--olive)}
 .btn.soft{background:var(--blue-soft);color:var(--blue)}
 .btn.red{background:#fff0f0;color:var(--red)}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -118,13 +147,10 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
 <body>
 
 <div class="shell">
-  <!-- 顶部状态栏 -->
   <header class="header">
     <div class="h-top">
       <div class="h-title">澜江大学 <span class="h-tag" id="topDateTag">9月5日 周六</span></div>
-      <div class="h-btns">
-        <button class="icon-btn" onclick="openSettings()">⚙️ 设置/API</button>
-      </div>
+      <button class="icon-btn" onclick="openSettings()">⚙️ 设置/API</button>
     </div>
     <div class="status-bar">
       <span class="pill">🕒 <b id="stTime">08:03</b></span>
@@ -135,15 +161,13 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
     </div>
   </header>
 
-  <!-- 主剧情区 -->
   <main class="story" id="storyLog"></main>
 
-  <!-- 底部快捷操作与输入框 -->
   <footer class="composer-wrap">
     <div class="quick-bar">
       <button class="q-btn phone-btn" onclick="openPhone()">📱 打开手机</button>
-      <button class="q-btn" onclick="quickPrompt('我观察了一下宿舍和周围的环境，看看室友们在做什么。')">👀 观察周围</button>
-      <button class="q-btn" onclick="quickPrompt('我想去一食堂吃顿饭。')">🍱 去吃饭</button>
+      <button class="q-btn" onclick="openPhone('map')">🗺️ 快捷地图</button>
+      <button class="q-btn" onclick="quickPrompt('我观察了一下周围的环境和人物。')">👀 观察周围</button>
       <button class="q-btn" onclick="sleepDay()">🌙 入睡结算</button>
     </div>
     <div class="input-row">
@@ -157,12 +181,12 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
 <div class="phone-overlay" id="phoneOverlay" onclick="if(event.target===this)closePhone()">
   <div class="phone-frame">
     <div class="phone-screen">
-      <div class="ios-status">
+      <div class="ios-status" id="iosStatusBar">
         <span id="iosClock">08:03</span>
         <div class="notch"></div>
         <span>5G 🔋</span>
       </div>
-      <button class="phone-close" onclick="closePhone()">收起手机</button>
+      <button class="phone-close" id="phoneCloseBtn" onclick="closePhone()">收起手机</button>
 
       <!-- 手机桌面 -->
       <div class="phone-home" id="phoneHome">
@@ -205,9 +229,11 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
       <!-- 手机内部 App 窗口 -->
       <div class="phone-app" id="phoneApp">
         <div class="app-nav">
-          <button class="back-btn" onclick="closeApp()">‹ 桌面</button>
-          <b id="appTitle">应用</b>
-          <span style="width:48px"></span>
+          <div class="app-nav-left">
+            <button class="back-btn" onclick="closeApp()">‹ 桌面</button>
+            <b id="appTitle">应用</b>
+          </div>
+          <div class="app-nav-right" id="appNavRight"></div>
         </div>
         <div class="app-body" id="appBody"></div>
       </div>
@@ -219,31 +245,24 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
 <div class="modal" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
   <div class="sheet">
     <div class="row"><h3>⚙️ AI 接口与角色设置</h3><button class="back-btn" onclick="closeModal('settingsModal')">关闭</button></div>
-    <p class="muted" style="margin-top:4px">配置保存在当前浏览器本地，支持任意 OpenAI 兼容接口（如 DeepSeek、中转站等）。</p>
-
+    <p class="muted" style="margin-top:4px">配置保存在当前浏览器本地，支持任意 OpenAI 兼容接口。</p>
     <label>API Base URL（末尾不加 /chat/completions）</label>
     <input class="field" id="cfgBaseUrl" placeholder="例如 https://api.deepseek.com/v1">
     <label>API Key</label>
     <input class="field" id="cfgApiKey" type="password" placeholder="sk-...">
     <label>模型名称（Model）</label>
     <input class="field" id="cfgModel" placeholder="例如 deepseek-chat / gpt-4o-mini">
-
     <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
     <label>角色姓名</label>
     <input class="field" id="cfgName" maxlength="16">
     <label>所属学院</label>
     <select class="field" id="cfgDept">
-      <option>金融与经济学院</option>
-      <option>新闻与传媒学院</option>
-      <option>外国语学院</option>
-      <option>艺术与设计学院</option>
-      <option>计算机科学学院</option>
+      <option>金融与经济学院</option><option>新闻与传媒学院</option><option>外国语学院</option><option>艺术与设计学院</option><option>计算机科学学院</option>
     </select>
     <div class="row">
       <div style="flex:1"><label>每月生活费（元）</label><input class="field" id="cfgAllow" type="number"></div>
       <div style="flex:1"><label>每日预算（元）</label><input class="field" id="cfgBudget" type="number"></div>
     </div>
-
     <div class="btn-row">
       <button class="btn" onclick="saveSettings()">保存配置</button>
       <button class="btn soft" onclick="exportSave()">导出存档</button>
@@ -272,27 +291,37 @@ const CFG_KEY  = "lanjiang_api_cfg_v1";
 const DAYS = ["周一","周二","周三","周四","周五","周六","周日"];
 const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
 
+/* 坐标化地图数据（x/y 为地图百分比位置） */
 const PLACES = [
-  {name:"梅园 A 栋",scope:"校内",mins:5,fare:0,emoji:"🏠"},
-  {name:"一食堂",scope:"校内",mins:6,fare:0,emoji:"🍱"},
-  {name:"二食堂",scope:"校内",mins:8,fare:0,emoji:"🍜"},
-  {name:"图书馆",scope:"校内",mins:9,fare:0,emoji:"📖"},
-  {name:"公共教学楼",scope:"校内",mins:7,fare:0,emoji:"🏫"},
-  {name:"学院楼",scope:"校内",mins:8,fare:0,emoji:"📚"},
-  {name:"实验楼",scope:"校内",mins:10,fare:0,emoji:"💻"},
-  {name:"菜鸟驿站",scope:"校内",mins:7,fare:0,emoji:"📦"},
-  {name:"体育场",scope:"校内",mins:10,fare:0,emoji:"🏃"},
-  {name:"校医院",scope:"校内",mins:9,fare:0,emoji:"🏥"},
-  {name:"南门",scope:"校内",mins:7,fare:0,emoji:"🚪"},
-  {name:"南门商业街",scope:"校外",mins:18,fare:3,emoji:"🧋"},
-  {name:"青禾大学城",scope:"校外",mins:25,fare:4,emoji:"🎓"},
-  {name:"市中心",scope:"校外",mins:38,fare:8,emoji:"🏙️"},
-  {name:"沿江夜市",scope:"校外",mins:32,fare:6,emoji:"🌃"},
-  {name:"高新区",scope:"校外",mins:42,fare:9,emoji:"🏢"},
-  {name:"老城区",scope:"校外",mins:30,fare:5,emoji:"🏘️"},
-  {name:"市立医院",scope:"校外",mins:35,fare:7,emoji:"🏥"},
-  {name:"高端娱乐区",scope:"校外",mins:45,fare:25,emoji:"🥂"},
-  {name:"澜江火车站",scope:"校外",mins:45,fare:10,emoji:"🚄"}
+  // 校内 16 点
+  {name:"北门",scope:"校内",cat:"服务",x:50,y:6,mins:10,fare:0,desc:"僻静的老校门，林荫浓密、监控较少。"},
+  {name:"研究生公寓",scope:"校内",cat:"生活",x:23,y:15,mins:9,fare:0,desc:"相对安静的住宿区，常能看到抱着资料的学长学姐。"},
+  {name:"实验楼",scope:"校内",cat:"教学",x:74,y:16,mins:10,fare:0,desc:"机房与实验室集中，夜间天台和器材室很隐蔽。"},
+  {name:"图书馆",scope:"校内",cat:"教学",x:47,y:28,mins:8,fare:0,desc:"采光明亮的阅览区，期末周一座难求。"},
+  {name:"学院楼",scope:"校内",cat:"教学",x:22,y:35,mins:8,fare:0,desc:"各院系教授与辅导员办公室所在地。"},
+  {name:"公共教学楼",scope:"校内",cat:"教学",x:63,y:34,mins:7,fare:0,desc:"高数、英语等大课的主战场，走廊人声鼎沸。"},
+  {name:"体育场",scope:"校内",cat:"运动",x:82,y:35,mins:10,fare:0,desc:"标准跑道、看台与室外篮球场，傍晚常有校队训练。"},
+  {name:"学生活动中心",scope:"校内",cat:"生活",x:47,y:46,mins:8,fare:0,desc:"社团招新、排练与校园晚会举办地。"},
+  {name:"艺术中心",scope:"校内",cat:"教学",x:20,y:54,mins:11,fare:0,desc:"画室、琴房与展厅相连，充满文艺气息。"},
+  {name:"体育馆",scope:"校内",cat:"运动",x:81,y:53,mins:10,fare:0,desc:"室内游泳馆、羽毛球场与健身房。"},
+  {name:"校医院",scope:"校内",cat:"服务",x:61,y:58,mins:9,fare:0,desc:"校内基础门诊与开药点，可处理感冒腹痛。"},
+  {name:"男生宿舍松园",scope:"校内",cat:"生活",x:25,y:74,mins:8,fare:0,desc:"男生宿舍片区，楼下常停满外卖电动车。"},
+  {name:"梅园 A 栋",scope:"校内",cat:"生活",x:72,y:74,mins:5,fare:0,desc:"你的女生宿舍（402寝室），23点准时锁门熄灯。"},
+  {name:"一食堂",scope:"校内",cat:"生活",x:37,y:84,mins:6,fare:0,desc:"平价家常菜窗口，学生日常干饭首选。"},
+  {name:"菜鸟驿站",scope:"校内",cat:"服务",x:62,y:87,mins:7,fare:0,desc:"快递货架与校园超市，网购包裹签收点。"},
+  {name:"南门",scope:"校内",cat:"服务",x:50,y:95,mins:7,fare:0,desc:"主校门紧邻商业街，夜晚常有豪车与校外人员停驻。"},
+
+  // 澜江市 10 城区
+  {name:"青禾大学城",scope:"澜江市",cat:"商圈",x:24,y:18,mins:22,fare:4,desc:"高校聚集区，平价小吃、打印店与廉价日租房。"},
+  {name:"高新区",scope:"澜江市",cat:"商圈",x:76,y:20,mins:40,fare:9,desc:"MCN 大厦、独立私房摄影棚与高档公寓林立。"},
+  {name:"南门商业街",scope:"澜江市",cat:"商圈",x:30,y:36,mins:15,fare:2,desc:"紧邻澜大南门，奶茶店、美甲、KTV 与小餐馆。"},
+  {name:"东门地铁站",scope:"澜江市",cat:"交通",x:56,y:34,mins:12,fare:2,desc:"直通全城的轨道交通枢纽，兼职通勤必经之地。"},
+  {name:"沿江夜市",scope:"澜江市",cat:"休闲",x:44,y:52,mins:30,fare:6,desc:"霓虹闪烁的江畔夜生活区，清吧、Livehouse 与迷霓酒吧。"},
+  {name:"市中心",scope:"澜江市",cat:"商圈",x:74,y:48,mins:38,fare:8,desc:"万象奢华购物中心、丽思酒店与高端美容会所。"},
+  {name:"老城区",scope:"澜江市",cat:"休闲",x:22,y:66,mins:30,fare:5,desc:"错综复杂的城中村、廉租房与灰色催收据点。"},
+  {name:"市立医院",scope:"澜江市",cat:"服务",x:52,y:72,mins:35,fare:7,desc:"三甲综合医院，妇产科与皮肤科独立于学校档案。"},
+  {name:"高端娱乐区",scope:"澜江市",cat:"休闲",x:78,y:74,mins:45,fare:25,desc:"皇家会所与私密温泉酒店，出入非富即贵。"},
+  {name:"澜江火车站",scope:"澜江市",cat:"交通",x:34,y:88,mins:45,fare:10,desc:"通往外省的铁路枢纽，也是「逃离澜江」的出口。"}
 ];
 
 const defaultState = () => ({
@@ -304,23 +333,19 @@ const defaultState = () => ({
   year: 2026, month: 9, day: 5, weekdayIndex: 5, dayCount: 0,
   minutes: 8 * 60 + 3,
   location: "梅园 A 栋",
-  money: 1800,
-  debt: 0,
-  spentToday: 0,
-  energy: 85,
-  mood: 75,
-  cycleDay: 6, // 1-28天循环
-  purity: 100, // 纯真度 0-100
+  money: 1800, debt: 0, spentToday: 0,
+  energy: 85, mood: 75, cycleDay: 6, purity: 100,
   ledger: [{date:"2026/9/5", text:"9月生活费到账", amount:1800}],
   memos: ["9月7日 周一 09:00 正式开始上课", "每月5日生活费到账"],
   history: [
-    {role:"assistant", content:"2026年9月5日，初秋的阳光透过梅园 A 栋 402 宿舍的百叶窗洒进来。\n\n你刚刚办完澜江大学的入学手续，行李箱还敞开在床边。卡里躺着家里刚打来的 1800 元生活费，手机屏幕上显示着上午 08:03。\n\n室友林知夏正在桌前整理课表，苏蔓对着镜子补妆，唐小果缩在被窝里刷着青禾校园墙。\n\n新的人生开始了——你可以点击右上角「设置/API」填入你的接口密钥，或者直接打开手机、在下方输入你想做的第一件事。"}
+    {role:"assistant", content:"2026年9月5日，初秋的阳光透过梅园 A 栋 402 宿舍的百叶窗洒进来。\n\n你刚刚办完澜江大学的入学手续，卡里躺着 1800 元生活费。点底部「🗺️ 快捷地图」或「📱 打开手机」可以打开新版可视化平面图，自由探索澜江大学与澜江市。"}
   ]
 });
 
 let S = defaultState();
 let CFG = { baseUrl: "https://api.deepseek.com/v1", apiKey: "", model: "deepseek-chat" };
 let isSending = false;
+let mapScope = "校内", mapCat = "全部", selectedPlace = null;
 
 function clamp(v, min=0, max=100){ return Math.max(min, Math.min(max, Number(v)||0)); }
 function dateStr(){ return `${S.year}/${S.month}/${S.day}`; }
@@ -339,10 +364,7 @@ function toast(msg){
   t.textContent = msg; t.classList.add("show");
   clearTimeout(toast.tm); toast.tm = setTimeout(()=>t.classList.remove("show"), 2200);
 }
-
-function save(){
-  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){ toast("本地存储已满，请导出存档"); }
-}
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){ toast("本地存储已满，请导出存档"); } }
 function load(){
   try{
     const raw = localStorage.getItem(SAVE_KEY);
@@ -351,22 +373,16 @@ function load(){
     if(c) CFG = {...CFG, ...JSON.parse(c)};
   }catch(e){}
 }
-
 function addLedger(text, amount){
   if(!amount) return;
   S.ledger.unshift({date: dateStr(), text, amount});
   S.ledger = S.ledger.slice(0, 80);
 }
-
 function addMinutes(mins){
   if(!mins) return;
   S.minutes += mins;
-  while(S.minutes >= 24 * 60){
-    S.minutes -= 24 * 60;
-    advanceDayInternal();
-  }
+  while(S.minutes >= 24 * 60){ S.minutes -= 24 * 60; advanceDayInternal(); }
 }
-
 function advanceDayInternal(){
   const max = MONTH_DAYS[S.month - 1] || 30;
   S.day++; S.dayCount++;
@@ -374,8 +390,7 @@ function advanceDayInternal(){
   S.weekdayIndex = (S.weekdayIndex + 1) % 7;
   S.spentToday = 0;
   S.cycleDay = (S.cycleDay % 28) + 1;
-  const maxEnergy = S.cycleDay <= 5 ? 80 : 100;
-  S.energy = clamp(S.energy + 35, 0, maxEnergy);
+  S.energy = clamp(S.energy + 35, 0, S.cycleDay <= 5 ? 80 : 100);
   if(S.day === 5){
     S.money += S.monthlyAllowance;
     addLedger(`${S.month}月生活费到账`, S.monthlyAllowance);
@@ -383,7 +398,6 @@ function advanceDayInternal(){
   }
 }
 
-/* 渲染主界面 */
 function render(){
   const cyc = getCycleInfo();
   document.getElementById("topDateTag").textContent = `${S.month}月${S.day}日 ${DAYS[S.weekdayIndex]}`;
@@ -399,10 +413,8 @@ function render(){
   document.getElementById("iosSub").textContent = `${DAYS[S.weekdayIndex]} · 第${getWeek()}周`;
   document.getElementById("widgetTitle").textContent = S.weekdayIndex >= 5 ? "周末无必修课，自由安排" : `${S.department} · 课表进行中`;
   document.getElementById("widgetDesc").textContent = `当前位置：${S.location} · 今日已花 ¥${S.spentToday} ›`;
-
   renderStory();
 }
-
 function renderStory(){
   const box = document.getElementById("storyLog");
   box.innerHTML = S.history.map(m => {
@@ -411,12 +423,9 @@ function renderStory(){
   }).join("") + (isSending ? `<div class="msg ai"><div class="typing"><i></i><i></i><i></i></div></div>` : "");
   box.scrollTop = box.scrollHeight;
 }
+function escapeHTML(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-function escapeHTML(s){
-  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-/* AI 系统提示词与调用 */
+/* AI 引擎 */
 function buildSystemPrompt(){
   const cyc = getCycleInfo();
   return `你是沉浸式文字人生模拟器《澜江市·澜江大学》的主持人。本故事纯属虚构，所有角色均为年满18周岁的成年人。
@@ -433,9 +442,8 @@ function buildSystemPrompt(){
 - 状态：体力 ${S.energy}/100，心情 ${S.mood}/100，生理周期第 ${S.cycleDay} 天（${cyc.phase}），纯真度 ${S.purity}/100
 
 【强制输出协议】
-每次回复正文结束后，必须在最末尾另起一行附带一个隐藏的 JSON 状态更新块（只写发生变化的字段，没有变化可填 {}）：
-<update>{"minutes":30,"money":-18,"energy":-5,"mood":3,"location":"一食堂","ledger":"一食堂晚餐"}</update>
-注意：money 为负数代表支出、正数代表收入；ledger 为该笔收支的简短说明。`;
+每次回复正文结束后，必须在最末尾另起一行附带隐藏的 JSON 状态更新块（只写发生变化的字段，无变化填 {}）：
+<update>{"minutes":30,"money":-18,"energy":-5,"mood":3,"location":"一食堂","ledger":"一食堂晚餐"}</update>`;
 }
 
 async function sendUserMessage(customText){
@@ -447,34 +455,22 @@ async function sendUserMessage(customText){
 
   S.history.push({role:"user", content:text});
   if(!CFG.apiKey){
-    S.history.push({role:"system", content:"⚠️ 尚未配置 API Key。请点击右上角「⚙️ 设置/API」填入你的接口地址与密钥，即可由 AI 实时驱动剧情。"});
+    S.history.push({role:"system", content:"⚠️ 尚未配置 API Key。请点击右上角「⚙️ 设置/API」填入你的接口地址与密钥。"});
     save(); render(); return;
   }
-
-  isSending = true;
-  document.getElementById("sendBtn").disabled = true;
-  render();
+  isSending = true; document.getElementById("sendBtn").disabled = true; render();
 
   try{
     const recent = S.history.filter(m => m.role !== "system").slice(-14);
     const url = CFG.baseUrl.replace(/\/+$/, "") + "/chat/completions";
     const res = await fetch(url, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${CFG.apiKey}`
-      },
-      body: JSON.stringify({
-        model: CFG.model || "deepseek-chat",
-        messages: [{role:"system", content: buildSystemPrompt()}, ...recent],
-        temperature: 0.85
-      })
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${CFG.apiKey}` },
+      body: JSON.stringify({ model: CFG.model || "deepseek-chat", messages: [{role:"system", content: buildSystemPrompt()}, ...recent], temperature: 0.85 })
     });
     if(!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     let reply = data.choices?.[0]?.message?.content || "（AI 未返回内容）";
-
-    // 解析并剥离 <update>...</update>
     const match = reply.match(/<update>([\s\S]*?)<\/update>/);
     if(match){
       reply = reply.replace(/<update>[\s\S]*?<\/update>/g, "").trim();
@@ -482,11 +478,9 @@ async function sendUserMessage(customText){
     }
     S.history.push({role:"assistant", content: reply});
   }catch(err){
-    S.history.push({role:"system", content:`❌ 请求失败：${err.message}。请检查 API 地址、密钥或网络跨域设置。`});
+    S.history.push({role:"system", content:`❌ 请求失败：${err.message}`});
   }finally{
-    isSending = false;
-    document.getElementById("sendBtn").disabled = false;
-    save(); render();
+    isSending = false; document.getElementById("sendBtn").disabled = false; save(); render();
   }
 }
 
@@ -504,33 +498,148 @@ function applyAIUpdate(jsonStr){
     if(typeof u.mood === "number") S.mood = clamp(S.mood + u.mood);
     if(typeof u.purity === "number") S.purity = clamp(S.purity + u.purity);
     if(typeof u.location === "string" && u.location.trim()) S.location = u.location.trim();
-  }catch(e){
-    console.warn("状态解析跳过:", e);
-  }
+  }catch(e){}
 }
-
 function quickPrompt(text){ sendUserMessage(text); }
 
-/* 手机系统交互 */
-function openPhone(){ document.getElementById("phoneOverlay").classList.add("show"); closeApp(); render(); }
+/* 手机系统 */
+function openPhone(directApp){
+  document.getElementById("phoneOverlay").classList.add("show");
+  if(directApp) openApp(directApp); else closeApp();
+  render();
+}
 function closePhone(){ document.getElementById("phoneOverlay").classList.remove("show"); }
-function closeApp(){ document.getElementById("phoneApp").classList.remove("show"); }
-
+function closeApp(){
+  document.getElementById("phoneApp").classList.remove("show");
+  document.getElementById("iosStatusBar").classList.remove("dark");
+  document.getElementById("phoneCloseBtn").style.display = "block";
+}
 function triggerAppAI(appName, promptText){
-  closePhone();
-  toast(`已打开 ${appName}`);
-  sendUserMessage(promptText);
+  closePhone(); toast(`已打开 ${appName}`); sendUserMessage(promptText);
+}
+
+/* 第 2 步核心：可视化平面地图 SVG */
+function getCampusSVG(){
+  return `<svg class="map-svg" viewBox="0 0 360 520" preserveAspectRatio="none">
+    <rect width="360" height="520" fill="#d9e7cf"/>
+    <!-- 校园绿地与分区 -->
+    <rect x="16" y="18" width="328" height="484" rx="14" fill="#cde0c1"/>
+    <!-- 主干道网格 -->
+    <path d="M180 0 V520 M0 120 H360 M0 270 H360 M0 420 H360 M95 40 V480 M265 40 V480" stroke="#f6f7f2" stroke-width="11" fill="none"/>
+    <path d="M180 0 V520 M0 120 H360 M0 270 H360 M0 420 H360" stroke="#e4e8df" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
+    <!-- 中心湖泊与广场 -->
+    <ellipse cx="122" cy="315" rx="28" ry="20" fill="#a8d5e5" stroke="#eef7fa" stroke-width="2"/>
+    <circle cx="180" cy="270" r="22" fill="#e8ece4" stroke="#f7f9f5" stroke-width="3"/>
+    <circle cx="180" cy="270" r="9" fill="#9bcce0"/>
+    <!-- 体育场红色跑道 -->
+    <rect x="276" y="135" width="56" height="106" rx="26" fill="#d48c70" stroke="#f7efe8" stroke-width="2.5"/>
+    <rect x="287" y="148" width="34" height="80" rx="16" fill="#82b87a"/>
+    <!-- 建筑块示意 -->
+    <g fill="#ecebe4" stroke="#c8cfc2" stroke-width="1.5">
+      <rect x="42" y="55" width="76" height="40" rx="6"/>
+      <rect x="224" y="56" width="84" height="42" rx="6"/>
+      <rect x="142" y="135" width="68" height="42" rx="6"/>
+      <rect x="34" y="155" width="66" height="48" rx="6"/>
+      <rect x="200" y="156" width="58" height="44" rx="6"/>
+      <rect x="34" y="255" width="56" height="44" rx="6"/>
+      <rect x="278" y="260" width="52" height="44" rx="6"/>
+      <rect x="44" y="362" width="88" height="40" rx="6"/>
+      <rect x="218" y="362" width="94" height="40" rx="6"/>
+      <rect x="108" y="428" width="60" height="34" rx="6"/>
+      <rect x="196" y="432" width="64" height="34" rx="6"/>
+    </g>
+  </svg>`;
+}
+
+function getCitySVG(){
+  return `<svg class="map-svg" viewBox="0 0 360 520" preserveAspectRatio="none">
+    <rect width="360" height="520" fill="#e9ece8"/>
+    <!-- 城市绿地公园 -->
+    <ellipse cx="90" cy="110" rx="65" ry="50" fill="#d3e3cb"/>
+    <ellipse cx="280" cy="400" rx="70" ry="55" fill="#d3e3cb"/>
+    <!-- 穿城而过的澜江 -->
+    <path d="M-20 295 Q110 245 190 278 T380 230" stroke="#9fcce0" stroke-width="38" fill="none" stroke-linecap="round"/>
+    <path d="M-20 295 Q110 245 190 278 T380 230" stroke="#b7dceb" stroke-width="20" fill="none"/>
+    <!-- 城市主干道与跨江大桥 -->
+    <path d="M120 0 V520 M255 0 V520 M0 175 H360 M0 375 H360" stroke="#ffffff" stroke-width="9" fill="none"/>
+    <path d="M120 0 V520 M255 0 V520 M0 175 H360 M0 375 H360" stroke="#f2cf7e" stroke-width="2" fill="none"/>
+  </svg>`;
+}
+
+function renderMapApp(){
+  const body = document.getElementById("appBody");
+  const list = PLACES.filter(p => p.scope === mapScope);
+  const cats = mapScope === "校内" ? ["全部","教学","生活","运动","服务"] : ["全部","商圈","交通","休闲","服务"];
+  if(!cats.includes(mapCat)) mapCat = "全部";
+
+  document.getElementById("appNavRight").innerHTML = `当前位置 · <b>${S.location}</b><br>点气泡查看详情`;
+
+  body.innerHTML = `
+    <div class="map-seg">
+      <button class="${mapScope==='校内'?'active':''}" onclick="setMapScope('校内')">校内</button>
+      <button class="${mapScope==='澜江市'?'active':''}" onclick="setMapScope('澜江市')">澜江市</button>
+    </div>
+    <div class="map-chips">
+      ${cats.map(c => `<button class="m-chip ${mapCat===c?'active':''}" onclick="setMapCat('${c}')">${c}</button>`).join("")}
+    </div>
+    <div class="map-canvas" onclick="if(event.target.classList.contains('map-svg'))closeMapCard()">
+      ${mapScope === "校内" ? getCampusSVG() : getCitySVG()}
+      <div class="compass">北<span>↑</span></div>
+      ${list.map(p => {
+        const isCur = S.location === p.name;
+        const dim = mapCat !== "全部" && p.cat !== mapCat;
+        return `<button class="map-pin ${isCur?'current':''} ${dim?'dim':''}" style="left:${p.x}%;top:${p.y}%" onclick="selectMapPlace('${p.name}')">
+          <div class="pin-dot"></div>
+          <div class="pin-label">${p.name} ›</div>
+        </button>`;
+      }).join("")}
+      <div class="map-card" id="mapCard"></div>
+    </div>
+  `;
+  if(selectedPlace && selectedPlace.scope === mapScope) showMapCard(selectedPlace);
+}
+
+function setMapScope(sc){ mapScope = sc; mapCat = "全部"; selectedPlace = null; renderMapApp(); }
+function setMapCat(c){ mapCat = c; selectedPlace = null; renderMapApp(); }
+function selectMapPlace(name){
+  const p = PLACES.find(x => x.name === name);
+  if(!p) return;
+  selectedPlace = p;
+  showMapCard(p);
+}
+function showMapCard(p){
+  const card = document.getElementById("mapCard");
+  if(!card) return;
+  const isCur = S.location === p.name;
+  card.innerHTML = `
+    <div class="row">
+      <div><b style="font-size:14px">${p.name}</b> <span class="muted">${p.cat} · 约${p.mins}分钟 · ${p.fare?'车费 ¥'+p.fare:'步行免费'}</span></div>
+      <button class="back-btn" style="background:#f1f5f9;color:#64748b" onclick="closeMapCard()">✕</button>
+    </div>
+    <p class="muted" style="margin:6px 0 10px;line-height:1.45">${p.desc}</p>
+    <button class="btn olive" style="width:100%" ${isCur?'disabled':''} onclick="travelTo('${p.name}')">${isCur ? '当前已在此处' : `立即前往（${p.mins}分钟${p.fare?' / ¥'+p.fare:''}）`}</button>
+  `;
+  card.classList.add("show");
+}
+function closeMapCard(){
+  selectedPlace = null;
+  const card = document.getElementById("mapCard");
+  if(card) card.classList.remove("show");
 }
 
 function openApp(type){
   const app = document.getElementById("phoneApp");
   const title = document.getElementById("appTitle");
+  const navRight = document.getElementById("appNavRight");
   const body = document.getElementById("appBody");
+  navRight.innerHTML = "";
+  document.getElementById("iosStatusBar").classList.add("dark");
+  document.getElementById("phoneCloseBtn").style.display = "none";
 
   if(type === "map"){
-    title.textContent = "高德地图 · 澜江市";
-    body.innerHTML = `<div class="card"><h4>当前位置：${S.location}</h4><p class="muted">点击地点消耗对应时间与路费，并由 AI 描写到达后的场景。</p></div>` +
-      PLACES.map(p => `<button class="list-btn" onclick="travelTo('${p.name}')"><div><b>${p.emoji} ${p.name}</b><small>${p.scope} · 约${p.mins}分钟 · ${p.fare ? "车费 ¥"+p.fare : "步行免费"}</small></div><span class="muted">前往 ›</span></button>`).join("");
+    title.textContent = "地图";
+    selectedPlace = null;
+    renderMapApp();
   } else if(type === "wallet"){
     title.textContent = "钱包与每日记账";
     const over = S.spentToday > S.dailyBudget;
@@ -571,7 +680,7 @@ function travelTo(name){
   if(p.fare){ S.money -= p.fare; S.spentToday += p.fare; addLedger(`前往${p.name}交通费`, -p.fare); }
   addMinutes(p.mins);
   S.location = p.name;
-  closePhone();
+  closeApp(); closePhone();
   save(); render();
   sendUserMessage(`我花了${p.mins}分钟${p.fare?`、车费¥${p.fare}`:""}来到了「${p.name}」。`);
 }
@@ -587,15 +696,13 @@ function sleepDay(){
     <div>🌸 明日生理周期：将进入第 <b>${nextCycle}</b> 天</div>`;
   document.getElementById("sleepModal").classList.add("show");
 }
-
 function confirmSleep(){
   closeModal("sleepModal");
   advanceDayInternal();
   S.minutes = 8 * 60;
   S.location = "梅园 A 栋";
   S.history.push({role:"system", content:`☀️ 新的一天开始了：${S.month}月${S.day}日 ${DAYS[S.weekdayIndex]} 08:00，体力已恢复至 ${S.energy}。`});
-  save(); render();
-  toast(`已进入 ${S.month}月${S.day}日`);
+  save(); render(); toast(`已进入 ${S.month}月${S.day}日`);
 }
 
 /* 设置与存档 */
@@ -610,27 +717,21 @@ function openSettings(){
   document.getElementById("settingsModal").classList.add("show");
 }
 function closeModal(id){ document.getElementById(id).classList.remove("show"); }
-
 function saveSettings(){
   CFG.baseUrl = document.getElementById("cfgBaseUrl").value.trim() || "https://api.deepseek.com/v1";
   CFG.apiKey  = document.getElementById("cfgApiKey").value.trim();
   CFG.model   = document.getElementById("cfgModel").value.trim() || "deepseek-chat";
   localStorage.setItem(CFG_KEY, JSON.stringify(CFG));
-
   S.playerName = document.getElementById("cfgName").value.trim() || "林晚";
   S.department = document.getElementById("cfgDept").value;
   S.monthlyAllowance = clamp(document.getElementById("cfgAllow").value, 500, 20000);
   S.dailyBudget = clamp(document.getElementById("cfgBudget").value, 20, 5000);
-  save(); render(); closeModal("settingsModal");
-  toast("配置已保存");
+  save(); render(); closeModal("settingsModal"); toast("配置已保存");
 }
-
 function exportSave(){
   const blob = new Blob([JSON.stringify(S, null, 2)], {type:"application/json"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `澜江大学存档_${S.year}-${S.month}-${S.day}.json`;
-  a.click(); toast("存档已导出");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `澜江大学存档_${S.year}-${S.month}-${S.day}.json`; a.click(); toast("存档已导出");
 }
 function importSave(e){
   const f = e.target.files[0]; if(!f) return;
@@ -649,7 +750,6 @@ function resetGame(){
   S = defaultState(); save(); render(); closeModal("settingsModal"); toast("已重置游戏");
 }
 
-// 回车发送（移动端保留换行，桌面端回车发送）
 document.getElementById("userInput").addEventListener("keydown", e => {
   if(e.key === "Enter" && !e.shiftKey && window.innerWidth > 600){ e.preventDefault(); sendUserMessage(); }
 });
