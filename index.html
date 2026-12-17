@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>澜江大学模拟器 - 原型</title>
+  <title>朔川大学模拟器</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -13,16 +13,16 @@
       justify-content: center;
       align-items: center;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-      padding: 16px;
+      padding: 14px;
     }
     .phone-frame {
       width: 100%;
       max-width: 390px;
       height: 820px;
-      max-height: 92vh;
+      max-height: 93vh;
       background: #4b5d6b;
       border-radius: 44px;
-      padding: 12px;
+      padding: 11px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(255,255,255,0.18);
       position: relative;
       display: flex;
@@ -31,7 +31,7 @@
     }
     .screen {
       flex: 1;
-      background: linear-gradient(180deg, #526675 0%, #3b4954 100%);
+      background: linear-gradient(180deg, #526675 0%, #384652 100%);
       border-radius: 34px;
       overflow: hidden;
       display: flex;
@@ -40,19 +40,19 @@
       position: relative;
     }
     .dynamic-island {
-      width: 112px;
-      height: 28px;
+      width: 110px;
+      height: 26px;
       background: #000;
       border-radius: 20px;
-      margin: 10px auto 4px;
+      margin: 9px auto 4px;
       flex-shrink: 0;
     }
     .status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 2px 22px 8px;
-      font-size: 13px;
+      padding: 2px 20px 8px;
+      font-size: 12px;
       font-weight: 600;
     }
     .page {
@@ -60,70 +60,78 @@
       flex: 1;
       flex-direction: column;
       overflow-y: auto;
-      padding: 0 18px 20px;
+      padding: 0 16px 18px;
     }
     .page.active { display: flex; }
 
     /* 主屏幕 */
     .date-header {
       text-align: center;
-      margin-top: 8px;
-      margin-bottom: 16px;
+      margin-top: 4px;
+      margin-bottom: 12px;
     }
-    .date-main { font-size: 42px; font-weight: 600; letter-spacing: 1px; }
-    .date-sub { font-size: 14px; opacity: 0.88; margin-top: 2px; }
+    .date-main { font-size: 38px; font-weight: 600; letter-spacing: 1px; }
+    .date-sub { font-size: 13px; opacity: 0.9; margin-top: 2px; }
+    .dept-pill {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(255,255,255,0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
 
     .widget-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: #222;
-      border-radius: 20px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.14);
       cursor: pointer;
     }
-    .widget-label { font-size: 11px; color: #666; margin-bottom: 4px; }
-    .widget-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .widget-label { font-size: 11px; color: #666; margin-bottom: 3px; }
+    .widget-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
     .widget-desc { font-size: 12px; color: #555; }
 
     .app-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px 12px;
-      margin-bottom: 20px;
+      gap: 14px 10px;
+      margin-bottom: 14px;
     }
     .app-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
     }
     .app-icon {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
     .app-name { font-size: 11px; color: rgba(255,255,255,0.95); text-align: center; }
 
     .mini-hud {
       margin-top: auto;
-      background: rgba(0,0,0,0.28);
-      border-radius: 16px;
-      padding: 10px 14px;
-      font-size: 12px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 11px;
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    /* 子页面通用 */
+    /* 子页面 */
     .sub-page {
       background: #f5f6f3;
       color: #1f2421;
@@ -131,7 +139,7 @@
     }
     .sub-top {
       background: #fff;
-      padding: 12px 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -143,22 +151,46 @@
     .back-btn {
       background: none;
       border: none;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       color: #2c5e4f;
       cursor: pointer;
     }
-    .sub-title { font-size: 16px; font-weight: 700; }
-    .sub-body { padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .sub-title { font-size: 15px; font-weight: 700; }
+    .sub-body { padding: 12px 14px 22px; display: flex; flex-direction: column; gap: 10px; }
+
+    .scope-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e6eae4;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .scope-btn {
+      border: none;
+      background: transparent;
+      padding: 7px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #46544c;
+      cursor: pointer;
+    }
+    .scope-btn.active {
+      background: #fff;
+      color: #1f352b;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
 
     .filter-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
     }
     .chip {
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       border: 1px solid #d4d8cf;
@@ -173,52 +205,66 @@
       border-color: #3d5a4c;
     }
 
-    .campus-map {
-      background: #dce8d5;
-      border: 2px solid #b8ccb0;
-      border-radius: 18px;
-      padding: 14px;
+    .place-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
     .pin-card {
-      background: rgba(255,255,255,0.92);
+      background: #fff;
       border-radius: 12px;
-      padding: 10px;
-      border: 1px solid rgba(61,90,76,0.2);
+      padding: 9px 10px;
+      border: 1px solid rgba(61,90,76,0.18);
       cursor: pointer;
     }
     .pin-card.current {
       border: 2px solid #2c5e4f;
-      background: #eef7f2;
+      background: #edf6f1;
     }
-    .pin-name { font-size: 13px; font-weight: 700; color: #1f2421; }
-    .pin-tag { font-size: 11px; color: #5c6b62; margin-top: 2px; }
+    .pin-name { font-size: 12px; font-weight: 700; color: #1f2421; }
+    .pin-tag { font-size: 10px; color: #5f6e65; margin-top: 2px; }
 
     .card {
       background: #fff;
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px 14px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cfd6ce;
+      font-size: 13px;
+      background: #fafbf9;
+      color: #1f2421;
     }
     .btn {
       background: #3d5a4c;
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
+      padding: 8px 12px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       margin-top: 8px;
+      margin-right: 6px;
     }
     .btn.secondary {
       background: #e7ece9;
       color: #26382f;
     }
     .log-box {
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.6;
       color: #333;
       white-space: pre-line;
@@ -231,7 +277,7 @@
       <div class="dynamic-island"></div>
       <div class="status-bar">
         <span id="clockText">08:03</span>
-        <span>澜江大学 · <span id="locShort">宿舍区</span></span>
+        <span>朔川大学 · <span id="locShort">梅园 A 栋</span></span>
       </div>
 
       <!-- 主屏幕 -->
@@ -239,12 +285,13 @@
         <div class="date-header">
           <div class="date-main" id="dateMain">9月5日</div>
           <div class="date-sub" id="dateSub">周六 · 第1周 · 上午</div>
+          <div class="dept-pill" id="deptBadge">计算机科学学院 · 月生活费 ¥1800</div>
         </div>
 
         <div class="widget-card" onclick="openPage('schedule')">
           <div class="widget-label">下一节课 / 今日日程</div>
-          <div class="widget-title" id="nextEventTitle">今天的新生报到与迎新安排</div>
-          <div class="widget-desc">点开查看课表与今日安排，或推进时间</div>
+          <div class="widget-title" id="nextEventTitle">朔川大学新生报到与校园探索</div>
+          <div class="widget-desc">点开查看院系课程与今日安排，或打开地图前往各处</div>
         </div>
 
         <div class="app-grid">
@@ -258,7 +305,11 @@
           </div>
           <div class="app-item" onclick="openPage('schedule')">
             <div class="app-icon" style="background:#4a90e2;">📅</div>
-            <div class="app-name">教务课表</div>
+            <div class="app-name">朔大教务</div>
+          </div>
+          <div class="app-item" onclick="openPage('setup')">
+            <div class="app-icon" style="background:#5c6bc0;">⚙️</div>
+            <div class="app-name">开局设定</div>
           </div>
           <div class="app-item" onclick="openPage('scene')">
             <div class="app-icon" style="background:#f5a623;">💬</div>
@@ -281,24 +332,55 @@
         </div>
       </div>
 
-      <!-- 地图页 -->
+      <!-- 地图页（校内18点位 + 朔川市10城区） -->
       <div id="page-map" class="page sub-page">
         <div class="sub-top">
           <button class="back-btn" onclick="openPage('home')">&lt; 主屏</button>
-          <div class="sub-title">澜江大学 · 校内地图</div>
-          <span style="font-size:12px;color:#666;" id="mapLocLabel">宿舍区</span>
+          <div class="sub-title" id="mapHeaderTitle">朔川大学 · 校内地图</div>
+          <span style="font-size:11px;color:#555;" id="mapLocLabel">梅园 A 栋</span>
         </div>
         <div class="sub-body">
-          <div class="filter-row">
-            <button class="chip active" onclick="filterMap('全部', this)">全部</button>
-            <button class="chip" onclick="filterMap('教学', this)">教学</button>
-            <button class="chip" onclick="filterMap('生活', this)">生活</button>
-            <button class="chip" onclick="filterMap('运动', this)">运动</button>
+          <div class="scope-tabs">
+            <button class="scope-btn active" id="tabCampus" onclick="switchScope('校内')">校内 (18)</button>
+            <button class="scope-btn" id="tabCity" onclick="switchScope('朔川市')">朔川市 (10)</button>
           </div>
-          <div class="campus-map" id="mapGrid"></div>
+          <div class="filter-row" id="filterRow"></div>
+          <div class="place-list" id="mapGrid"></div>
           <div class="card">
-            <div style="font-weight:700;margin-bottom:4px;">地点动态</div>
-            <div class="log-box" id="mapLog">点击任意地点前往（每次移动消耗 30 分钟与 5 点体力）。</div>
+            <div style="font-weight:700;margin-bottom:4px;">移动与地点动态</div>
+            <div class="log-box" id="mapLog">点击任意地点前往。校内步行默认消耗30分钟；前往朔川市城区按距离消耗时间与交通费。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 开局设定页 -->
+      <div id="page-setup" class="page sub-page">
+        <div class="sub-top">
+          <button class="back-btn" onclick="openPage('home')">&lt; 主屏</button>
+          <div class="sub-title">开局与院系设定</div>
+          <span style="font-size:11px;color:#666;">2026秋</span>
+        </div>
+        <div class="sub-body">
+          <div class="card">
+            <div style="font-weight:700;margin-bottom:4px;">选择你的院系</div>
+            <label class="field-label" for="deptSelect">所属学院</label>
+            <select id="deptSelect">
+              <option value="金融与经济学院">金融与经济学院（高数难度高、名利场氛围浓、高端实习多）</option>
+              <option value="新闻与传媒学院">新闻与传媒学院（课程灵活、自媒体/摄影/内容资源丰富）</option>
+              <option value="外国语学院">外国语学院（女生比例高、家教与涉外翻译兼职多）</option>
+              <option value="艺术与设计学院">艺术与设计学院（审美加成高、穿搭美妆开销大、模特邀约多）</option>
+              <option value="计算机科学学院">计算机科学学院（学业高压、技术变现稳、技术宅与学霸集中）</option>
+            </select>
+
+            <label class="field-label" for="allowanceInput">每月生活费（元，建议 800—5000）</label>
+            <input type="number" id="allowanceInput" min="500" max="20000" step="100" value="1800" />
+
+            <label class="field-label" for="budgetInput">每日消费预算（元）</label>
+            <input type="number" id="budgetInput" min="20" max="2000" step="10" value="80" />
+
+            <button class="btn" onclick="applySetup()">应用设定并重置开局余额</button>
+            <button class="btn secondary" onclick="openPage('home')">返回主屏</button>
+            <div class="log-box" id="setupMsg" style="margin-top:8px;color:#2c5e4f;"></div>
           </div>
         </div>
       </div>
@@ -313,14 +395,16 @@
         <div class="sub-body">
           <div class="card">
             <div>当前余额：<strong>¥<span id="walletBalance2">1800</span></strong></div>
-            <div style="font-size:12px;color:#666;margin-top:4px;">今日预算：¥80 ｜ 今日已花：¥<span id="walletSpent">0</span></div>
+            <div style="font-size:12px;color:#666;margin-top:4px;">
+              月生活费：¥<span id="walletAllowance">1800</span> ｜ 日预算：¥<span id="walletBudget">80</span> ｜ 今日已花：¥<span id="walletSpent">0</span>
+            </div>
             <button class="btn" onclick="spendMoney(18, '食堂一餐')">食堂吃饭 (-¥18)</button>
             <button class="btn secondary" onclick="spendMoney(6, '校园超市买水')">买瓶饮料 (-¥6)</button>
             <button class="btn secondary" onclick="earnMoney(60, '校内短期兼职')">做个小兼职 (+¥60)</button>
           </div>
           <div class="card">
             <div style="font-weight:700;margin-bottom:6px;">收支明细</div>
-            <div class="log-box" id="ledgerLog">• 开局生活费到账 +¥1800</div>
+            <div class="log-box" id="ledgerLog">• 2026年9月5日 开局生活费到账 +¥1800</div>
           </div>
         </div>
       </div>
@@ -329,16 +413,15 @@
       <div id="page-schedule" class="page sub-page">
         <div class="sub-top">
           <button class="back-btn" onclick="openPage('home')">&lt; 主屏</button>
-          <div class="sub-title">澜大教务</div>
-          <span style="font-size:12px;color:#666;">第1周</span>
+          <div class="sub-title">朔大教务</div>
+          <span style="font-size:12px;color:#666;" id="schedDeptShort">计算机</span>
         </div>
         <div class="sub-body">
           <div class="card">
-            <div style="font-weight:700;margin-bottom:6px;">本学期基础课表（示例）</div>
-            <div class="log-box">• 周一 上午：高等数学 / 专业导论
-• 周二 下午：大学英语 / 学术写作
-• 周四 上午：通识选修课
-• 当前学业进度：刚入学，尚未开始正式测验</div>
+            <div style="font-weight:700;margin-bottom:6px;" id="schedTitle">计算机科学学院 · 大一基础安排</div>
+            <div class="log-box" id="schedBody">• 单科总评 = 平时考勤与作业（40%）+ 期末考试表现（60%）
+• 60 分及格线，挂科需补考并影响奖学金与评优
+• 当前处于 2026 年秋季入学第 1 周</div>
           </div>
         </div>
       </div>
@@ -348,14 +431,14 @@
         <div class="sub-top">
           <button class="back-btn" onclick="openPage('home')">&lt; 主屏</button>
           <div class="sub-title">当前场景</div>
-          <span style="font-size:12px;color:#666;" id="sceneLoc">宿舍区</span>
+          <span style="font-size:11px;color:#666;" id="sceneLoc">梅园 A 栋</span>
         </div>
         <div class="sub-body">
           <div class="card">
-            <div style="font-weight:700;margin-bottom:6px;" id="sceneHeading">梅园 A 栋 · 宿舍区</div>
-            <div class="log-box" id="sceneText">清晨的阳光照进宿舍，行李箱还靠在墙边。室友们正在收拾书桌，你打算先去哪里看看？</div>
-            <button class="btn" onclick="openPage('map')">去校园地图逛逛</button>
-            <button class="btn secondary" onclick="advanceSlot()">原地休息 / 推进时段</button>
+            <div style="font-weight:700;margin-bottom:6px;" id="sceneHeading">梅园 A 栋 · 上午</div>
+            <div class="log-box" id="sceneText">你在朔川大学梅园 A 栋宿舍里，窗外是初秋的校园风光。你可以去地图逛逛，或推进当前时段。</div>
+            <button class="btn" onclick="openPage('map')">打开朔川地图</button>
+            <button class="btn secondary" onclick="advanceSlot()">推进时段</button>
           </div>
         </div>
       </div>
@@ -372,37 +455,93 @@
       timeSlots: ['上午', '下午', '晚上'],
       slotIndex: 0,
       clockBySlot: ['08:03', '14:20', '19:45'],
-      location: '宿舍区',
-      money: 1800,
+      department: '计算机科学学院',
+      monthlyAllowance: 1800,
       dailyBudget: 80,
       spentToday: 0,
+      location: '梅园 A 栋',
+      money: 1800,
       energy: 85,
-      ledger: ['• 开局生活费到账 +¥1800']
+      ledger: ['• 2026年9月5日 开局生活费到账 +¥1800']
     };
 
     const weekdays = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 
-    const places = [
-      { name: '宿舍区', cat: '生活', desc: '梅园 A 栋宿舍楼，适合休息、整理物品或与室友交流。' },
-      { name: '学生食堂', cat: '生活', desc: '一二食堂窗口热闹，性价比高，适合解决三餐。' },
-      { name: '图书馆', cat: '教学', desc: '安静的自习与阅览空间，适合看书与规划学习。' },
-      { name: '公共教学楼', cat: '教学', desc: '上课与自习的主要区域，走廊里贴着各类通知。' },
-      { name: '菜鸟驿站', cat: '生活', desc: '取快递和寄件的地方，傍晚人流较多。' },
-      { name: '体育场', cat: '运动', desc: '跑道、篮球场与健身区，适合锻炼身体、恢复状态。' }
+    // 校内 18 个交互点位
+    const campusPlaces = [
+      { name: '南门', cat: '服务', mins: 30, fare: 0, desc: '朔川大学主校门，临近南门商业街，出入人流密集。' },
+      { name: '东门', cat: '服务', mins: 30, fare: 0, desc: '直通东门地铁站，日常通勤与外出兼职的必经通道。' },
+      { name: '北门', cat: '服务', mins: 35, fare: 0, desc: '相对僻静的老校门，周边环境安静。' },
+      { name: '梅园 A 栋', cat: '生活', mins: 30, fare: 0, desc: '女生宿舍楼，日常起居与室友互动的主要场所。' },
+      { name: '松园', cat: '生活', mins: 30, fare: 0, desc: '男生宿舍区，绿化树荫较多。' },
+      { name: '研究生公寓', cat: '生活', mins: 30, fare: 0, desc: '研究生住宿区，作息节奏相对独立。' },
+      { name: '一食堂', cat: '生活', mins: 30, fare: 0, desc: '校园一食堂，家常菜与快餐窗口齐全。' },
+      { name: '二食堂', cat: '生活', mins: 30, fare: 0, desc: '校园二食堂，各类小吃与套餐选择丰富。' },
+      { name: '菜鸟驿站', cat: '服务', mins: 30, fare: 0, desc: '集中领取和寄出快递的地方，傍晚常排起小队。' },
+      { name: '校园超市', cat: '生活', mins: 30, fare: 0, desc: '日用百货、零食饮料与洗漱用品补给点。' },
+      { name: '校医院', cat: '服务', mins: 30, fare: 0, desc: '校内医疗点，可处理常见不适与基础健康咨询。' },
+      { name: '公共教学楼', cat: '教学', mins: 30, fare: 0, desc: '基础课与公共课教室集中地，课间走廊很热闹。' },
+      { name: '学院楼', cat: '教学', mins: 30, fare: 0, desc: '各院系办公室与专业课教室所在地。' },
+      { name: '实验楼', cat: '教学', mins: 30, fare: 0, desc: '实验设备与机房集中区域，灯光常亮到较晚。' },
+      { name: '图书馆', cat: '教学', mins: 30, fare: 0, desc: '自习与查阅资料的核心场所，氛围安静专注。' },
+      { name: '学生活动中心', cat: '运动', mins: 30, fare: 0, desc: '社团招新、讲座与各类校园活动的聚集地。' },
+      { name: '艺术中心', cat: '教学', mins: 30, fare: 0, desc: '排练厅、展厅与艺术类课程活动空间。' },
+      { name: '体育场', cat: '运动', mins: 30, fare: 0, desc: '包含跑道、球场与运动场地，适合锻炼与放松。' }
     ];
 
+    // 朔川市 10 大城区
+    const cityPlaces = [
+      { name: '青禾大学城', cat: '高校片区', mins: 35, fare: 3, desc: '朔川市高校聚集区，生活成本相对亲民，学生气息浓厚。' },
+      { name: '南门商业街', cat: '商圈', mins: 30, fare: 2, desc: '紧邻校门的热闹街区，小吃店、奶茶店与小店林立。' },
+      { name: '东门地铁站', cat: '交通', mins: 30, fare: 2, desc: '连接朔川市各区的轨道交通节点，出行便捷。' },
+      { name: '市中心', cat: '核心商圈', mins: 50, fare: 8, desc: '朔川市繁华核心区，大型商场、写字楼与高端酒店集中。' },
+      { name: '沿江夜市', cat: '夜生活', mins: 45, fare: 6, desc: '临江而建的夜间消费区，灯光璀璨，越夜越热闹。' },
+      { name: '高新区', cat: '产业园区', mins: 55, fare: 10, desc: '科技企业、创意机构与现代公寓集中的新兴区域。' },
+      { name: '老城区', cat: '老街区', mins: 45, fare: 5, desc: '朔川市历史较久的街区，巷弄密集，消费水平较低。' },
+      { name: '市立医院', cat: '医疗', mins: 45, fare: 6, desc: '朔川市综合性医院，科室齐全。' },
+      { name: '高端娱乐区', cat: '高消费', mins: 60, fare: 18, desc: '朔川市高消费休闲娱乐聚集地，消费门槛较高。' },
+      { name: '朔川火车站', cat: '交通枢纽', mins: 55, fare: 9, desc: '连接外地的铁路枢纽，往来旅客络绎不绝。' }
+    ];
+
+    let currentScope = '校内';
     let currentFilter = '全部';
 
     function openPage(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + id).classList.add('active');
+      if (id === 'setup') {
+        document.getElementById('deptSelect').value = state.department;
+        document.getElementById('allowanceInput').value = state.monthlyAllowance;
+        document.getElementById('budgetInput').value = state.dailyBudget;
+        document.getElementById('setupMsg').textContent = '';
+      }
       render();
     }
 
-    function filterMap(cat, el) {
+    function applySetup() {
+      const dept = document.getElementById('deptSelect').value;
+      const allowance = Math.max(0, parseInt(document.getElementById('allowanceInput').value, 10) || 1800);
+      const budget = Math.max(10, parseInt(document.getElementById('budgetInput').value, 10) || 80);
+      state.department = dept;
+      state.monthlyAllowance = allowance;
+      state.dailyBudget = budget;
+      state.money = allowance;
+      state.spentToday = 0;
+      state.ledger.unshift(`• 设定更新：${dept}，生活费 ¥${allowance} 到账，日预算 ¥${budget}`);
+      document.getElementById('setupMsg').textContent = `已保存！当前就读于朔川大学${dept}，余额已设为 ¥${allowance}。`;
+      render();
+    }
+
+    function switchScope(scope) {
+      currentScope = scope;
+      currentFilter = '全部';
+      document.getElementById('tabCampus').classList.toggle('active', scope === '校内');
+      document.getElementById('tabCity').classList.toggle('active', scope === '朔川市');
+      renderMap();
+    }
+
+    function filterMap(cat) {
       currentFilter = cat;
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
       renderMap();
     }
 
@@ -411,10 +550,20 @@
         document.getElementById('mapLog').textContent = `你已经在「${place.name}」了。${place.desc}`;
         return;
       }
+      if (place.fare > 0) {
+        if (state.money < place.fare) {
+          alert(`路费不足（需要 ¥${place.fare}）！`);
+          return;
+        }
+        state.money -= place.fare;
+        state.spentToday += place.fare;
+        state.ledger.unshift(`• ${state.month}/${state.day} 前往${place.name}交通费 -¥${place.fare}`);
+      }
       state.location = place.name;
-      state.energy = Math.max(0, state.energy - 5);
-      advanceMinutes(30);
-      document.getElementById('mapLog').textContent = `你步行前往「${place.name}」（耗时30分钟，体力-5）。\n${place.desc}`;
+      state.energy = Math.max(0, state.energy - (place.fare > 0 ? 8 : 5));
+      advanceMinutes(place.mins);
+      const fareText = place.fare > 0 ? `，交通费 -¥${place.fare}` : '';
+      document.getElementById('mapLog').textContent = `你前往「${place.name}」（耗时${place.mins}分钟${fareText}）。\n${place.desc}`;
       document.getElementById('sceneHeading').textContent = `${place.name} · ${state.timeSlots[state.slotIndex]}`;
       document.getElementById('sceneText').textContent = place.desc;
       render();
@@ -435,7 +584,7 @@
         return;
       }
       state.energy = Math.min(100, state.energy + 10);
-      document.getElementById('sceneText').textContent = `时间来到${state.timeSlots[state.slotIndex]}，校园里的节奏也随之变化。`;
+      document.getElementById('sceneText').textContent = `时间来到${state.timeSlots[state.slotIndex]}，朔川大学与朔川市的节奏也随之变化。`;
       render();
     }
 
@@ -471,14 +620,30 @@
     }
 
     function renderMap() {
+      const list = currentScope === '校内' ? campusPlaces : cityPlaces;
+      const cats = ['全部', ...Array.from(new Set(list.map(item => item.cat)))];
+      const filterRow = document.getElementById('filterRow');
+      filterRow.innerHTML = '';
+      cats.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (currentFilter === c ? ' active' : '');
+        btn.textContent = c;
+        btn.onclick = () => filterMap(c);
+        filterRow.appendChild(btn);
+      });
+
+      document.getElementById('mapHeaderTitle').textContent =
+        currentScope === '校内' ? '朔川大学 · 校内地图 (18)' : '朔川市 · 城市地图 (10)';
+
       const grid = document.getElementById('mapGrid');
       grid.innerHTML = '';
-      places
+      list
         .filter(p => currentFilter === '全部' || p.cat === currentFilter)
         .forEach(p => {
           const div = document.createElement('div');
           div.className = 'pin-card' + (state.location === p.name ? ' current' : '');
-          div.innerHTML = `<div class="pin-name">${p.name}${state.location === p.name ? '（当前）' : ''}</div><div class="pin-tag">${p.cat}</div>`;
+          const costNote = p.fare > 0 ? ` · ¥${p.fare}` : '';
+          div.innerHTML = `<div class="pin-name">${p.name}${state.location === p.name ? '（当前）' : ''}</div><div class="pin-tag">${p.cat} · ${p.mins}分${costNote}</div>`;
           div.onclick = () => moveTo(p);
           grid.appendChild(div);
         });
@@ -492,13 +657,18 @@
       document.getElementById('sceneLoc').textContent = state.location;
       document.getElementById('dateMain').textContent = `${state.month}月${state.day}日`;
       document.getElementById('dateSub').textContent = `${weekdays[state.weekdayIndex]} · 第${state.week}周 · ${slotName}`;
+      document.getElementById('deptBadge').textContent = `${state.department} · 月生活费 ¥${state.monthlyAllowance}`;
       document.getElementById('hudMoney').textContent = state.money;
       document.getElementById('hudEnergy').textContent = state.energy;
       document.getElementById('hudSpent').textContent = state.spentToday;
       document.getElementById('walletBalance').textContent = state.money;
       document.getElementById('walletBalance2').textContent = state.money;
+      document.getElementById('walletAllowance').textContent = state.monthlyAllowance;
+      document.getElementById('walletBudget').textContent = state.dailyBudget;
       document.getElementById('walletSpent').textContent = state.spentToday;
-      document.getElementById('ledgerLog').textContent = state.ledger.slice(0, 12).join('\n');
+      document.getElementById('ledgerLog').textContent = state.ledger.slice(0, 14).join('\n');
+      document.getElementById('schedDeptShort').textContent = state.department.slice(0, 4);
+      document.getElementById('schedTitle').textContent = `朔川大学 · ${state.department}`;
       renderMap();
     }
 
