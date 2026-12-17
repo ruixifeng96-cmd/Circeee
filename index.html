@@ -247,6 +247,32 @@
       background: #fafbf9;
       color: #1f2421;
     }
+    .action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .action-btn {
+      width: 100%;
+      text-align: left;
+      background: #f2f6f3;
+      border: 1px solid #d4dfd8;
+      color: #1f2d26;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-btn:active { background: #e1ece5; }
+    .action-meta {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: #5a6b61;
+      margin-top: 2px;
+    }
     .btn {
       background: #3d5a4c;
       color: #fff;
@@ -263,9 +289,13 @@
       background: #e7ece9;
       color: #26382f;
     }
+    .btn.danger {
+      background: #fdecec;
+      color: #9e2a2b;
+    }
     .log-box {
       font-size: 12px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #333;
       white-space: pre-line;
     }
@@ -288,16 +318,20 @@
           <div class="dept-pill" id="deptBadge">计算机科学学院 · 月生活费 ¥1800</div>
         </div>
 
-        <div class="widget-card" onclick="openPage('schedule')">
-          <div class="widget-label">下一节课 / 今日日程</div>
-          <div class="widget-title" id="nextEventTitle">朔川大学新生报到与校园探索</div>
-          <div class="widget-desc">点开查看院系课程与今日安排，或打开地图前往各处</div>
+        <div class="widget-card" onclick="openPage('scene')">
+          <div class="widget-label">当前场景与可做行动</div>
+          <div class="widget-title" id="nextEventTitle">身处「梅园 A 栋」· 点开做选择</div>
+          <div class="widget-desc">查看当前环境动态、触发地点事件，或打开地图出发</div>
         </div>
 
         <div class="app-grid">
           <div class="app-item" onclick="openPage('map')">
             <div class="app-icon" style="background:#e8f3ee;">🗺️</div>
             <div class="app-name">地图</div>
+          </div>
+          <div class="app-item" onclick="openPage('scene')">
+            <div class="app-icon" style="background:#f5a623;">💬</div>
+            <div class="app-name">当前场景</div>
           </div>
           <div class="app-item" onclick="openPage('wallet')">
             <div class="app-icon" style="background:#2ecc71;">💳</div>
@@ -310,10 +344,6 @@
           <div class="app-item" onclick="openPage('setup')">
             <div class="app-icon" style="background:#5c6bc0;">⚙️</div>
             <div class="app-name">开局设定</div>
-          </div>
-          <div class="app-item" onclick="openPage('scene')">
-            <div class="app-icon" style="background:#f5a623;">💬</div>
-            <div class="app-name">当前场景</div>
           </div>
           <div class="app-item" onclick="advanceSlot()">
             <div class="app-icon" style="background:#8e7cc3;">⏳</div>
@@ -328,15 +358,16 @@
         <div class="mini-hud">
           <span>余额：¥<strong id="hudMoney">1800</strong></span>
           <span>体力：<strong id="hudEnergy">85</strong></span>
+          <span>学业：<strong id="hudStudy">0</strong></span>
           <span>今日已花：¥<strong id="hudSpent">0</strong></span>
         </div>
       </div>
 
-      <!-- 地图页（校内18点位 + 朔川市10城区） -->
+      <!-- 地图页 -->
       <div id="page-map" class="page sub-page">
         <div class="sub-top">
           <button class="back-btn" onclick="openPage('home')">&lt; 主屏</button>
-          <div class="sub-title" id="mapHeaderTitle">朔川大学 · 校内地图</div>
+          <div class="sub-title" id="mapHeaderTitle">朔川大学 · 校内地图 (18)</div>
           <span style="font-size:11px;color:#555;" id="mapLocLabel">梅园 A 栋</span>
         </div>
         <div class="sub-body">
@@ -347,8 +378,32 @@
           <div class="filter-row" id="filterRow"></div>
           <div class="place-list" id="mapGrid"></div>
           <div class="card">
-            <div style="font-weight:700;margin-bottom:4px;">移动与地点动态</div>
-            <div class="log-box" id="mapLog">点击任意地点前往。校内步行默认消耗30分钟；前往朔川市城区按距离消耗时间与交通费。</div>
+            <div style="font-weight:700;margin-bottom:4px;">移动记录</div>
+            <div class="log-box" id="mapLog">点击任意地点前往。到达后可进入「当前场景」做互动选择。</div>
+            <button class="btn" onclick="openPage('scene')">进入当前场景做选择</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 当前场景与行动事件页 -->
+      <div id="page-scene" class="page sub-page">
+        <div class="sub-top">
+          <button class="back-btn" onclick="openPage('home')">&lt; 主屏</button>
+          <div class="sub-title">当前场景</div>
+          <span style="font-size:11px;color:#666;" id="sceneLoc">梅园 A 栋</span>
+        </div>
+        <div class="sub-body">
+          <div class="card">
+            <div style="font-weight:700;margin-bottom:6px;" id="sceneHeading">梅园 A 栋 · 上午</div>
+            <div class="log-box" id="sceneText">你在朔川大学梅园 A 栋宿舍里，行李箱还没完全归置好。你可以先在宿舍里整理一下，或者去地图逛逛。</div>
+          </div>
+          <div class="card">
+            <div style="font-weight:700;">可执行的日常行动 / 事件</div>
+            <div class="action-list" id="actionList"></div>
+          </div>
+          <div class="card">
+            <div style="font-weight:700;margin-bottom:4px;">最近行动反馈</div>
+            <div class="log-box" id="eventLog">尚未执行本轮行动。</div>
           </div>
         </div>
       </div>
@@ -357,12 +412,12 @@
       <div id="page-setup" class="page sub-page">
         <div class="sub-top">
           <button class="back-btn" onclick="openPage('home')">&lt; 主屏</button>
-          <div class="sub-title">开局与院系设定</div>
-          <span style="font-size:11px;color:#666;">2026秋</span>
+          <div class="sub-title">开局与存档设定</div>
+          <span style="font-size:11px;color:#666;">自动保存</span>
         </div>
         <div class="sub-body">
           <div class="card">
-            <div style="font-weight:700;margin-bottom:4px;">选择你的院系</div>
+            <div style="font-weight:700;margin-bottom:4px;">院系与预算设定</div>
             <label class="field-label" for="deptSelect">所属学院</label>
             <select id="deptSelect">
               <option value="金融与经济学院">金融与经济学院（高数难度高、名利场氛围浓、高端实习多）</option>
@@ -372,14 +427,14 @@
               <option value="计算机科学学院">计算机科学学院（学业高压、技术变现稳、技术宅与学霸集中）</option>
             </select>
 
-            <label class="field-label" for="allowanceInput">每月生活费（元，建议 800—5000）</label>
+            <label class="field-label" for="allowanceInput">每月生活费（元）</label>
             <input type="number" id="allowanceInput" min="500" max="20000" step="100" value="1800" />
 
             <label class="field-label" for="budgetInput">每日消费预算（元）</label>
             <input type="number" id="budgetInput" min="20" max="2000" step="10" value="80" />
 
-            <button class="btn" onclick="applySetup()">应用设定并重置开局余额</button>
-            <button class="btn secondary" onclick="openPage('home')">返回主屏</button>
+            <button class="btn" onclick="applySetup()">保存并更新开局余额</button>
+            <button class="btn danger" onclick="resetSave()">重置全部进度</button>
             <div class="log-box" id="setupMsg" style="margin-top:8px;color:#2c5e4f;"></div>
           </div>
         </div>
@@ -418,27 +473,10 @@
         </div>
         <div class="sub-body">
           <div class="card">
-            <div style="font-weight:700;margin-bottom:6px;" id="schedTitle">计算机科学学院 · 大一基础安排</div>
+            <div style="font-weight:700;margin-bottom:6px;" id="schedTitle">朔川大学 · 计算机科学学院</div>
             <div class="log-box" id="schedBody">• 单科总评 = 平时考勤与作业（40%）+ 期末考试表现（60%）
 • 60 分及格线，挂科需补考并影响奖学金与评优
-• 当前处于 2026 年秋季入学第 1 周</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 当前场景页 -->
-      <div id="page-scene" class="page sub-page">
-        <div class="sub-top">
-          <button class="back-btn" onclick="openPage('home')">&lt; 主屏</button>
-          <div class="sub-title">当前场景</div>
-          <span style="font-size:11px;color:#666;" id="sceneLoc">梅园 A 栋</span>
-        </div>
-        <div class="sub-body">
-          <div class="card">
-            <div style="font-weight:700;margin-bottom:6px;" id="sceneHeading">梅园 A 栋 · 上午</div>
-            <div class="log-box" id="sceneText">你在朔川大学梅园 A 栋宿舍里，窗外是初秋的校园风光。你可以去地图逛逛，或推进当前时段。</div>
-            <button class="btn" onclick="openPage('map')">打开朔川地图</button>
-            <button class="btn secondary" onclick="advanceSlot()">推进时段</button>
+• 当前学业积累：0</div>
           </div>
         </div>
       </div>
@@ -447,27 +485,50 @@
   </div>
 
   <script>
-    const state = {
-      month: 9,
-      day: 5,
-      weekdayIndex: 5, // 0=周一 ... 5=周六
-      week: 1,
-      timeSlots: ['上午', '下午', '晚上'],
-      slotIndex: 0,
-      clockBySlot: ['08:03', '14:20', '19:45'],
-      department: '计算机科学学院',
-      monthlyAllowance: 1800,
-      dailyBudget: 80,
-      spentToday: 0,
-      location: '梅园 A 栋',
-      money: 1800,
-      energy: 85,
-      ledger: ['• 2026年9月5日 开局生活费到账 +¥1800']
-    };
+    const SAVE_KEY = 'shuochuan_univ_sim_v1';
+
+    function createDefaultState() {
+      return {
+        month: 9,
+        day: 5,
+        weekdayIndex: 5,
+        week: 1,
+        timeSlots: ['上午', '下午', '晚上'],
+        slotIndex: 0,
+        clockBySlot: ['08:03', '14:20', '19:45'],
+        department: '计算机科学学院',
+        monthlyAllowance: 1800,
+        dailyBudget: 80,
+        spentToday: 0,
+        location: '梅园 A 栋',
+        money: 1800,
+        energy: 85,
+        study: 0,
+        sceneText: '你在朔川大学梅园 A 栋宿舍里，窗外是初秋的校园风光。你可以先整理一下行李，或者去地图逛逛。',
+        lastEventLog: '尚未执行本轮行动。',
+        ledger: ['• 2026年9月5日 开局生活费到账 +¥1800']
+      };
+    }
+
+    let state = createDefaultState();
+
+    function saveGame() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          state = Object.assign(createDefaultState(), JSON.parse(raw));
+        }
+      } catch (e) {}
+    }
 
     const weekdays = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 
-    // 校内 18 个交互点位
     const campusPlaces = [
       { name: '南门', cat: '服务', mins: 30, fare: 0, desc: '朔川大学主校门，临近南门商业街，出入人流密集。' },
       { name: '东门', cat: '服务', mins: 30, fare: 0, desc: '直通东门地铁站，日常通勤与外出兼职的必经通道。' },
@@ -489,7 +550,6 @@
       { name: '体育场', cat: '运动', mins: 30, fare: 0, desc: '包含跑道、球场与运动场地，适合锻炼与放松。' }
     ];
 
-    // 朔川市 10 大城区
     const cityPlaces = [
       { name: '青禾大学城', cat: '高校片区', mins: 35, fare: 3, desc: '朔川市高校聚集区，生活成本相对亲民，学生气息浓厚。' },
       { name: '南门商业街', cat: '商圈', mins: 30, fare: 2, desc: '紧邻校门的热闹街区，小吃店、奶茶店与小店林立。' },
@@ -501,6 +561,47 @@
       { name: '市立医院', cat: '医疗', mins: 45, fare: 6, desc: '朔川市综合性医院，科室齐全。' },
       { name: '高端娱乐区', cat: '高消费', mins: 60, fare: 18, desc: '朔川市高消费休闲娱乐聚集地，消费门槛较高。' },
       { name: '朔川火车站', cat: '交通枢纽', mins: 55, fare: 9, desc: '连接外地的铁路枢纽，往来旅客络绎不绝。' }
+    ];
+
+    const placeActions = {
+      '梅园 A 栋': [
+        { label: '整理床铺与书桌', meta: '耗时 30 分 · 体力 +8', mins: 30, cost: 0, earn: 0, energy: 8, study: 0, reason: '', text: '你把书本和日常物品摆顺手，宿舍看起来清爽了不少。' },
+        { label: '和室友聊聊天、听听校园新鲜事', meta: '耗时 45 分 · 体力 +5', mins: 45, cost: 0, earn: 0, energy: 5, study: 0, reason: '', text: '你们聊起开学的安排、院系趣事和食堂哪个窗口更好吃，气氛轻松。' }
+      ],
+      '一食堂': [
+        { label: '吃一份家常套餐', meta: '-¥16 · 耗时 30 分 · 体力 +18', mins: 30, cost: 16, earn: 0, energy: 18, study: 0, reason: '一食堂家常套餐', text: '热乎乎的饭菜下肚，胃里踏实了许多。' },
+        { label: '简单垫一口', meta: '-¥10 · 耗时 20 分 · 体力 +10', mins: 20, cost: 10, earn: 0, energy: 10, study: 0, reason: '一食堂简餐', text: '你挑了份清淡简餐，顺便控制住了今天的开支。' }
+      ],
+      '二食堂': [
+        { label: '尝尝特色档口', meta: '-¥22 · 耗时 35 分 · 体力 +22', mins: 35, cost: 22, earn: 0, energy: 22, study: 0, reason: '二食堂特色餐', text: '二食堂窗口香气扑鼻，你吃得相当满足。' }
+      ],
+      '图书馆': [
+        { label: '安静自习看书', meta: '耗时 60 分 · 体力 -10 · 学业 +4', mins: 60, cost: 0, earn: 0, energy: -10, study: 4, reason: '', text: '翻开教材和笔记，图书馆里只有翻书声和键盘声，你渐渐进入状态。' }
+      ],
+      '公共教学楼': [
+        { label: '提前熟悉教室与旁听学习', meta: '耗时 45 分 · 体力 -8 · 学业 +3', mins: 45, cost: 0, earn: 0, energy: -8, study: 3, reason: '', text: '你在教室后排坐下，记下了一些课程重点与老师习惯。' }
+      ],
+      '学院楼': [
+        { label: '留意院系通知与公告栏', meta: '耗时 30 分 · 体力 -4 · 学业 +2', mins: 30, cost: 0, earn: 0, energy: -4, study: 2, reason: '', text: '学院楼公告栏贴着选课、讲座和奖助学金相关的通知，你顺手拍了几张。' }
+      ],
+      '校园超市': [
+        { label: '买瓶矿泉水与小零食', meta: '-¥8 · 耗时 20 分 · 体力 +6', mins: 20, cost: 8, earn: 0, energy: 6, study: 0, reason: '校园超市补给', text: '拎着补给袋走出超市，顺便吹了会儿风。' }
+      ],
+      '体育场': [
+        { label: '慢跑几圈放松身心', meta: '耗时 45 分 · 体力 -12 · 学业 +1', mins: 45, cost: 0, earn: 0, energy: -12, study: 1, reason: '', text: '沿着跑道跑完几圈，出了一身薄汗，脑子清醒了不少。' }
+    ],
+      '南门商业街': [
+        { label: '逛街散心', meta: '-¥25 · 耗时 45 分 · 体力 +10', mins: 45, cost: 25, earn: 0, energy: 10, study: 0, reason: '南门商业街消费', text: '街边小店琳琅满目，你挑了点喜欢的小吃和日常小物。' },
+        { label: '帮小店做短期帮工', meta: '+¥55 · 耗时 60 分 · 体力 -15', mins: 60, cost: 0, earn: 55, energy: -15, study: 0, reason: '商业街短期兼职', text: '忙完一段时间的整理与接待，老板爽快地结了今天的工钱。' }
+      ],
+      '市中心': [
+        { label: '逛逛繁华商圈', meta: '-¥65 · 耗时 60 分 · 体力 -8', mins: 60, cost: 65, earn: 0, energy: -8, study: 0, reason: '市中心商圈消费', text: '市中心节奏很快，橱窗和人流都带着浓厚的都市感。' }
+      ]
+    };
+
+    const defaultActions = [
+      { label: '在附近走走、观察周围环境', meta: '耗时 30 分 · 体力 -4', mins: 30, cost: 0, earn: 0, energy: -4, study: 0, reason: '', text: '你绕着周围转了一圈，记住了路线和环境细节。' },
+      { label: '原地稍作休息', meta: '耗时 30 分 · 体力 +8', mins: 30, cost: 0, earn: 0, energy: 8, study: 0, reason: '', text: '你找了个安静的角落坐下歇了会儿，缓了口气。' }
     ];
 
     let currentScope = '校内';
@@ -529,7 +630,15 @@
       state.spentToday = 0;
       state.ledger.unshift(`• 设定更新：${dept}，生活费 ¥${allowance} 到账，日预算 ¥${budget}`);
       document.getElementById('setupMsg').textContent = `已保存！当前就读于朔川大学${dept}，余额已设为 ¥${allowance}。`;
+      saveGame();
       render();
+    }
+
+    function resetSave() {
+      localStorage.removeItem(SAVE_KEY);
+      state = createDefaultState();
+      saveGame();
+      openPage('home');
     }
 
     function switchScope(scope) {
@@ -563,9 +672,31 @@
       state.energy = Math.max(0, state.energy - (place.fare > 0 ? 8 : 5));
       advanceMinutes(place.mins);
       const fareText = place.fare > 0 ? `，交通费 -¥${place.fare}` : '';
+      state.sceneText = place.desc;
       document.getElementById('mapLog').textContent = `你前往「${place.name}」（耗时${place.mins}分钟${fareText}）。\n${place.desc}`;
-      document.getElementById('sceneHeading').textContent = `${place.name} · ${state.timeSlots[state.slotIndex]}`;
-      document.getElementById('sceneText').textContent = place.desc;
+      saveGame();
+      render();
+    }
+
+    function doAction(act) {
+      if (act.cost > 0 && state.money < act.cost) {
+        alert(`余额不足（需要 ¥${act.cost}）！`);
+        return;
+      }
+      if (act.cost > 0) {
+        state.money -= act.cost;
+        state.spentToday += act.cost;
+        state.ledger.unshift(`• ${state.month}/${state.day} ${act.reason} -¥${act.cost}`);
+      }
+      if (act.earn > 0) {
+        state.money += act.earn;
+        state.ledger.unshift(`• ${state.month}/${state.day} ${act.reason} +¥${act.earn}`);
+      }
+      state.energy = Math.max(0, Math.min(100, state.energy + (act.energy || 0)));
+      state.study = Math.max(0, state.study + (act.study || 0));
+      advanceMinutes(act.mins || 30);
+      state.lastEventLog = `${act.label}：\n${act.text}`;
+      saveGame();
       render();
     }
 
@@ -584,13 +715,15 @@
         return;
       }
       state.energy = Math.min(100, state.energy + 10);
-      document.getElementById('sceneText').textContent = `时间来到${state.timeSlots[state.slotIndex]}，朔川大学与朔川市的节奏也随之变化。`;
+      state.lastEventLog = `时间来到${state.timeSlots[state.slotIndex]}，体力恢复 +10。`;
+      saveGame();
       render();
     }
 
     function sleepNextDay() {
       const diff = state.dailyBudget - state.spentToday;
-      const tip = diff >= 0 ? `今日结余 ¥${diff}` : `今日超支 ¥${Math.abs(diff)}`;
+      const budgetLine = diff >= 0 ? `预算结余：+¥${diff}` : `预算超支：-¥${Math.abs(diff)}`;
+      const summary = `${state.month}月${state.day}日结算：今日花销 ¥${state.spentToday}（${budgetLine}），入睡休息后体力恢复 +25。`;
       state.day += 1;
       state.weekdayIndex = (state.weekdayIndex + 1) % 7;
       if (state.weekdayIndex === 0) state.week += 1;
@@ -598,7 +731,9 @@
       state.clockBySlot = ['08:03', '14:20', '19:45'];
       state.energy = Math.min(100, state.energy + 25);
       state.spentToday = 0;
-      alert(`进入新的一天：${state.month}月${state.day}日（${weekdays[state.weekdayIndex]}）\n结算：${tip}`);
+      state.lastEventLog = summary;
+      saveGame();
+      alert(`进入新的一天：${state.month}月${state.day}日（${weekdays[state.weekdayIndex]}）\n${summary}`);
       render();
     }
 
@@ -610,12 +745,14 @@
       state.money -= amount;
       state.spentToday += amount;
       state.ledger.unshift(`• ${state.month}/${state.day} ${reason} -¥${amount}`);
+      saveGame();
       render();
     }
 
     function earnMoney(amount, reason) {
       state.money += amount;
       state.ledger.unshift(`• ${state.month}/${state.day} ${reason} +¥${amount}`);
+      saveGame();
       render();
     }
 
@@ -649,17 +786,32 @@
         });
     }
 
+    function renderActions() {
+      const box = document.getElementById('actionList');
+      box.innerHTML = '';
+      const actions = placeActions[state.location] || defaultActions;
+      actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.className = 'action-btn';
+        btn.innerHTML = `${act.label}<span class="action-meta">${act.meta}</span>`;
+        btn.onclick = () => doAction(act);
+        box.appendChild(btn);
+      });
+    }
+
     function render() {
       const slotName = state.timeSlots[state.slotIndex];
       document.getElementById('clockText').textContent = state.clockBySlot[state.slotIndex];
       document.getElementById('locShort').textContent = state.location;
       document.getElementById('mapLocLabel').textContent = state.location;
       document.getElementById('sceneLoc').textContent = state.location;
+      document.getElementById('nextEventTitle').textContent = `身处「${state.location}」· 点开做选择`;
       document.getElementById('dateMain').textContent = `${state.month}月${state.day}日`;
       document.getElementById('dateSub').textContent = `${weekdays[state.weekdayIndex]} · 第${state.week}周 · ${slotName}`;
       document.getElementById('deptBadge').textContent = `${state.department} · 月生活费 ¥${state.monthlyAllowance}`;
       document.getElementById('hudMoney').textContent = state.money;
       document.getElementById('hudEnergy').textContent = state.energy;
+      document.getElementById('hudStudy').textContent = state.study;
       document.getElementById('hudSpent').textContent = state.spentToday;
       document.getElementById('walletBalance').textContent = state.money;
       document.getElementById('walletBalance2').textContent = state.money;
@@ -669,9 +821,16 @@
       document.getElementById('ledgerLog').textContent = state.ledger.slice(0, 14).join('\n');
       document.getElementById('schedDeptShort').textContent = state.department.slice(0, 4);
       document.getElementById('schedTitle').textContent = `朔川大学 · ${state.department}`;
+      document.getElementById('schedBody').textContent =
+        `• 单科总评 = 平时考勤与作业（40%）+ 期末考试表现（60%）\n• 60 分及格线，挂科需补考并影响奖学金与评优\n• 当前学业积累：${state.study}`;
+      document.getElementById('sceneHeading').textContent = `${state.location} · ${slotName}`;
+      document.getElementById('sceneText').textContent = state.sceneText;
+      document.getElementById('eventLog').textContent = state.lastEventLog;
       renderMap();
+      renderActions();
     }
 
+    loadGame();
     render();
   </script>
 </body>
