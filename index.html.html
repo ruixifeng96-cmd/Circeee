@@ -1,0 +1,1920 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>澜江大学 · 四季来信</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      background: #dfe7e3;
+      color: #233932;
+      font:
+        14px/1.65 system-ui,
+        sans-serif;
+      --green: #175946;
+      --pale: #edf4ee;
+    }
+    main {
+      max-width: 540px;
+      margin: auto;
+      height: 100dvh;
+      background: #fffefa;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 45px #1232;
+    }
+    header,
+    footer {
+      padding: 12px 17px;
+      background: white;
+    }
+    header {
+      padding-top: max(12px, env(safe-area-inset-top));
+      border-bottom: 1px solid #eee;
+    }
+    footer {
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      box-shadow: 0 -5px 20px #1431;
+    }
+    .row,
+    header,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      justify-content: space-between;
+    }
+    nav > * {
+      flex: 1;
+      padding: 7px 0;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      border: none;
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--pale);
+      cursor: pointer;
+    }
+    button {
+      font-weight: 600;
+      color: var(--green);
+    }
+    button:active {
+      opacity: 0.6;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+      min-width: 0;
+      width: 100%;
+      background: #f5f6f3;
+      cursor: text;
+    }
+    textarea {
+      resize: vertical;
+      flex: 1;
+    }
+    strong,
+    .go {
+      background: var(--green);
+      color: white;
+    }
+    small,
+    label {
+      display: block;
+      font-size: 12px;
+      color: #687971;
+    }
+    b {
+      font-size: 15px;
+    }
+    #book {
+      flex: 1;
+      overflow: auto;
+      padding: 17px 21px;
+      overflow-wrap: anywhere;
+    }
+    article {
+      white-space: pre-wrap;
+      font:
+        17px/1.95 "Songti SC",
+        serif;
+      margin-bottom: 19px;
+    }
+    .user,
+    .system {
+      font: 14px/1.7 system-ui;
+      color: var(--green);
+      border-left: 2px solid;
+      padding: 7px 12px;
+      background: var(--pale);
+    }
+    .system {
+      background: none;
+      border: 0;
+      font-size: 12px;
+      text-align: center;
+      color: #856337;
+    }
+    #choices {
+      max-height: 17dvh;
+      overflow: auto;
+    }
+    #choices button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-weight: 500;
+      background: none;
+      padding: 6px 4px;
+      border-bottom: 1px solid #eee;
+      border-radius: 0;
+    }
+    #choices button:before {
+      content: "↗";
+      margin-right: 10px;
+      color: #ae884b;
+    }
+    footer .row {
+      margin: 9px 0;
+    }
+    nav button,
+    header button {
+      background: none;
+    }
+    dialog {
+      padding: 0;
+      border: 0;
+      border-radius: 25px;
+      background: #f6f7f3;
+      width: min(94vw, 470px);
+      color: inherit;
+      max-height: 92dvh;
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+    dialog::backdrop {
+      background: #12272188;
+      backdrop-filter: blur(5px);
+    }
+    #bar {
+      position: sticky;
+      top: 0;
+      background: white;
+      padding: 12px;
+      z-index: 5;
+    }
+    #body {
+      padding: 14px;
+    }
+    section {
+      background: white;
+      padding: 14px;
+      border-radius: 17px;
+      margin-bottom: 11px;
+      white-space: pre-wrap;
+    }
+    section button,
+    section input,
+    section select {
+      margin-top: 7px;
+    }
+    section button {
+      margin-right: 5px;
+    }
+    label {
+      margin-top: 9px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px 4px;
+    }
+    .grid button {
+      background: none;
+      color: white;
+      padding: 0;
+      font-size: 12px;
+    }
+    i {
+      display: grid;
+      place-items: center;
+      font: 23px system-ui;
+      width: 49px;
+      height: 49px;
+      border-radius: 15px;
+      margin: 0 auto 5px;
+      box-shadow: 0 6px 12px #1022;
+    }
+    .home {
+      min-height: 78dvh;
+      background:
+        radial-gradient(ellipse at 90% 80%, #d4a673, transparent 55%),
+        linear-gradient(145deg, #163f39, #609591);
+      border: 6px solid #152424;
+      border-radius: 35px;
+    }
+    .home #bar {
+      background: none;
+      color: white;
+    }
+    .home #body {
+      padding: 20px 14px;
+    }
+    h1 {
+      font:
+        32px Georgia,
+        serif;
+      margin: 4px 0 16px;
+      color: white;
+      text-align: center;
+    }
+    #notice {
+      position: fixed;
+      bottom: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #203e36;
+      color: white;
+      border-radius: 16px;
+      padding: 12px;
+      width: max-content;
+      max-width: 85%;
+    }
+    #notice:empty {
+      display: none;
+    }
+    .map {
+      position: relative;
+      height: 460px;
+      background:
+        linear-gradient(
+          165deg,
+          transparent 44%,
+          #b3d6de 45% 51%,
+          transparent 52%
+        ),
+        repeating-linear-gradient(90deg, #d5e7ce 0 30%, white 30% 32%);
+      border-radius: 16px;
+    }
+    .map button {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 6px;
+      font-size: 12px;
+      box-shadow: 0 3px 7px #1522;
+      white-space: nowrap;
+    }
+    @media (max-height: 550px) {
+      #choices {
+        display: none;
+      }
+      header,
+      footer {
+        padding: 4px 10px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div id="clock"></div>
+      <div>
+        <button id="cash" onclick="wallet()"></button
+        ><button onclick="settings()">设置</button>
+      </div>
+    </header>
+    <div id="book"></div>
+    <footer>
+      <div id="choices"></div>
+      <div class="row">
+        <textarea
+          id="act"
+          rows="1"
+          maxlength="700"
+          placeholder="你想做什么，或想说什么？"
+        ></textarea
+        ><button class="go" id="send" onclick="run()">发送</button>
+      </div>
+      <nav>
+        <button onclick="study()">教务</button
+        ><button onclick="wardrobe()">穿搭</button
+        ><button class="go" onclick="phone()">手机</button
+        ><button onclick="sleep()">睡觉</button
+        ><button onclick="statusPage()">状态</button>
+      </nav>
+    </footer>
+  </main>
+  <dialog id="panel">
+    <div class="row" id="bar"></div>
+    <div id="body"></div>
+    <div id="note"></div>
+  </dialog>
+  <div id="notice"></div>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id),
+      D = $("panel"),
+      K = "lanjiang_v3",
+      dorm = "梅园 A 栋";
+    const places = [
+      dorm,
+      "一食堂",
+      "二食堂",
+      "松园",
+      "菜鸟驿站",
+      "研究生公寓",
+      "公共教学楼",
+      "学院楼",
+      "实验楼",
+      "图书馆",
+      "学生活动中心",
+      "艺术中心",
+      "体育场",
+      "体育馆",
+      "校医院",
+      "北门",
+      "南门",
+      "东门",
+      "青禾大学城",
+      "南门商业街",
+      "东门地铁站",
+      "市中心",
+      "沿江夜市",
+      "高新区",
+      "老城区",
+      "市立医院",
+      "高端娱乐区",
+      "澜江火车站",
+    ];
+    const departments = [
+      "金融与经济学院",
+      "新闻与传媒学院",
+      "外国语学院",
+      "艺术与设计学院",
+      "计算机科学学院",
+    ];
+    const classes = [
+      "高等数学 微观经济学 大学英语 金融学导论",
+      "传播学概论 新闻采写基础 摄影与剪辑实务 大学英语",
+      "综合英语精读 英语口语与语音 第二外语入门 跨文化交际",
+      "设计素描与色彩 艺术史论 服装与审美构成 大学英语",
+      "高等数学 C语言程序设计 离散数学 大学英语",
+    ];
+    const courses = (i) =>
+      classes[i]
+        .split(" ")
+        .map((name, j) => ({
+          name,
+          room: places[[7, 6, 8, 6][j]],
+          day: "周" + "一二三四"[j] + " " + ["09", "10", "14", "09"][j] + ":00",
+          score: 75,
+          absent: 0,
+        }));
+    const people = [
+      [
+        "林知夏",
+        "19 岁室友，自律热心，重承诺",
+        35,
+        9,
+        1,
+        "我把窗边的座位留给你了。",
+      ],
+      [
+        "苏蔓",
+        "19 岁室友，擅长美妆，喜欢尝鲜",
+        25,
+        11,
+        19,
+        "南门新开了一家古着店，要一起去吗？",
+      ],
+      [
+        "唐小果",
+        "19 岁室友，动漫社成员，消息灵通",
+        30,
+        10,
+        4,
+        "墙上捞白箱子的女生，是你吗？",
+      ],
+      [
+        "陆星河",
+        "21 岁计算机学长，寡言，忙于竞赛",
+        10,
+        8,
+        9,
+        "实验楼的门禁卡办好了吗？",
+      ],
+      [
+        "周野",
+        "20 岁篮球队主力，直率热情",
+        15,
+        13,
+        12,
+        "周日来看球吗？给你留前排。",
+      ],
+      ["陈景明", "36 岁副教授，重视课堂表现", 10, 6, 7, "答疑请先准备好问题。"],
+      [
+        "赵凯",
+        "29 岁辅导员，讲究程序和面子",
+        10,
+        7,
+        7,
+        "有困难可以咨询助学岗。",
+      ],
+      [
+        "阿 Ken",
+        "27 岁商业摄影师，善于谈价",
+        0,
+        23,
+        22,
+        "高新区的棚拍，有兴趣看样片吗？",
+      ],
+      [
+        "周宴礼",
+        "38 岁投资人，注重隐私和约定",
+        0,
+        21,
+        26,
+        "周末有一场展览，可以聊聊。",
+      ],
+      ["强哥", "32 岁催收员，咄咄逼人", 0, 24, 24, "请核对逾期账单。"],
+    ];
+    const clothes = {
+      hoodie: ["米白卫衣与牛仔裤", 62],
+      dress: ["浅蓝格纹连衣裙", 74],
+      sport: ["灰色运动套装", 68],
+      sexy: ["黑色露肩针织衫与短裙", 84],
+      jk: ["学院百褶裙", 79],
+      silk: ["香槟色礼裙", 92],
+      lace: ["蕾丝睡裙", 88],
+    };
+    const goods = [
+      ["学院百褶裙", 198, "jk"],
+      ["香槟色礼裙", 880, "silk"],
+      ["蕾丝睡裙", 240, "lace"],
+      ["丝绒口红", 340],
+      ["补水面膜", 28],
+      ["卫生巾", 28],
+      ["防护用品", 45],
+      ["验孕棒", 25],
+    ];
+    const jobs = [
+      ["窗口打饭", 1, 180, 25, 45],
+      ["整理馆藏", 9, 120, 16, 40],
+      ["派发传单", 19, 150, 24, 55],
+      ["家教", 18, 120, 20, 120],
+      ["摄影助理", 23, 120, 25, 300],
+      ["晚宴接待", 21, 180, 30, 400],
+    ];
+    const start = () => ({
+      version: 3,
+      playerName: "林晚",
+      profile: "19 岁，女生，刚搬进梅园 402",
+      department: departments[1],
+      monthlyAllowance: 1800,
+      dailyBudget: 60,
+      dayCount: 0,
+      minutes: 483,
+      location: dorm,
+      outfitId: "hoodie",
+      ownedOutfits: ["hoodie", "dress", "sport", "sexy"],
+      money: 1800,
+      debt: 0,
+      debtDueDays: 0,
+      spentToday: 0,
+      energy: 85,
+      mood: 75,
+      cycleDay: 6,
+      cycleLength: 29,
+      charmBonus: 0,
+      purity: 100,
+      courses: courses(1),
+      npcs: people.map(([name, desc, rel, , , text]) => ({
+        name,
+        desc,
+        rel,
+        chats: [{ text }],
+        memory: [],
+      })),
+      group402: [{ sender: "苏蔓", text: "中午二食堂见？" }],
+      bag: ["基础护肤品"],
+      orders: [],
+      xProfile: { followers: 18, earned: 0 },
+      xPosts: [{ name: "阿 Ken", text: "征集澜江秋天的第一张街拍。" }],
+      wallPosts: [
+        {
+          tag: "寻人",
+          text: "今早南门拉白箱子的同学，你的钥匙扣掉了，放在门卫室了。",
+        },
+      ],
+      miyueCards: [
+        {
+          title: "市中心 · 开幕晚宴",
+          host: "周宴礼",
+          desc: "今晚七点，缺一位懂摄影的同行人。",
+        },
+        {
+          title: "高新区 · 人像试镜",
+          host: "阿 Ken",
+          desc: "想先聊聊作品的授权范围吗？",
+        },
+      ],
+      priv: { currentPartner: "单身", counts: {} },
+      ledger: [{ date: "2026/9/5", text: "首期生活费", amount: 1800 }],
+      memos: [],
+      projects: [],
+      facts: [],
+      events: [],
+      grades: [],
+      history: [
+        {
+          role: "assistant",
+          content:
+            "九月的风把一张薄薄的迎新单吹到你脚边。纸上印着澜江大学的钟楼，背面有人用蓝笔画了一条从南门通往梅园的小路。\n\n402 的门虚掩着。里面传来胶带撕开的声音，接着有人问：“靠窗这张桌子，是不是留给林晚的？”\n\n你的手机轻轻震了一下。寝室群里多了三条消息，屏幕上方还压着一条校园墙的寻人帖。",
+        },
+      ],
+      choices: ["推开 402 的门，向室友打招呼", "打开微聊", "去一食堂吃早饭"],
+    });
+    let s = start(),
+      url = "",
+      token = "",
+      busy = false,
+      cart = [],
+      secret = true;
+    function read(raw) {
+      let a = JSON.parse(raw),
+        v = start();
+      if (
+        ![1, 3].includes(a.version) ||
+        !departments.includes(a.department) ||
+        !Array.isArray(a.history) ||
+        !a.history.length
+      )
+        throw Error();
+      for (let k of Object.keys(v))
+        if (k in a) {
+          if (
+            Array.isArray(v[k]) !== Array.isArray(a[k]) ||
+            typeof v[k] !== typeof a[k] ||
+            a[k] === null
+          )
+            throw Error();
+          if (typeof v[k] === "number" && !Number.isFinite(a[k])) throw Error();
+          v[k] = a[k];
+        }
+      if (
+        v.projects.some((a) => !Array.isArray(a.steps)) ||
+        !v.courses.length ||
+        !v.npcs.length ||
+        !clothes[v.outfitId] ||
+        v.minutes < 0 ||
+        v.minutes >= 1440 ||
+        v.dayCount < 0 ||
+        v.dayCount > 100000
+      )
+        throw Error();
+      for (let k of [
+        "courses",
+        "history",
+        "orders",
+        "ledger",
+        "wallPosts",
+        "xPosts",
+        "miyueCards",
+        "group402",
+        "grades",
+        "events",
+      ])
+        for (let o of v[k]) if (!o || typeof o !== "object") throw Error();
+      v.npcs = people.map(([name], i) => ({
+        ...start().npcs[i],
+        ...v.npcs.find((n) => n.name === name),
+      }));
+      for (let n of v.npcs)
+        if (
+          !Array.isArray(n.chats) ||
+          !Array.isArray(n.memory) ||
+          n.chats.some((m) => !m)
+        )
+          throw Error();
+      for (let p of [...v.wallPosts, ...v.xPosts])
+        if (!Array.isArray(p.comments)) p.comments = [];
+      v.version = 3;
+      return v;
+    }
+    function tell(t) {
+      let e = D.open ? $("note") : $("notice");
+      e.textContent = t;
+      e.style.cssText = D.open
+        ? "position:sticky;bottom:0;background:#243e36;color:white;text-align:center;padding:9px"
+        : "";
+      clearTimeout(e.tm);
+      e.tm = setTimeout(() => {
+        e.textContent = "";
+        e.style.cssText = "";
+      }, 4000);
+    }
+    try {
+      let r =
+        localStorage.getItem(K) || localStorage.getItem("lanjiang_sim_v1");
+      if (r) s = read(r);
+      url = localStorage.getItem(K + "url") || "";
+    } catch {
+      tell("旧存档读取失败，请用备份导入");
+    }
+    const date = (d = s.dayCount) => new Date(Date.UTC(2026, 8, 5 + d)),
+      day = (d = s.dayCount) =>
+        date(d).toISOString().slice(0, 10).replace(/-0?/g, "/"),
+      week = () => "周" + "日一二三四五六"[date().getUTCDay()],
+      time = () => new Date(s.minutes * 60000).toISOString().slice(11, 16),
+      cap = () => (s.cycleDay <= 5 ? 80 : 100),
+      clamp = (x, m = 100) => Math.min(m, Math.max(0, x)),
+      charm = () =>
+        clothes[s.outfitId][1] +
+        s.charmBonus +
+        (s.cycleDay >= 6 && s.cycleDay <= 11 ? 5 : 0);
+    function el(parent, tag, text, cls = "") {
+      let e = document.createElement(tag);
+      e.textContent = text;
+      e.className = cls;
+      parent.append(e);
+      return e;
+    }
+    function btn(p, t, f, c) {
+      let b = el(p, "button", t, c);
+      b.onclick = () => {
+        if (!busy) f();
+      };
+      return b;
+    }
+    function card(t = "", desc = "") {
+      let p = el($("body"), "section", "");
+      if (t) el(p, "b", t);
+      if (desc) el(p, "div", desc);
+      return p;
+    }
+    function field(p, t, v = "", type = "text") {
+      el(p, "label", t);
+      let a = el(p, "input", "");
+      a.type = type;
+      a.value = v;
+      return a;
+    }
+    function page(t, back = phone) {
+      if (busy) return;
+      D.className = "";
+      $("bar").replaceChildren();
+      $("body").replaceChildren();
+      $("note").textContent = "";
+      $("note").style.cssText = "";
+      if (back) btn($("bar"), "‹ 返回", back);
+      el($("bar"), "b", t);
+      btn($("bar"), "关闭", () => D.close());
+      if (!D.open) D.showModal();
+      D.scrollTop = 0;
+    }
+    function log(content, role = "system") {
+      s.history.push({ role, content });
+    }
+    function draw(n = 45) {
+      $("clock").innerText =
+        day() +
+        " " +
+        week() +
+        " " +
+        time() +
+        "\n" +
+        s.location +
+        " · " +
+        (token ? "AI" : "本地") +
+        " · 体力 " +
+        s.energy;
+      $("cash").textContent = "¥" + s.money;
+      let b = $("book");
+      b.replaceChildren();
+      if (s.history.length > n)
+        btn(b, "阅读更早记录", () => {
+          let h = b.scrollHeight;
+          draw(n + 50);
+          b.scrollTop = b.scrollHeight - h;
+        });
+      s.history
+        .slice(-n)
+        .forEach((m) =>
+          el(
+            b,
+            "article",
+            m.content,
+            m.role === "user" ? "user" : m.role === "system" ? "system" : "",
+          ),
+        );
+      if (busy) el(b, "small", "正在等待回复…");
+      b.scrollTop = b.scrollHeight;
+      $("choices").replaceChildren();
+      s.choices.slice(0, 3).forEach((t) => btn($("choices"), t, () => run(t)));
+      $("send").disabled = busy;
+    }
+    function save() {
+      draw();
+      try {
+        localStorage.setItem(K, JSON.stringify(s));
+      } catch {
+        tell("本地保存失败，请立即导出存档");
+      }
+    }
+    function cash(text, amount) {
+      s.money = Math.round((s.money + amount) * 100) / 100;
+      if (amount < 0) s.spentToday -= amount;
+      s.ledger.unshift({ date: day(), text, amount });
+    }
+    function valid(m, c = 0, e = 0) {
+      let t =
+        s.minutes + m >= 1440
+          ? "本次行动会跨天，请先结算睡觉"
+          : c > s.money
+            ? "余额不足"
+            : e > s.energy
+              ? "体力不足，请先休息"
+              : "";
+      if (t) tell(t);
+      return !t;
+    }
+    function pos(i) {
+      let h = s.minutes / 60,
+        p = people[i];
+      if (h < 9 || h >= 21)
+        return i < 3 ? dorm : i === 3 ? "松园" : i === 4 ? "体育场" : "离线";
+      return places[p[h < 14 ? 3 : 4]];
+    }
+    function active() {
+      return s.npcs.filter((n, i) => i < 9 || (s.debt && s.debtDueDays <= -3));
+    }
+    function near() {
+      return active().filter((n, i) => pos(i) === s.location);
+    }
+    function tick(m) {
+      let old = s.minutes;
+      s.minutes += m;
+      if (old < 1020 && s.minutes >= 1020) {
+        let i = s.dayCount % 5,
+          n = s.npcs[i],
+          text = [
+            "自习室有人落了本笔记，我送去服务台了。",
+            "我跟小果把周末的摊位订好了！",
+            "摄影社在找人写校刊，你要看看吗？",
+            "今晚要调程序，可能回消息很慢。",
+            "训练改室内了，别跑空。",
+          ][i];
+        n.chats.push({ text, time: time() });
+        log(n.name + " 发来了微聊消息");
+        n.memory.push(day() + text);
+      }
+    }
+    function hints() {
+      if (["一食堂", "二食堂"].includes(s.location))
+        return ["看看菜单", "打开地图", "休息半小时"];
+      return [
+        near().length ? "和" + near()[0].name + "打招呼" : "看看附近有什么人",
+        "打开地图",
+        "休息半小时",
+      ];
+    }
+    function doIt(t, m, c = 0, e = 0, change = () => {}, story = "") {
+      if (!valid(m, c, e)) return;
+      D.close();
+      log(t, "user");
+      tick(m);
+      if (c) cash(t, -c);
+      s.energy = clamp(s.energy - e, cap());
+      change();
+      if (story) log(story, "assistant");
+      log(
+        time() +
+          " · " +
+          s.location +
+          " · " +
+          m +
+          " 分钟" +
+          (c ? " · −¥" + c : "") +
+          (near().length
+            ? " · 附近有" +
+              near()
+                .map((n) => n.name)
+                .join("、")
+            : ""),
+      );
+      s.choices = hints();
+      save();
+    }
+    function phone() {
+      page(time() + "　澜江", null);
+      D.className = "home";
+      el($("body"), "h1", day().slice(5) + "　" + week());
+      let p = card(
+        "今日 · " + s.location,
+        "预算剩余 ¥" +
+          (s.dailyBudget - s.spentToday) +
+          "　待取 " +
+          s.orders.filter((o) => o.status === "ready").length +
+          " 件",
+      );
+      btn(p, s.events[0]?.text || "查看日程与约定 ›", memo);
+      let g = el($("body"), "div", "", "grid");
+      [
+        ["微聊", "聊", contacts],
+        ["校园墙", "墙", () => feed(false)],
+        ["教务", "课", study],
+        ["地图", "⌖", () => map()],
+        ["淘饱", "淘", shop],
+        ["菜鸟", "箱", orders],
+        ["闲置", "♻", idle],
+        ["兼职猫", "职", work],
+        ["钱包", "¥", wallet],
+        ["月光", "☾", loan],
+        ["备忘录", "记", memo],
+        ["活动", "✦", club],
+        ["X", "𝕏", () => feed(true)],
+        ["觅约", "♡", meet],
+        ["健康", "♥", statusPage],
+        ["设置", "⚙", settings],
+      ].forEach(([name, icon, f], i) => {
+        let b = btn(g, "", f);
+        el(b, "i", icon).style.background = [
+          "#159967",
+          "#406ba6",
+          "#377fbe",
+          "#468984",
+          "#e56428",
+          "#e2993f",
+          "#329674",
+          "#317890",
+          "#389b7b",
+          "#665caa",
+          "#c08537",
+          "#b75b48",
+          "#172822",
+          "#995380",
+          "#d26875",
+          "#607782",
+        ][i];
+        b.append(name);
+      });
+    }
+    function map(city = false) {
+      page("地图 · " + s.location);
+      let p = card();
+      btn(p, "校园 18", () => map(false), city ? "" : "go");
+      btn(p, "澜江市 10", () => map(true), city ? "go" : "");
+      let g = el($("body"), "div", "", "map");
+      places.slice(city ? 18 : 0, city ? 28 : 18).forEach((t, i) => {
+        let b = btn(g, t, () => route(t), t === s.location ? "go" : "");
+        b.style.left = (city ? 25 + (i % 2) * 50 : 17 + (i % 3) * 33) + "%";
+        b.style.top =
+          (city ? 10 + 18 * Math.floor(i / 2) : 8 + 16 * Math.floor(i / 3)) +
+          "%";
+      });
+    }
+    function route(t, after) {
+      page("前往" + t, () => map(places.indexOf(t) >= 18));
+      let p = card(s.location + " → " + t);
+      if (t === s.location) {
+        el(p, "div", "已经到达");
+        if (t === "一食堂" || t === "二食堂")
+          for (let [food, x] of [
+            ["豆浆包子", 6],
+            ["番茄炒蛋盖饭", 12],
+            ["麻辣香锅", 22],
+          ])
+            btn(p, food + " ¥" + x, () => doIt(food, 30, x, -12));
+        return;
+      }
+      let city = Math.max(places.indexOf(t), places.indexOf(s.location)),
+        d = city >= 18 ? city - 17 : 0;
+      for (let [mode, m, c] of d
+        ? [
+            ["步行", 45 + d * 9, 0],
+            ["地铁", 18 + d * 3, 2 + (d % 5)],
+            ["打车", 12 + d * 2, 15 + 5 * d],
+          ]
+        : [["步行", 10, 0]]) {
+        btn(p, mode + " " + m + " 分 · ¥" + c, () =>
+          doIt(
+            mode + "去" + t,
+            m,
+            c,
+            0,
+            () => {
+              s.location = t;
+              if (t === dorm && s.minutes >= 1380) log("晚归登记已记录");
+              if (after) after();
+            },
+            t === "图书馆"
+              ? "旋转门隔开了蝉鸣。靠窗的桌角压着一张手绘的旧校区地图。"
+              : "",
+          ),
+        );
+      }
+    }
+    function wallet() {
+      page("每日记账");
+      let risk = s.debt
+        ? s.debtDueDays <= -3
+          ? "严重逾期"
+          : s.debtDueDays < 0 || s.debt >= 3000
+            ? "约谈预警"
+            : "待还账单"
+        : s.money < 50
+          ? "余额不足 50 元"
+          : s.spentToday > s.dailyBudget
+            ? "今日超支"
+            : "预算内";
+      let p = card(
+        "¥" + s.money + " · " + risk,
+        "今天花了 " +
+          s.spentToday +
+          " / " +
+          s.dailyBudget +
+          " 元\n下次生活费 " +
+          day(s.dayCount + 30 - (s.dayCount % 30)),
+      );
+      btn(p, "月光 · 待还 ¥" + s.debt, loan);
+      let a = card("流水");
+      s.ledger.forEach((x) =>
+        el(
+          a,
+          "div",
+          x.date + " " + x.text + " " + (x.amount > 0 ? "+" : "") + x.amount,
+        ),
+      );
+    }
+    function loan() {
+      page("月光 · 虚构借贷");
+      let p = card(
+        "待还 ¥" + s.debt,
+        s.debt
+          ? "距到期 " + s.debtDueDays + " 天，逾期每日加收 5%"
+          : "7 天期，利息 20%，逾期每日加收 5%",
+      );
+      if (!s.debt)
+        [500, 1000, 3000, 5000].forEach((x) =>
+          btn(p, "借 " + x + " 还 " + x * 1.2, () => {
+            if (confirm("确认借款并在七天内还清？"))
+              doIt("月光放款", 5, 0, 0, () => {
+                cash("月光放款", x);
+                s.debt = x * 1.2;
+                s.debtDueDays = 7;
+              });
+          }),
+        );
+      else
+        [...new Set([Math.min(500, s.debt), s.debt])].forEach((x) =>
+          btn(p, "偿还 ¥" + x, () =>
+            doIt("还款", 5, x, 0, () => (s.debt -= x)),
+          ),
+        );
+    }
+    function work() {
+      page("兼职猫");
+      jobs.forEach(([n, l, m, e, w]) => {
+        let p = card(
+          n + " · ¥" + w,
+          places[l] + " · " + m + " 分钟 · 体力 −" + e,
+        );
+        btn(p, s.location === places[l] ? "开始工作" : "查看路线", () =>
+          s.location !== places[l]
+            ? route(places[l])
+            : doIt(
+                n,
+                m,
+                0,
+                e,
+                () => cash(n, w),
+                "交班时，负责人在排班表上划掉了你的名字。工资到账，手机震了一下。",
+              ),
+        );
+      });
+    }
+    function study() {
+      page("澜大教务");
+      card(
+        s.department,
+        "平时 40% ＋ 期末 60% · 每 182 天结课，期末按复习进度结算",
+      );
+      s.courses.forEach((c) => {
+        let p = card(
+          c.name + " · 平时 " + c.score,
+          c.day +
+            " " +
+            c.room +
+            "\n缺勤 " +
+            c.absent +
+            " · 复习 " +
+            (c.prep || 0),
+        );
+        btn(p, "复习 60 分钟", () =>
+          doIt(
+            "复习" + c.name,
+            60,
+            0,
+            8,
+            () => (c.prep = clamp((c.prep || 0) + 5)),
+          ),
+        );
+        btn(p, "到课 90 分钟", () => {
+          if (c.room !== s.location) return route(c.room);
+          if (
+            !c.day.startsWith(week()) ||
+            Math.abs(s.minutes - parseInt(c.day.slice(3)) * 60) > 30 ||
+            c.last === day()
+          )
+            return tell("请在开课前后 30 分钟签到，每天一次");
+          doIt("上课 " + c.name, 90, 0, 12, () => {
+            c.last = day();
+            c.score = clamp(c.score + 3);
+          });
+        });
+      });
+      s.grades.forEach((g) => card(g.date, g.text));
+    }
+    function sleep() {
+      page("睡前结算", null);
+      let income = s.ledger
+        .filter((x) => x.date === day() && x.amount > 0)
+        .reduce((a, x) => a + x.amount, 0);
+      let p = card(
+        day() + " · " + week(),
+        "收入 ¥" +
+          income +
+          "　支出 ¥" +
+          s.spentToday +
+          "\n预算结余 ¥" +
+          (s.dailyBudget - s.spentToday) +
+          "　负债 ¥" +
+          s.debt +
+          "\n未签到课程 " +
+          (s.courses
+            .filter((c) => c.day.startsWith(week()) && c.last !== day())
+            .map((c) => c.name)
+            .join("、") || "无") +
+          "\n" +
+          (s.location === dorm ? "宿舍休息" : "在当前位置过夜，记录夜不归宿"),
+      );
+      btn(
+        p,
+        "确认入睡 · 次日 08:00",
+        () => {
+          D.close();
+          log(
+            day() +
+              " 收入 " +
+              income +
+              " 支出 " +
+              s.spentToday +
+              (s.location === dorm ? "" : " · 夜不归宿"),
+          );
+          for (let c of s.courses)
+            if (c.day.startsWith(week()) && c.last !== day()) {
+              c.absent++;
+              c.score = clamp(c.score - 3);
+            }
+          s.dayCount++;
+          s.minutes = 480;
+          s.charmBonus = s.spentToday = 0;
+          if (++s.cycleDay > s.cycleLength) {
+            s.cycleDay = 1;
+            s.cycleLength = 28 + Math.floor(Math.random() * 3);
+            log("新周期开始 · " + s.cycleLength + " 天");
+          }
+          s.energy = clamp(s.energy + 45, cap());
+          if (s.dayCount % 30 === 0) {
+            cash("生活费", s.monthlyAllowance);
+            log("生活费到账 ¥" + s.monthlyAllowance);
+          }
+          if (s.debt && --s.debtDueDays < 0) {
+            s.debt += Math.ceil(s.debt * 0.05);
+            log("逾期 · 应还 " + s.debt);
+          }
+          for (let o of s.orders)
+            if (o.status === "shipping" && o.arriveDay <= s.dayCount) {
+              o.status = "ready";
+              o.code = Math.floor(100000 + Math.random() * 900000);
+              log("包裹已到菜鸟驿站");
+            }
+          for (let e of s.events)
+            if (e.d === s.dayCount) log("今日提醒 · " + e.text);
+          if (s.dayCount % 182 === 0) {
+            let text = s.courses
+              .map((c) => {
+                let grade = Math.round(
+                  0.4 * c.score + 0.6 * Math.min(100, 50 + (c.prep || 0)),
+                );
+                c.score = 75;
+                c.prep = c.absent = 0;
+                return c.name + " " + grade + (grade < 60 ? " 挂科" : "");
+              })
+              .join("，");
+            s.grades.unshift({ date: day(), text });
+            log("学期总评 · " + text);
+          }
+          let i = s.dayCount % 5,
+            n = s.npcs[i];
+          s.wallPosts.unshift({
+            tag: "校园日历 " + day(),
+            text:
+              n.name +
+              [
+                "在交换旧书，地点在图书馆。",
+                "准备办一场穿搭交换会。",
+                "在招募动漫展志愿者。",
+                "所在的队伍公开征集程序测试员。",
+                "发起了一场友谊赛。",
+              ][i],
+          });
+          log(day() + " " + week() + " · 早上八点，校园墙有了新动态。");
+          s.choices = hints();
+          save();
+        },
+        "go",
+      );
+    }
+    function shop() {
+      page("淘饱");
+      let p = card("购物车 · ¥" + cart.reduce((a, i) => a + goods[i][1], 0));
+      btn(p, secret ? "保密包装 ✓" : "普通包装", () => {
+        secret = !secret;
+        shop();
+      });
+      btn(p, "清空", () => {
+        cart = [];
+        shop();
+      });
+      btn(
+        p,
+        "下单",
+        () => {
+          if (cart.length)
+            doIt(
+              "淘饱购物",
+              5,
+              cart.reduce((a, i) => a + goods[i][1], 0),
+              0,
+              () => {
+                for (let i of cart) {
+                  let [name, , outfitId] = goods[i];
+                  s.orders.push({
+                    name,
+                    outfitId,
+                    secret,
+                    status: "shipping",
+                    arriveDay: s.dayCount + 1 + (i % 2),
+                  });
+                }
+                cart = [];
+              },
+            );
+        },
+        "go",
+      );
+      goods.forEach(([t, x, id], i) => {
+        let a = card(t + " · ¥" + x);
+        if (
+          !id ||
+          (!s.ownedOutfits.includes(id) &&
+            !s.orders.some((o) => o.outfitId === id) &&
+            !cart.includes(i))
+        )
+          btn(a, "加入购物车", () => {
+            cart.push(i);
+            shop();
+          });
+      });
+    }
+    function orders() {
+      page("菜鸟驿站");
+      if (!s.orders.length) card("暂无包裹");
+      s.orders.forEach((o, i) => {
+        let p = card(
+          o.name,
+          o.status === "ready"
+            ? "取件码 " + o.code
+            : "预计 " + day(o.arriveDay) + " 到站",
+        );
+        if (o.status === "ready")
+          btn(p, s.location === places[4] ? "签收" : "去驿站", () =>
+            s.location !== places[4]
+              ? route(places[4])
+              : doIt("取件 " + o.name, 5, 0, 0, () => {
+                  s.orders.splice(i, 1);
+                  if (o.outfitId) s.ownedOutfits.push(o.outfitId);
+                  else s.bag.push(o.name);
+                  if (!o.secret && near().includes(s.npcs[2]))
+                    s.npcs[2].memory.push("看见你签收" + o.name);
+                }),
+          );
+      });
+    }
+    function idle() {
+      page("闲置");
+      if (!s.bag.length) card("没有闲置");
+      s.bag.forEach((t, i) => {
+        let x = Math.round((goods.find((g) => g[0] === t)?.[1] || 40) * 0.55);
+        btn(card(t), "卖出 ¥" + x, () =>
+          doIt("闲置交易", 10, 0, 0, () => {
+            s.bag.splice(i, 1);
+            cash("卖出 " + t, x);
+          }),
+        );
+      });
+    }
+    function wardrobe() {
+      page("衣柜", null);
+      s.ownedOutfits.forEach((id) => {
+        if (!Object.hasOwn(clothes, id)) return;
+        let [t, x] = clothes[id];
+        let p = card(t, "魅力 " + x);
+        if (id === s.outfitId) el(p, "small", "穿着中");
+        else
+          btn(p, "换上", () =>
+            doIt("换上" + t, 5, 0, 0, () => (s.outfitId = id)),
+          );
+      });
+    }
+    function statusPage() {
+      page("状态与背包", null);
+      card(
+        s.playerName + " · " + s.department,
+        s.profile +
+          "\n体力 " +
+          s.energy +
+          "/" +
+          cap() +
+          "　心情 " +
+          s.mood +
+          "　魅力 " +
+          charm() +
+          "\n周期 " +
+          s.cycleDay +
+          "/" +
+          s.cycleLength +
+          " · 仅为游戏设定\n纯真度 " +
+          s.purity,
+      );
+      let p = card("背包");
+      s.bag.forEach((t, i) =>
+        btn(p, t, () => {
+          if (!/护肤|口红|面膜|卫生巾/.test(t)) return tell("剧情物品");
+          doIt("使用" + t, 5, 0, 0, () => {
+            s.bag.splice(i, 1);
+            s.mood = clamp(s.mood + 6);
+            if (t.includes("口红")) s.charmBonus = 6;
+          });
+        }),
+      );
+      let a = el(card(), "details", "");
+      el(a, "summary", "私密档案 · 点击展开");
+      el(
+        a,
+        "div",
+        [
+          s.priv.currentPartner,
+          s.priv.firstPartner,
+          s.priv.firstContext,
+          s.priv.marks,
+          s.priv.healthStatus,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      );
+      for (let [k, v] of Object.entries(s.priv.counts || {}))
+        el(a, "div", k + " " + v);
+      let f = field(a, "更新关系记录", s.priv.currentPartner);
+      btn(a, "记录", () => {
+        s.priv.currentPartner = f.value;
+        save();
+        tell("已记录");
+      });
+      card("经历", s.facts.slice(-20).join("\n") || "尚无关键事件");
+    }
+    function memo() {
+      page("备忘录");
+      btn(card("自由目标"), "我的长期计划", projects);
+      let p = card(
+        "约定与提醒",
+        "生活费 " +
+          day(s.dayCount + 30 - (s.dayCount % 30)) +
+          (s.debt ? "\n还款 " + day(s.dayCount + s.debtDueDays) : ""),
+      );
+      let t = field(p, "事项"),
+        n = field(p, "几天后提醒", 1, "number");
+      btn(p, "添加", () => {
+        if (
+          t.value.trim() &&
+          Number.isInteger(+n.value) &&
+          +n.value > 0 &&
+          +n.value < 1500
+        ) {
+          s.events.unshift({ d: s.dayCount + +n.value, text: t.value.trim() });
+          save();
+          memo();
+        }
+      });
+      s.events.forEach((e, i) =>
+        btn(card(day(e.d), e.text), "完成", () => {
+          s.events.splice(i, 1);
+          save();
+          memo();
+        }),
+      );
+      s.memos
+        .filter((t) => !String(t).includes("每月5日"))
+        .forEach((t) => card(t));
+    }
+    function projects() {
+      page("我的长期计划", memo);
+      let p = card(
+        "给自己设一个目标",
+        "拆成可以逐次推进的行动。计划会保存在存档，并带入 AI 主线。",
+      );
+      let title = field(p, "目标，例如「给梅园拍一部纪录片」"),
+        size = field(p, "预计行动次数", 5, "number");
+      btn(p, "创建", () => {
+        if (
+          !title.value.trim() ||
+          !Number.isInteger(+size.value) ||
+          +size.value < 1 ||
+          +size.value > 100
+        )
+          return tell("请填写目标与 1–100 次行动");
+        s.projects.unshift({
+          title: title.value.trim().slice(0, 80),
+          size: +size.value,
+          steps: [],
+        });
+        save();
+        projects();
+      });
+      s.projects.forEach((a) => {
+        let q = card(
+          a.title,
+          a.steps.length +
+            "/" +
+            a.size +
+            " · " +
+            (a.steps.length === a.size ? "已完成" : "进行中"),
+        );
+        for (let t of a.steps) el(q, "small", t);
+        if (a.steps.length < a.size) {
+          let f = field(q, "这次做什么？");
+          btn(q, "投入 60 分钟 · 体力 −8", () => {
+            let t = f.value.trim().slice(0, 150);
+            if (!t) return tell("请先填写行动");
+            doIt(a.title + " · " + t, 60, 0, 8, () => {
+              a.steps.push(day() + " " + t);
+              s.facts.push(day() + " " + a.title + " " + t);
+              if (a.steps.length === a.size) log("长期计划完成 · " + a.title);
+            });
+          });
+        }
+      });
+    }
+    function club() {
+      page("校园活动");
+      btn(card("自由发起"), "我的长期计划", projects);
+      for (let t of [
+        "参加摄影社的迎新采访",
+        "组织一场二手书交换会",
+        "在校刊发起匿名征文",
+      ])
+        btn(card(t), "开始", () => run(t));
+    }
+    function meet() {
+      page("觅约 · 同城");
+      s.miyueCards.forEach((c) =>
+        btn(
+          card(c.title, [c.host, c.pay, c.desc].join(" ")),
+          "先询问细节",
+          () => run("私信" + c.host + "询问" + c.title + "的细节，暂不答应"),
+        ),
+      );
+      btn(card("新的邀约"), "刷新 · AI", () => refresh("meet"));
+    }
+    function feed(x) {
+      page(x ? "X · " + s.xProfile.followers + " 粉丝" : "青禾校园墙");
+      let list = x ? s.xPosts : s.wallPosts,
+        p = card(),
+        t = field(p, x ? "动态内容" : "匿名投稿");
+      btn(p, "发布 · 15 分钟", () => {
+        if (!t.value.trim() || !valid(15)) return;
+        tick(15);
+        list.unshift({
+          name: x ? s.playerName : "匿名",
+          text: t.value,
+          isMine: true,
+          time: day(),
+          comments: [],
+        });
+        if (x) s.xProfile.followers += Math.floor(charm() / 10);
+        save();
+        feed(x);
+      });
+      btn(p, "刷新 · AI", () => refresh(x ? "x" : "wall"));
+      list.slice(0, 50).forEach((o) => {
+        let a = card(
+          (o.name || o.tag || "匿名") + " " + (o.time || ""),
+          o.text,
+        );
+        btn(a, (o.liked ? "♥ " : "♡ ") + (o.likes || 0), () => {
+          o.liked = !o.liked;
+          o.likes = (o.likes || 0) + (o.liked ? 1 : -1);
+          save();
+          feed(x);
+        });
+        let d = el(a, "details", "");
+        el(d, "summary", "评论 " + (o.comments || []).length);
+        for (let c of o.comments || []) el(d, "div", c.user + " · " + c.text);
+        let r = field(d, "回复");
+        btn(d, "发送", () => {
+          if (r.value.trim()) {
+            (o.comments ??= []).push({
+              user: x ? s.playerName : "匿名",
+              text: r.value,
+            });
+            save();
+            feed(x);
+          }
+        });
+      });
+    }
+    function contacts() {
+      page("微聊");
+      btn(card("梅园 402 寝室群", s.group402.at(-1)?.text), "群聊", () =>
+        chat(-1),
+      );
+      active().forEach((n, i) =>
+        btn(
+          card(n.name + " · 好感 " + n.rel, n.chats.at(-1)?.text || n.desc),
+          "聊天",
+          () => chat(i),
+        ),
+      );
+    }
+    function chat(i) {
+      let n = s.npcs[i],
+        list = n ? n.chats : s.group402;
+      page(n?.name || "402 群聊", contacts);
+      if (n) card(n.desc, "动态 · " + pos(i));
+      let p = card();
+      list.slice(-30).forEach((m) => {
+        el(p, "small", m.from === "me" ? "你" : m.sender || n?.name);
+        el(p, "div", m.text);
+        if (m.transfer > 0 && !m.claimed && Number.isFinite(m.transfer))
+          btn(p, "收款 ¥" + m.transfer, () => {
+            if (m.claimed) return;
+            m.claimed = true;
+            cash("微聊收款 " + n?.name, m.transfer);
+            save();
+            chat(i);
+          });
+      });
+      let t = field(p, "发消息 · 5 分钟");
+      btn(
+        p,
+        "发送",
+        async () => {
+          let text = t.value.trim().slice(0, 500);
+          if (!text || !valid(5)) return;
+          let j = n ? i : s.dayCount % 3,
+            a = s.npcs[j],
+            reply;
+          if (token) {
+            let r = await ai("chat", {
+              actor: a.desc,
+              name: a.name,
+              place: pos(j),
+              rel: a.rel,
+              memory: n ? recall(a.memory, text, 6) : [],
+              messages: list.slice(-10),
+              text,
+            });
+            if (!r) return;
+            reply = r.text;
+          } else
+            reply = /在哪|哪里/.test(text)
+              ? "现在的状态是「" + pos(j) + "」，你呢？"
+              : a.rel > 30
+                ? "好，我先记着。等见面再细聊？"
+                : "收到，我手头还有点事。";
+          tick(5);
+          list.push({ from: "me", text }, { sender: a.name, text: reply });
+          if (n) a.memory.push(day() + " 微聊：" + text + " / " + reply);
+          save();
+          if (D.open) chat(i);
+        },
+        "go",
+      );
+      D.scrollTop = D.scrollHeight;
+    }
+    async function ai(mode, ctx, endpoint = url, key = token) {
+      if (!key) return tell("请先在设置里连接 AI");
+      if (busy) return;
+      busy = true;
+      draw();
+      if (D.open) tell("正在连接…");
+      let abort = new AbortController(),
+        timer = setTimeout(() => abort.abort(), 45000);
+      try {
+        let u = new URL(endpoint);
+        if (
+          u.protocol !== "https:" ||
+          u.username ||
+          u.password ||
+          u.search ||
+          u.hash
+        )
+          throw Error("请填写可信的 HTTPS Worker 地址");
+        let res = await fetch(u, {
+          method: "POST",
+          redirect: "error",
+          signal: abort.signal,
+          headers: {
+            Authorization: "Bearer " + key,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ mode, ctx }),
+        });
+        if (!res.ok) throw Error("HTTP " + res.status);
+        let r = await res.json();
+        if (typeof r?.text !== "string" || !r.text.trim())
+          throw Error("返回格式错误");
+        return r;
+      } catch (e) {
+        tell("未结算 · " + (e.name === "AbortError" ? "请求超时" : e.message));
+      } finally {
+        clearTimeout(timer);
+        busy = false;
+        draw();
+        if ($("note").textContent === "正在连接…") $("note").textContent = "";
+      }
+    }
+    async function refresh(mode) {
+      let r = await ai(mode, { date: day(), department: s.department });
+      if (!r) return;
+      if (mode === "meet") {
+        s.miyueCards.unshift({
+          title: r.title || "邀约",
+          host: r.name,
+          desc: r.text,
+        });
+        save();
+        meet();
+      } else {
+        (mode === "x" ? s.xPosts : s.wallPosts).unshift({
+          name: r.name,
+          text: r.text,
+          comments: [],
+        });
+        save();
+        feed(mode === "x");
+      }
+    }
+    function run(text = $("act").value) {
+      if (busy) return;
+      text = String(text).trim();
+      if (!text) return;
+      D.close();
+      $("act").value = "";
+      let special = {
+        看看菜单: () => route(s.location),
+        打开手机: phone,
+        打开微聊: contacts,
+        打开地图: () => map(),
+        睡觉: sleep,
+        打开钱包: wallet,
+        打开教务: study,
+        休息半小时: () => doIt("休息", 30, 0, -15),
+      };
+      if (Object.hasOwn(special, text)) return special[text]();
+      if (/^去一食堂吃早饭$/.test(text)) {
+        let m = s.location === "一食堂" ? 20 : 30;
+        page("早餐", null);
+        return btn(
+          card("一食堂 · 豆浆和包子", "含步行 " + m + " 分钟，¥6"),
+          "确认",
+          () =>
+            doIt(
+              text,
+              m,
+              6,
+              -10,
+              () => (s.location = "一食堂"),
+              "白汽扑上玻璃，窗口阿姨把豆浆推到你面前。隔壁桌的迎新志愿者正低声商量着什么。",
+            ),
+        );
+      }
+      let dest = places.find((t) => text === "去" + t || text === "前往" + t);
+      if (dest) return route(dest);
+      if (token) return story(text);
+      if (/打招呼|附近有什么人/.test(text)) {
+        let ns = near();
+        return doIt(
+          text,
+          10,
+          0,
+          0,
+          () => {
+            if (text.includes("招呼"))
+              ns.filter(
+                (n) => text.includes(n.name) || text.includes("室友"),
+              ).forEach((n) => (n.rel = clamp(n.rel + 1)));
+          },
+          ns.length
+            ? ns.map((n) => n.name).join("、") +
+                "就在附近。" +
+                (ns.includes(s.npcs[0])
+                  ? "林知夏从纸箱后面抬起头：“窗边还空着，要不要看看？”"
+                  : "有人朝你点了点头。")
+            : "四周很安静，暂时没遇到熟人。",
+        );
+      }
+      page("本地自由行动", null);
+      let p = card(
+          text,
+          "连接 AI 可获得人物回应和后续剧情。也可以自己记录这次行动。",
+        ),
+        m = field(p, "分钟（1–180）", 30, "number"),
+        c = field(p, "花费（元）", 0, "number");
+      btn(p, "记录行动", () => {
+        if (
+          Number.isInteger(+m.value) &&
+          +m.value > 0 &&
+          +m.value <= 180 &&
+          Number.isInteger(+c.value) &&
+          +c.value >= 0
+        )
+          doIt(text, +m.value, +c.value, 0, () => s.facts.push(day() + text));
+        else tell("请检查时间和金额");
+      });
+      btn(p, "连接 AI", () => {
+        $("act").value = text;
+        settings();
+      });
+    }
+    function recall(list, text, count) {
+      let terms = String(text).match(/[一-龥a-zA-Z0-9]{2,}/g) || [],
+        pairs = new Set();
+      for (let w of terms)
+        for (let i = 1; i < w.length; i++) pairs.add(w.slice(i - 1, i + 1));
+      let old = list
+        .slice(0, -count)
+        .map((t) => [t, [...pairs].filter((w) => String(t).includes(w)).length])
+        .filter((x) => x[1] > 0)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 2)
+        .map((x) => x[0]);
+      return [...old, ...list.slice(-count)].map((x) =>
+        String(x).slice(0, 220),
+      );
+    }
+    async function story(text) {
+      $("act").value = text;
+      let r = await ai("story", {
+        player: [
+          s.playerName,
+          s.profile,
+          s.department,
+          clothes[s.outfitId][0],
+          charm(),
+        ],
+        now: [day(), week(), time(), s.location],
+        balance: s.money,
+        energy: s.energy,
+        mood: s.mood,
+        places,
+        actors: active().map((n, i) => [
+          n.name,
+          n.desc,
+          n.rel,
+          pos(i),
+          recall(n.memory, text, 2).map((x) => String(x).slice(0, 130)),
+        ]),
+        courses: s.courses,
+        agenda: s.events.slice(0, 4),
+        projects: s.projects
+          .slice(0, 4)
+          .map((a) => [a.title, a.steps.length, a.size, a.steps.at(-1)]),
+        facts: recall(s.facts, text, 6),
+        history: s.history.slice(-10).map((m) => String(m.content).slice(-450)),
+        action: text,
+      });
+      if (!r) return;
+      if (
+        ["minutes", "cost", "energy", "rel"].some(
+          (k) => r[k] != null && !Number.isFinite(r[k]),
+        )
+      )
+        return tell("AI 数值格式不正确，未结算");
+      let m = clamp(Math.round(r.minutes || 10), 180) || 1,
+        c = clamp(Math.round(r.cost), 20000),
+        e = Math.min(30, Math.max(-15, Math.round(Number(r.energy) || 0))),
+        to = places.includes(r.location) ? r.location : s.location,
+        n = active().find((a) => a.name === r.actor),
+        delta = n
+          ? Math.max(-4, Math.min(4, Math.round(Number(r.rel) || 0)))
+          : 0;
+      if (to !== s.location) {
+        let city =
+          Math.max(places.indexOf(to), places.indexOf(s.location)) >= 18;
+        m = Math.max(city ? 30 : 10, m);
+        if (city) c = Math.max(2, c);
+      }
+      page("行动预览", null);
+      card(text, r.text);
+      let p = card(
+        to + " · " + m + " 分钟",
+        "支出 ¥" +
+          c +
+          " · 体力变化 " +
+          -e +
+          (n ? " · " + n.name + " 好感变化 " + delta : "") +
+          "\n" +
+          (r.fact || ""),
+      );
+      btn(
+        p,
+        "确认写入",
+        () => {
+          if (!valid(m, c, e)) return;
+          $("act").value = "";
+          doIt(
+            text,
+            m,
+            c,
+            e,
+            () => {
+              s.location = to;
+              if (to === dorm && s.minutes >= 1380) log("晚归登记");
+              let f = day() + " " + String(r.fact || text).slice(0, 200);
+              s.facts.push(f);
+              if (n) {
+                n.rel = clamp(n.rel + delta);
+                n.memory.push(f);
+              }
+            },
+            r.text,
+          );
+          let a =
+            Array.isArray(r.choices) &&
+            r.choices
+              .filter((t) => typeof t === "string" && t.trim())
+              .slice(0, 3);
+          if (a.length) s.choices = a;
+          save();
+        },
+        "go",
+      );
+      btn(p, "放弃并修改", () => D.close());
+    }
+    function settings() {
+      page("设置与存档", null);
+      let p = card(
+        "AI · 个人代理",
+        "仅填写自己的 Worker 地址和访问口令。口令只在当页内存中使用。连接后会发送行动、角色资料和相关游戏记录，可能产生 API 费用。",
+      );
+      let u = field(p, "Worker HTTPS 地址", url),
+        k = field(p, "访问口令（不是 API Key）", token, "password");
+      k.autocomplete = "off";
+      u.oninput = () => (k.value = "");
+      btn(
+        p,
+        "测试并连接",
+        async () => {
+          let a = u.value.trim(),
+            b = k.value.trim();
+          if (!/^[!-~]{24,}$/.test(b))
+            return tell("访问口令请用至少 24 位英文字母、数字或符号");
+          if (await ai("test", {}, a, b)) {
+            url = a;
+            token = b;
+            draw();
+            tell("连接成功");
+            try {
+              localStorage.setItem(K + "url", a);
+            } catch {}
+          }
+        },
+        "go",
+      );
+      btn(p, "离线模式", () => {
+        token = k.value = "";
+        draw();
+        tell("已断开");
+      });
+      let q = card("角色 · 全员成年"),
+        name = field(q, "姓名", s.playerName),
+        profile = field(q, "成年角色设定、外貌与性格", s.profile);
+      let dep = el(q, "select", "");
+      departments.forEach((t) => el(dep, "option", t));
+      dep.value = s.department;
+      let a = field(q, "每 30 天生活费", s.monthlyAllowance, "number"),
+        b = field(q, "每日预算", s.dailyBudget, "number");
+      btn(q, "保存角色", () => {
+        if (
+          !name.value.trim() ||
+          !Number.isInteger(+a.value) ||
+          +a.value < 800 ||
+          +a.value > 50000 ||
+          !Number.isInteger(+b.value) ||
+          +b.value < 1
+        )
+          return tell("请检查姓名、生活费和预算");
+        if (dep.value !== s.department) {
+          if (!confirm("切换学院会重建本学期课程，确定？")) return;
+          s.department = dep.value;
+          s.courses = courses(dep.selectedIndex);
+        }
+        if (
+          !s.dayCount &&
+          s.history.length === 1 &&
+          s.ledger.length === 1 &&
+          s.ledger[0].amount === s.money &&
+          !s.debt
+        ) {
+          s.money = s.ledger[0].amount = +a.value;
+          s.history[0].content = s.history[0].content.replace(
+            s.playerName,
+            () => name.value.trim(),
+          );
+        }
+        s.playerName = name.value.trim();
+        s.profile = profile.value.slice(0, 300);
+        s.monthlyAllowance = +a.value;
+        s.dailyBudget = +b.value;
+        save();
+        D.close();
+      });
+      let z = card(
+        "本地存档",
+        "支持原版 v1 JSON。浏览器清理数据会丢失进度，请定期导出。",
+      );
+      btn(z, "导出 JSON", () => {
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(s)], { type: "application/json" }),
+        );
+        a.download = "澜江-" + s.dayCount + ".json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      });
+      let file = field(z, "导入 JSON", "", "file");
+      file.onchange = async () => {
+        try {
+          let v = read(await file.files[0].text());
+          if (!busy && confirm("覆盖当前进度？")) {
+            s = v;
+            cart = [];
+            save();
+            D.close();
+          }
+        } catch {
+          tell("无法读取此存档");
+        }
+      };
+      btn(z, "重新入学", () => {
+        if (confirm("清空当前 V3 进度？")) {
+          s = start();
+          cart = [];
+          save();
+          D.close();
+        }
+      });
+    }
+    D.oncancel = (e) => {
+      if (busy) e.preventDefault();
+    };
+    $("act").onkeydown = (e) => {
+      if (
+        !e.isComposing &&
+        e.key === "Enter" &&
+        !e.shiftKey &&
+        innerWidth > 600
+      ) {
+        e.preventDefault();
+        run();
+      }
+    };
+    draw();
+  </script>
+</html>
