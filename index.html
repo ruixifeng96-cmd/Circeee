@@ -3,82 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fb">
-<title>澜江大学模拟器 · 完整版</title>
+<meta name="theme-color" content="#ffffff">
+<title>澜江大学模拟器 · 沉浸版 V2</title>
 <style>
 :root{
-  --bg:#f4f6fa;--surface:#ffffff;--ink:#182230;--muted:#707c8f;--line:#e6ebf2;
-  --blue:#3478f6;--blue-soft:#eaf1ff;--green:#229a6f;--orange:#e5922e;--red:#dc535b;
-  --olive:#4a6b48;--purple:#6366f1;
+  --bg:#ffffff;--page-bg:#f2f3f5;--ink:#1f2429;--muted:#7a828c;--line:#eceef1;
+  --brand:#2f6f4e;--brand-soft:#eaf3ee;--blue:#3478f6;--blue-soft:#eaf1ff;
+  --green:#229a6f;--orange:#e5922e;--red:#dc535b;--olive:#4a6b48;--purple:#6366f1;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--page-bg);color:var(--ink);overflow:hidden}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 
-/* 主容器 */
-.shell{max-width:540px;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;box-shadow:0 0 40px rgba(0,0,0,.06)}
-.header{background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;z-index:10}
-.h-top{display:flex;justify-content:space-between;align-items:center}
-.h-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px}
-.h-tag{font-size:10px;padding:2px 7px;border-radius:99px;background:var(--blue-soft);color:var(--blue);font-weight:700}
-.icon-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:5px 9px;font-size:12px;font-weight:600}
-.status-bar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
-.status-bar::-webkit-scrollbar{display:none}
-.pill{flex:none;font-size:11px;background:#f0f3f8;color:#3f4c5e;padding:4px 9px;border-radius:99px;font-weight:600}
-.pill b{color:var(--ink)}
-.pill.warn{background:#fff0f0;color:var(--red)}
+/* 主容器：纸感小说阅读器 */
+.shell{max-width:520px;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;box-shadow:0 0 36px rgba(0,0,0,.06)}
+.header{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:10;flex:none}
+.h-left{display:flex;align-items:center;gap:10px;min-width:0;font-size:13px}
+.h-date{font-weight:700;color:var(--ink);white-space:nowrap}
+.h-div{width:1px;height:13px;background:#dcdfe4;flex:none}
+.h-loc{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.h-right{display:flex;align-items:center;gap:10px;flex:none}
+.h-money{border:0;background:none;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#4a535e;padding:2px 4px;border-radius:6px}
+.h-money.warn{color:var(--red)}
+.h-gear{border:0;background:none;color:#6c7580;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;font-size:17px}
 
-/* 剧情滚动区 */
-.story{flex:1;overflow-y:auto;padding:14px 14px 20px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
-.msg{max-width:94%;padding:13px 15px;border-radius:18px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word;animation:fadeUp .2s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.msg.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,30,50,.04);border-bottom-left-radius:6px}
-.msg.user{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
-.msg.sys{align-self:center;max-width:92%;background:#eef2f8;color:#5d6a7c;font-size:12px;padding:7px 12px;border-radius:12px;text-align:center}
-.typing{display:inline-flex;gap:4px;align-items:center;padding:4px 0}
-.typing i{width:6px;height:6px;border-radius:50%;background:#9aa6b8;animation:blink 1.2s infinite}
+/* 小说正文区 */
+.story{flex:1;overflow-y:auto;padding:20px 22px 24px;display:flex;flex-direction:column;gap:18px;-webkit-overflow-scrolling:touch}
+.entry{animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.entry.ai{font-size:16px;line-height:1.88;color:#22272e;letter-spacing:.02em;white-space:pre-wrap;word-break:break-word}
+.entry.user{font-size:13px;color:var(--brand);background:var(--brand-soft);padding:8px 13px;border-radius:10px;align-self:flex-start;max-width:92%;line-height:1.55;border-left:3px solid var(--brand)}
+.entry.sys{font-size:12px;color:#7d8590;text-align:center;padding:6px 12px;background:#f6f7f9;border-radius:8px}
+.typing{display:inline-flex;gap:5px;align-items:center;padding:6px 0}
+.typing i{width:6px;height:6px;border-radius:50%;background:#b0b8c2;animation:blink 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
 
-/* 底部输入与快捷栏 */
-.composer-wrap{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
-.quick-bar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
-.quick-bar::-webkit-scrollbar{display:none}
-.q-btn{flex:none;border:1px solid var(--line);background:#f8faff;color:#334155;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600}
-.q-btn.phone-btn{background:#1d2738;color:#fff;border-color:#1d2738}
-.input-row{display:flex;gap:8px;align-items:flex-end}
-.input-row textarea{flex:1;border:1px solid var(--line);background:#f7f9fc;border-radius:16px;padding:10px 13px;font-size:14px;resize:none;max-height:100px;min-height:42px;line-height:1.4;outline:none}
-.input-row textarea:focus{border-color:var(--blue);background:#fff}
-.send-btn{border:0;background:var(--blue);color:#fff;height:42px;padding:0 16px;border-radius:14px;font-size:13px;font-weight:700;flex:none}
+/* 底部控制区 */
+.bottom-dock{background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(8px + env(safe-area-inset-bottom));flex:none}
+.action-box-row{display:flex;align-items:flex-end;gap:10px;margin-bottom:10px}
+.choice-input-card{flex:1;min-width:0;border:1px solid #e2e5ea;border-radius:16px;background:#fff;padding:8px 12px}
+.choices-list{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}
+.choice-item{border:0;background:none;text-align:left;font-size:13.5px;color:#2c333c;padding:4px 2px;border-radius:6px;line-height:1.45}
+.choice-item:active{background:#f0f5f2;color:var(--brand)}
+.free-input-wrap{border-top:1px dashed #eaedf0;padding-top:5px;margin-top:3px;display:flex;align-items:center}
+.free-input-wrap textarea{width:100%;border:0;background:transparent;font-size:13.5px;color:var(--ink);resize:none;min-height:24px;max-height:72px;line-height:1.45;outline:none}
+.free-input-wrap textarea::placeholder{color:#a5adb8}
+.send-btn{border:0;background:var(--brand);color:#fff;height:42px;padding:0 18px;border-radius:12px;font-size:14px;font-weight:700;flex:none;box-shadow:0 4px 12px rgba(47,111,78,.2)}
 .send-btn:disabled{opacity:.45;cursor:not-allowed}
 
+/* 底部五栏导航 */
+.tab-bar{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding-top:2px}
+.tab-btn{border:0;background:none;color:#68717c;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:4px 0;position:relative}
+.tab-btn .t-ico{font-size:19px;line-height:1.1}
+.tab-btn.center-phone{color:var(--brand);font-weight:700}
+.tab-btn.center-phone .t-ico{width:46px;height:36px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 14px rgba(47,111,78,.28);margin-bottom:1px}
+.dot-badge{position:absolute;top:0;right:14px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
+.dot-badge.show{display:flex}
+
 /* iOS 拟真手机覆盖层 */
-.phone-overlay{position:fixed;inset:0;z-index:50;background:rgba(15,23,36,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:10px}
+.phone-overlay{position:fixed;inset:0;z-index:50;background:rgba(15,23,36,.58);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:10px}
 .phone-overlay.show{display:flex;animation:fadeIn .18s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .phone-frame{width:min(395px,100%);height:min(800px,95dvh);border-radius:42px;background:#111;padding:9px;box-shadow:0 24px 70px rgba(0,0,0,.45);display:flex;flex-direction:column;position:relative}
-.phone-screen{flex:1;border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:linear-gradient(165deg,#4f6578 0%,#5f6e80 42%,#6f758b 78%,#7c7991 100%);color:#fff}
+.phone-screen{flex:1;border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:linear-gradient(170deg,#4c6275 0%,#5c6a7d 45%,#6d7289 80%,#7a768e 100%);color:#fff}
 .ios-status{padding:11px 22px 6px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;position:relative;z-index:25;pointer-events:none}
 .ios-status.dark{color:#182230}
 .notch{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:92px;height:24px;background:#0e1116;border-radius:99px}
 .phone-close{position:absolute;right:14px;top:42px;z-index:20;border:0;background:rgba(0,0,0,.28);color:#fff;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:700;backdrop-filter:blur(8px)}
 
 /* 手机桌面 */
-.phone-home{flex:1;display:flex;flex-direction:column;padding:8px 18px 16px;overflow-y:auto}
-.ios-date-box{text-align:center;margin:10px 0 14px}
-.ios-date{font-size:34px;font-weight:700;letter-spacing:.5px}
+.phone-home{flex:1;display:flex;flex-direction:column;padding:6px 18px 14px;overflow-y:auto}
+.ios-date-box{text-align:center;margin:8px 0 12px}
+.ios-date{font-size:32px;font-weight:700;letter-spacing:.5px}
 .ios-sub{font-size:12px;opacity:.85;margin-top:2px}
-.ios-widget{background:rgba(255,255,255,.92);color:var(--ink);border-radius:20px;padding:13px 15px;box-shadow:0 10px 24px rgba(0,0,0,.12);margin-bottom:18px;cursor:pointer}
+.ios-widget{background:rgba(255,255,255,.94);color:var(--ink);border-radius:18px;padding:12px 15px;box-shadow:0 10px 24px rgba(0,0,0,.12);margin-bottom:16px;cursor:pointer}
 .ios-widget small{font-size:11px;color:var(--muted);display:block}
 .ios-widget b{font-size:15px;display:block;margin:4px 0 2px}
 .ios-widget span{font-size:11px;color:#687487}
-.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;margin-bottom:auto}
-.app-btn{border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px}
-.app-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
-.app-btn span{font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
-.ios-dock{margin-top:16px;background:rgba(255,255,255,.22);backdrop-filter:blur(20px);border-radius:24px;padding:10px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.ios-dock .app-ico{width:46px;height:46px;font-size:21px}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-bottom:auto}
+.app-btn{border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.app-ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:0 5px 12px rgba(0,0,0,.18);position:relative}
+.app-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid #fff}
+.app-badge.show{display:flex}
+.app-btn span{font-size:10.5px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.ios-dock{margin-top:14px;background:rgba(255,255,255,.22);backdrop-filter:blur(20px);border-radius:24px;padding:9px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ios-dock .app-ico{width:44px;height:44px;font-size:20px}
 
 /* 手机内部 App */
 .phone-app{position:absolute;inset:0;background:#f5f7f4;color:var(--ink);display:none;flex-direction:column;z-index:15}
@@ -88,11 +99,10 @@ button{cursor:pointer}
 .app-nav-left{display:flex;align-items:center;gap:8px}
 .app-nav b{font-size:16px}
 .app-nav-right{text-align:right;font-size:11px;color:var(--muted);line-height:1.35}
-.app-nav-right b{font-size:11px;color:var(--ink)}
 .back-btn{border:0;background:var(--blue-soft);color:var(--blue);padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700}
 .app-body{flex:1;overflow-y:auto;padding:12px;position:relative;display:flex;flex-direction:column}
 
-/* 地图样式 */
+/* 地图与分类胶囊 */
 .map-seg{background:#e9ede7;border-radius:14px;padding:3px;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:10px;flex:none}
 .map-seg button{border:0;background:transparent;padding:8px;border-radius:11px;font-size:13px;font-weight:700;color:#5d6b5b}
 .map-seg button.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
@@ -100,11 +110,12 @@ button{cursor:pointer}
 .map-chips::-webkit-scrollbar{display:none}
 .m-chip{border:1px solid #dfe5dc;background:#fff;color:#556354;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600;white-space:nowrap}
 .m-chip.active{background:var(--olive);border-color:var(--olive);color:#fff}
+.m-chip.orange.active{background:#f2551f;border-color:#f2551f;color:#fff}
 .map-canvas{flex:1;min-height:420px;border-radius:18px;position:relative;overflow:hidden;border:1px solid #d8e1d5;background:#dce8d4}
 .map-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .compass{position:absolute;right:10px;top:10px;width:28px;height:44px;background:rgba(255,255,255,.92);border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#334155;z-index:4;pointer-events:none}
 .compass span{color:#dc535b;font-size:12px;line-height:1}
-.map-pin{position:absolute;transform:translate(-50%,-50%);z-index:5;border:0;background:none;display:flex;flex-direction:column;align-items:center;transition:transform .15s,opacity .15s}
+.map-pin{position:absolute;transform:translate(-50%,-50%);z-index:5;border:0;background:none;display:flex;flex-direction:column;align-items:center}
 .map-pin.dim{opacity:.25;pointer-events:none}
 .pin-dot{width:14px;height:14px;border-radius:50%;background:var(--olive);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);margin-bottom:2px}
 .map-pin.current .pin-dot{background:var(--blue);box-shadow:0 0 0 5px rgba(52,120,246,.28)}
@@ -112,6 +123,17 @@ button{cursor:pointer}
 .map-pin.current .pin-label{background:var(--blue);color:#fff;border-color:var(--blue)}
 .map-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:12;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-radius:18px;padding:13px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);border:1px solid var(--line);display:none}
 .map-card.show{display:block}
+
+/* 淘饱商城双列商品卡与购物车栏 */
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-bottom:68px}
+.prod-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.prod-img{height:64px;border-radius:11px;background:#f7f8fa;display:grid;place-items:center;font-size:30px}
+.prod-name{font-size:12.5px;font-weight:700;line-height:1.35}
+.prod-desc{font-size:10.5px;color:var(--muted);line-height:1.35}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.prod-price{color:#f2551f;font-size:14px;font-weight:800}
+.cart-bar{position:sticky;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;margin:auto -12px -12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.06);z-index:10}
+.pickup-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;font-weight:800;color:#f28b30;letter-spacing:1px}
 
 /* 通用组件 */
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
@@ -130,11 +152,13 @@ button{cursor:pointer}
 .progress i{display:block;height:100%;background:var(--blue);border-radius:99px}
 .plus{color:var(--green);font-weight:700}.minus{color:var(--red);font-weight:700}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;gap:8px}
 .kv:last-child{border-bottom:0}
 .avatar{width:40px;height:40px;border-radius:13px;background:#edf2ff;display:grid;place-items:center;font-size:20px;flex:none}
 .npc-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .npc-row:last-child{border-bottom:0}
+.outfit-card{border:1.5px solid var(--line);border-radius:14px;padding:11px;background:#fff;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.outfit-card.active{border-color:var(--brand);background:var(--brand-soft)}
 details summary{cursor:pointer;font-size:13px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details summary::-webkit-details-marker{display:none}
 
@@ -145,15 +169,16 @@ details summary::-webkit-details-marker{display:none}
 .sheet h3{font-size:16px}
 label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4px}
 .field{width:100%;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:13px;background:#f9fbfe}
-.btn{border:0;background:var(--blue);color:#fff;padding:8px 13px;border-radius:11px;font-size:12px;font-weight:700}
+.btn{border:0;background:var(--brand);color:#fff;padding:8px 13px;border-radius:11px;font-size:12px;font-weight:700}
+.btn.orange{background:#f2551f}
 .btn.olive{background:var(--olive)}
 .btn.purple{background:var(--purple)}
-.btn.soft{background:var(--blue-soft);color:var(--blue)}
+.btn.soft{background:var(--brand-soft);color:var(--brand)}
 .btn.red{background:#fff0f0;color:var(--red)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
-.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,10px);z-index:99;background:#1d2738;color:#fff;padding:9px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;max-width:88%;text-align:center}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,10px);z-index:99;background:#1d2738;color:#fff;padding:9px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;max-width:88%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -161,34 +186,37 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
 
 <div class="shell">
   <header class="header">
-    <div class="h-top">
-      <div class="h-title">澜江大学 <span class="h-tag" id="topDateTag">9月5日 周六</span></div>
-      <button class="icon-btn" onclick="openSettings()">⚙️ 设置/API</button>
+    <div class="h-left">
+      <span class="h-date" id="topDateClock">9月5日 周六 08:03</span>
+      <span class="h-div"></span>
+      <span class="h-loc" id="topLoc">梅园 A 栋</span>
     </div>
-    <div class="status-bar">
-      <span class="pill">🕒 <b id="stTime">08:03</b></span>
-      <span class="pill">📍 <b id="stLoc">梅园 A 栋</b></span>
-      <span class="pill" id="stMoneyPill">💰 <b id="stMoney">¥1800</b></span>
-      <span class="pill" id="stDebtPill" style="display:none">🌙 负债 <b id="stDebt">¥0</b></span>
-      <span class="pill">⚡ <b id="stEnergy">85</b></span>
-      <span class="pill">🌸 <b id="stCycle">第6天·安全期</b></span>
+    <div class="h-right">
+      <button class="h-money" id="topMoneyBtn" onclick="openPhone('wallet')">💳 <span id="topMoney">¥1800</span></button>
+      <button class="h-gear" onclick="openSettings()" title="设置与API">⚙️</button>
     </div>
   </header>
 
   <main class="story" id="storyLog"></main>
 
-  <footer class="composer-wrap">
-    <div class="quick-bar">
-      <button class="q-btn phone-btn" onclick="openPhone()">📱 打开手机</button>
-      <button class="q-btn" onclick="openPhone('wetalk')">💬 微聊</button>
-      <button class="q-btn" onclick="openPhone('map')">🗺️ 地图</button>
-      <button class="q-btn" onclick="openPhone('jobs')">💼 兼职</button>
-      <button class="q-btn" onclick="sleepDay()">🌙 入睡结算</button>
-    </div>
-    <div class="input-row">
-      <textarea id="userInput" rows="1" placeholder="输入你的行动或对话（由 AI 实时演绎）..."></textarea>
+  <footer class="bottom-dock">
+    <div class="action-box-row">
+      <div class="choice-input-card">
+        <div class="choices-list" id="choicesList"></div>
+        <div class="free-input-wrap">
+          <textarea id="userInput" rows="1" placeholder="或直接输入你的行动与对话…"></textarea>
+        </div>
+      </div>
       <button class="send-btn" id="sendBtn" onclick="sendUserMessage()">发送</button>
     </div>
+
+    <nav class="tab-bar">
+      <button class="tab-btn" onclick="openPhone('study')"><span class="t-ico">📖</span>学习</button>
+      <button class="tab-btn" onclick="openWardrobe()"><span class="t-ico">👕</span>穿搭</button>
+      <button class="tab-btn center-phone" onclick="openPhone()"><span class="t-ico">📱</span>手机<span class="dot-badge" id="phoneDot"></span></button>
+      <button class="tab-btn" onclick="sleepDay()"><span class="t-ico">🌙</span>睡觉</button>
+      <button class="tab-btn" onclick="openStatusModal()"><span class="t-ico">🤍</span>状态</button>
+    </nav>
   </footer>
 </div>
 
@@ -203,7 +231,6 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
       </div>
       <button class="phone-close" id="phoneCloseBtn" onclick="closePhone()">收起手机</button>
 
-      <!-- 手机桌面 -->
       <div class="phone-home" id="phoneHome">
         <div class="ios-date-box">
           <div class="ios-date" id="iosDate">9月5日</div>
@@ -211,37 +238,39 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
         </div>
 
         <div class="ios-widget" onclick="openApp('study')">
-          <small>下一节课 / 教务提醒</small>
+          <small>下一节课</small>
           <b id="widgetTitle">今天的课已告一段落</b>
           <span id="widgetDesc">点开教务，看看这周的安排 ›</span>
         </div>
 
         <div class="app-grid">
-          <button class="app-btn" onclick="openApp('study')"><div class="app-ico" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)">📅</div><span>教务</span></button>
-          <button class="app-btn" onclick="openApp('wallet')"><div class="app-ico" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">📒</div><span>记账</span></button>
-          <button class="app-btn" onclick="openApp('jobs')"><div class="app-ico" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">💼</div><span>兼职猫</span></button>
-          <button class="app-btn" onclick="openApp('map')"><div class="app-ico" style="background:linear-gradient(135deg,#22c55e,#4ade80)">🗺️</div><span>地图</span></button>
+          <button class="app-btn" onclick="openApp('study')"><div class="app-ico" style="background:linear-gradient(135deg,#2f7cf6,#5c9dff)">📅</div><span>教务</span></button>
+          <button class="app-btn" onclick="openApp('wallet')"><div class="app-ico" style="background:linear-gradient(135deg,#f5b027,#ffd25a)">📒</div><span>记账</span></button>
+          <button class="app-btn" onclick="openApp('jobs')"><div class="app-ico" style="background:linear-gradient(135deg,#1fa2c6,#57c7e5)">💼</div><span>兼职</span></button>
+          <button class="app-btn" onclick="openApp('cainiao')"><div class="app-ico" style="background:linear-gradient(135deg,#f28b30,#ffad5c)">📦<span class="app-badge" id="cainiaoBadge"></span></div><span>菜鸟</span></button>
 
-          <button class="app-btn" onclick="openApp('shop')"><div class="app-ico" style="background:linear-gradient(135deg,#f97316,#fb923c)">🛍️</div><span>淘饱</span></button>
-          <button class="app-btn" onclick="openApp('wallet')"><div class="app-ico" style="background:linear-gradient(135deg,#10b981,#34d399)">💳</div><span>钱包</span></button>
-          <button class="app-btn" onclick="openApp('loan')"><div class="app-ico" style="background:linear-gradient(135deg,#6366f1,#818cf8)">🌙</div><span>月光</span></button>
-          <button class="app-btn" onclick="triggerAppAI('觅约','你犹豫着点开了「觅约」，查看同城隐秘高额邀约与金主动态。')"><div class="app-ico" style="background:linear-gradient(135deg,#ec4899,#f472b6)">💗</div><span>觅约</span></button>
+          <button class="app-btn" onclick="openApp('shop')"><div class="app-ico" style="background:linear-gradient(135deg,#f2551f,#ff7e47)">淘</div><span>淘饱</span></button>
+          <button class="app-btn" onclick="openApp('wallet')"><div class="app-ico" style="background:linear-gradient(135deg,#19b36b,#45d48e)">💳</div><span>钱包</span></button>
+          <button class="app-btn" onclick="openApp('loan')"><div class="app-ico" style="background:linear-gradient(135deg,#665df5,#8e86ff)">🌙</div><span>月光</span></button>
+          <button class="app-btn" onclick="triggerAppAI('觅约','你犹豫着点开了「觅约」，查看同城隐秘高额邀约与金主动态。')"><div class="app-ico" style="background:linear-gradient(135deg,#c963d6,#e58cf0)">🤍</div><span>觅约</span></button>
 
-          <button class="app-btn" onclick="triggerAppAI('X 平台','你点开了「X」，查看你的动态私域、粉丝数与私信定制请求。')"><div class="app-ico" style="background:#111827">𝕏</div><span>X</span></button>
-          <button class="app-btn" onclick="openApp('wall')"><div class="app-ico" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">🎓</div><span>校园墙</span></button>
-          <button class="app-btn" onclick="openApp('health')"><div class="app-ico" style="background:linear-gradient(135deg,#f43f5e,#fb7185)">🌸</div><span>健康/私密</span></button>
-          <button class="app-btn" onclick="openApp('memo')"><div class="app-ico" style="background:linear-gradient(135deg,#eab308,#fde047)">📝</div><span>备忘录</span></button>
+          <button class="app-btn" onclick="triggerAppAI('X 平台','你点开了「X」，查看动态时间线、网友评论与私信列表。')"><div class="app-ico" style="background:#11161d">𝕏</div><span>X</span></button>
+          <button class="app-btn" onclick="openApp('wall')"><div class="app-ico" style="background:linear-gradient(135deg,#3e64a8,#6187cc)">🎓</div><span>校园墙</span></button>
+          <button class="app-btn" onclick="openApp('idle')"><div class="app-ico" style="background:linear-gradient(135deg,#3ea875,#68c99a)">♻️</div><span>闲置</span></button>
+          <button class="app-btn" onclick="triggerAppAI('校园活动','你点开了「校园活动」，查看社团招新、讲座与综测加分活动。')"><div class="app-ico" style="background:linear-gradient(135deg,#f07241,#ff966b)">📆</div><span>活动</span></button>
+
+          <button class="app-btn" onclick="openApp('map')"><div class="app-ico" style="background:#eef4e8;color:#2f6f4e">🗺️</div><span>地图</span></button>
+          <button class="app-btn" onclick="openApp('memo')"><div class="app-ico" style="background:linear-gradient(180deg,#f5d042 28%,#fff 28%);color:#555">📝</div><span>备忘录</span></button>
         </div>
 
         <div class="ios-dock">
-          <button class="app-btn" onclick="openApp('wetalk')"><div class="app-ico" style="background:#22c55e">💬</div></button>
-          <button class="app-btn" onclick="openApp('map')"><div class="app-ico" style="background:#3b82f6">🧭</div></button>
+          <button class="app-btn" onclick="openApp('wetalk')"><div class="app-ico" style="background:#24b861">💬</div></button>
+          <button class="app-btn" onclick="openApp('map')"><div class="app-ico" style="background:#3478f6">🧭</div></button>
           <button class="app-btn" onclick="openApp('shop')"><div class="app-ico" style="background:#f97316">🛒</div></button>
-          <button class="app-btn" onclick="closePhone();openSettings()"><div class="app-ico" style="background:#64748b">⚙️</div></button>
+          <button class="app-btn" onclick="closePhone();openStatusModal()"><div class="app-ico" style="background:#f43f5e">🌸</div></button>
         </div>
       </div>
 
-      <!-- 手机内部 App 窗口 -->
       <div class="phone-app" id="phoneApp">
         <div class="app-nav">
           <div class="app-nav-left">
@@ -253,6 +282,23 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
         <div class="app-body" id="appBody"></div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 穿搭衣柜弹窗 -->
+<div class="modal" id="wardrobeModal" onclick="if(event.target===this)closeModal('wardrobeModal')">
+  <div class="sheet">
+    <div class="row"><h3>👕 我的衣柜与穿搭</h3><button class="back-btn" onclick="closeModal('wardrobeModal')">关闭</button></div>
+    <p class="muted" style="margin:4px 0 12px">在淘饱购买的服饰签收后会自动存入这里，切换穿搭实时影响魅力与 NPC 反应。</p>
+    <div id="wardrobeBody"></div>
+  </div>
+</div>
+
+<!-- 状态与背包弹窗 -->
+<div class="modal" id="statusModal" onclick="if(event.target===this)closeModal('statusModal')">
+  <div class="sheet">
+    <div class="row"><h3>🤍 角色状态与背包</h3><button class="back-btn" onclick="closeModal('statusModal')">关闭</button></div>
+    <div id="statusBody" style="margin-top:12px"></div>
   </div>
 </div>
 
@@ -270,7 +316,7 @@ label{display:block;font-size:11px;font-weight:700;color:#5c687a;margin:10px 0 4
     <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
     <label>角色姓名</label>
     <input class="field" id="cfgName" maxlength="16">
-    <label>所属学院（更改后将同步更新专业课表）</label>
+    <label>所属学院</label>
     <select class="field" id="cfgDept">
       <option>金融与经济学院</option><option>新闻与传媒学院</option><option>外国语学院</option><option>艺术与设计学院</option><option>计算机科学学院</option>
     </select>
@@ -305,6 +351,31 @@ const SAVE_KEY = "lanjiang_sim_v1";
 const CFG_KEY  = "lanjiang_api_cfg_v1";
 const DAYS = ["周一","周二","周三","周四","周五","周六","周日"];
 const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
+
+/* 完整衣柜库（基础 + 淘饱可买解锁） */
+const OUTFIT_CATALOG = [
+  {id:"hoodie", name:"米白宽松卫衣 + 牛仔裤", style:"日常舒适", charm:62, desc:"朴素干净的新生穿搭，上课自习最自在。"},
+  {id:"dress", name:"浅蓝格纹学院风连衣裙", style:"清纯甜美", charm:74, desc:"温柔显气质，容易获得校园学长和室友的好感。"},
+  {id:"sport", name:"灰色修身运动套装", style:"青春活力", charm:68, desc:"适合去体育场跑步或打球，勾勒出轻盈身形。"},
+  {id:"sexy", name:"黑色露肩针织衫 + 短裙", style:"纯欲吸睛", charm:84, desc:"回头率极高，去商业街或夜市格外引人注目。"},
+  {id:"jk", name:"日系学院百褶裙套装", style:"甜美少女", charm:79, desc:"俏皮减龄，拍照非常出片。"},
+  {id:"silk", name:"香槟色真丝吊带晚礼裙", style:"轻奢名媛", charm:92, desc:"出入市中心高端酒店或酒会的战袍。"},
+  {id:"lace", name:"法式蕾丝居家睡裙", style:"私密诱惑", charm:88, desc:"轻薄贴身，仅限私密场合穿着。"}
+];
+
+/* 淘饱商城全量商品 */
+const SHOP_CATALOG = [
+  {id:"p_jk", cat:"穿搭服饰", emoji:"🎀", name:"日系学院百褶裙套装", price:198, type:"outfit", outfitId:"jk", sensitive:false, desc:"签收后自动存入衣柜 · 魅力79"},
+  {id:"p_silk", cat:"穿搭服饰", emoji:"👗", name:"香槟色真丝吊带晚礼裙", price:880, type:"outfit", outfitId:"silk", sensitive:false, desc:"签收后自动存入衣柜 · 魅力92"},
+  {id:"p_lace", cat:"私密专区", emoji:"🖤", name:"法式蕾丝居家睡裙", price:240, type:"outfit", outfitId:"lace", sensitive:true, desc:"签收后自动存入衣柜 · 魅力88"},
+  {id:"p_lip", cat:"美妆护肤", emoji:"💄", name:"大牌丝绒口红（苏蔓同款）", price:340, type:"item", sensitive:false, desc:"使用后今日魅力 +6，心情 +8"},
+  {id:"p_mask", cat:"美妆护肤", emoji:"🧴", name:"院线级补水面膜（5片）", price:128, type:"item", sensitive:false, desc:"使用后皮肤透亮，心情 +10"},
+  {id:"p_pad", cat:"日用医药", emoji:"🩸", name:"日夜用卫生巾组合", price:28, type:"item", sensitive:false, desc:"生理期必备，缓解不适并恢复体力"},
+  {id:"p_med", cat:"日用医药", emoji:"💊", name:"布洛芬缓释胶囊", price:22, type:"item", sensitive:false, desc:"生理期腹痛止痛药，体力 +20"},
+  {id:"p_condom", cat:"私密专区", emoji:"🛡️", name:"超薄避孕套（12只装）", price:45, type:"item", sensitive:true, desc:"亲密保护用品，建议保密发货"},
+  {id:"p_pill", cat:"私密专区", emoji:"🧪", name:"紧急避孕药", price:68, type:"item", sensitive:true, desc:"排卵危险期事后72小时补救"},
+  {id:"p_test", cat:"私密专区", emoji:"🩺", name:"早早孕验孕棒", price:25, type:"item", sensitive:true, desc:"月经推迟时可随时在背包自检"}
+];
 
 const DEPT_COURSES = {
   "金融与经济学院": [
@@ -349,16 +420,6 @@ const NPC_SEED = [
   {id:"zhaokai",name:"赵凯",emoji:"📋",role:"学院专职辅导员",desc:"29岁管考勤与助学金，势利且格外「关照」女生",rel:10},
   {id:"aken",name:"阿 Ken",emoji:"📷",role:"高新区摄影师/星探",desc:"27岁，从糖水片逐步引导私房与 X 变现",rel:0},
   {id:"yanli",name:"周宴礼",emoji:"🥂",role:"市中心商界精英",desc:"38岁觅约高等级金主，出手阔绰、重契约",rel:0}
-];
-
-const SHOP_ITEMS = [
-  {name:"日夜用卫生巾组合",price:28,sensitive:false,desc:"生理期必备，缓解不适"},
-  {name:"布洛芬缓释胶囊",price:22,sensitive:false,desc:"生理期腹痛止痛药"},
-  {name:"秋季平价穿搭套装",price:168,sensitive:false,desc:"提升日常穿搭自信"},
-  {name:"大牌口红与粉底液",price:580,sensitive:false,desc:"苏蔓同款，大幅提升气场"},
-  {name:"超薄避孕套（12只装）",price:45,sensitive:true,desc:"亲密保护用品（建议保密发货）"},
-  {name:"紧急避孕药",price:68,sensitive:true,desc:"排卵危险期事后补救（建议保密发货）"},
-  {name:"早早孕验孕棒",price:25,sensitive:true,desc:"月经推迟时自检（建议保密发货）"}
 ];
 
 const REGULAR_JOBS = [
@@ -418,21 +479,30 @@ const defaultState = () => ({
   year: 2026, month: 9, day: 5, weekdayIndex: 5, dayCount: 0,
   minutes: 8 * 60 + 3,
   location: "梅园 A 栋",
+  outfitId: "hoodie",
+  ownedOutfits: ["hoodie", "dress", "sport", "sexy"],
+  charmBonus: 0,
   money: 1800, debt: 0, debtDueDays: 0, debtCollateral: false, spentToday: 0,
   energy: 85, mood: 75, cycleDay: 6, purity: 100,
   courses: JSON.parse(JSON.stringify(DEPT_COURSES["新闻与传媒学院"])),
   npcs: JSON.parse(JSON.stringify(NPC_SEED)),
-  bag: ["基础护肤品", "校园一卡通"],
+  bag: ["基础护肤品"],
+  orders: [], // {id, prodId, name, type, outfitId, sensitive, secret, status:'shipping'|'ready', code, arriveDay}
   wallPosts: [
     {tag:"表白墙", text:"捞一下今天上午在南门拉着白色行李箱的新生小姐姐，气质绝了！", time:"10分钟前"},
     {tag:"吃瓜", text:"听说金融院陈景明教授今年高数又打算挂掉 25%，新生自求多福吧哈哈", time:"1小时前"},
     {tag:"求助", text:"避雷！校外某些高薪约拍说是糖水片，去了就加钱劝拍私房，姐妹们注意安全。", time:"2小时前"}
   ],
+  choices: [
+    "推开 402 宿舍门，和室友们打个招呼",
+    "离开梅园 A 栋，去一食堂吃顿早饭",
+    "打开手机逛逛淘饱，买点宿舍日用品"
+  ],
   priv: defaultPrivate(),
   ledger: [{date:"2026/9/5", text:"9月生活费到账", amount:1800}],
   memos: ["9月7日 周一 09:00 正式开始上课", "每月5日生活费到账"],
   history: [
-    {role:"assistant", content:"2026年9月5日，初秋的阳光透过梅园 A 栋 402 宿舍的百叶窗洒进来。\n\n你刚刚办完澜江大学的入学手续，卡里躺着 1800 元生活费。全部 8 大手机系统（微聊、校园墙、澜大教务、淘饱/闲置、兼职猫、月光借贷/记账、可视化地图、健康私密面板）已全部就绪，祝你在澜江大学书写属于自己的人生。"}
+    {role:"assistant", content:"初秋的阳光透过梅园 A 栋走廊的玻璃窗斜斜切进来，空气里飘着淡淡的洗衣液和桂花味。\n\n一个戴着黑框眼镜的女生拿着宿舍钥匙比划着说：「我们宿舍运气不错，靠东边的，早上晒不到太阳。」\n\n另一个短发女生则抱怨道：「别提了，我们宿舍在最西边，下午三点就开始被太阳晒，热死了。」\n\n就在这时，你的手机在小挎包里震动起来。走廊尽头，402 寝室的门半掩着，隐约传来室友们整理行李和说笑的声音。"}
   ]
 });
 
@@ -440,12 +510,13 @@ let S = defaultState();
 let CFG = { baseUrl: "https://api.deepseek.com/v1", apiKey: "", model: "deepseek-chat" };
 let isSending = false;
 let mapScope = "校内", mapCat = "全部", selectedPlace = null;
-let shopSecret = true;
+let shopCat = "全部", shopSecret = true, shopCart = [];
 
 function clamp(v, min=0, max=100){ return Math.max(min, Math.min(max, Number(v)||0)); }
 function dateStr(){ return `${S.year}/${S.month}/${S.day}`; }
 function timeStr(){ let h=Math.floor(S.minutes/60)%24, m=S.minutes%60; return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`; }
 function getWeek(){ return Math.floor(S.dayCount / 7) + 1; }
+function getOutfit(){ return OUTFIT_CATALOG.find(o => o.id === S.outfitId) || OUTFIT_CATALOG[0]; }
 function getCycleInfo(){
   const d = S.cycleDay;
   if(d <= 5) return {phase:"生理期", desc:"腹痛乏力，体力上限-20%，需卫生巾/止痛药"};
@@ -478,8 +549,11 @@ function load(){
         S.priv = {...defaultPrivate(), ...(d.priv || {}), counts: {...defaultPrivate().counts, ...(d.priv?.counts || {})}};
         if(!Array.isArray(S.courses) || !S.courses.length) S.courses = JSON.parse(JSON.stringify(DEPT_COURSES[S.department] || DEPT_COURSES["新闻与传媒学院"]));
         if(!Array.isArray(S.npcs) || !S.npcs.length) S.npcs = JSON.parse(JSON.stringify(NPC_SEED));
-        if(!Array.isArray(S.bag)) S.bag = ["基础护肤品", "校园一卡通"];
+        if(!Array.isArray(S.bag)) S.bag = ["基础护肤品"];
+        if(!Array.isArray(S.orders)) S.orders = [];
+        if(!Array.isArray(S.ownedOutfits)) S.ownedOutfits = ["hoodie","dress","sport","sexy"];
         if(!Array.isArray(S.wallPosts)) S.wallPosts = defaultState().wallPosts;
+        if(!Array.isArray(S.choices) || !S.choices.length) S.choices = defaultState().choices;
       }
     }
     const c = localStorage.getItem(CFG_KEY);
@@ -501,9 +575,23 @@ function advanceDayInternal(){
   S.day++; S.dayCount++;
   if(S.day > max){ S.day = 1; S.month++; if(S.month > 12){ S.month = 1; S.year++; } }
   S.weekdayIndex = (S.weekdayIndex + 1) % 7;
-  S.spentToday = 0;
+  S.spentToday = 0; S.charmBonus = 0;
   S.cycleDay = (S.cycleDay % 28) + 1;
   S.energy = clamp(S.energy + 35, 0, S.cycleDay <= 5 ? 80 : 100);
+
+  // 快递次日送达菜鸟驿站
+  let arrived = 0;
+  S.orders.forEach(o => {
+    if(o.status === "shipping" && S.dayCount >= o.arriveDay){
+      o.status = "ready";
+      o.code = `${Math.floor(Math.random()*5)+1}-${Math.floor(Math.random()*4)+1}-${Math.floor(Math.random()*899)+100}`;
+      arrived++;
+    }
+  });
+  if(arrived > 0){
+    S.history.push({role:"system", content:`📦 菜鸟驿站通知：你有 ${arrived} 件包裹已入库，请打开手机「菜鸟」查看取件码。`});
+  }
+
   if(S.debt > 0){
     S.debtDueDays--;
     if(S.debtDueDays < 0){
@@ -520,51 +608,55 @@ function advanceDayInternal(){
 }
 
 function render(){
-  const cyc = getCycleInfo();
   const crisis = getFinanceCrisis();
-  document.getElementById("topDateTag").textContent = `${S.month}月${S.day}日 ${DAYS[S.weekdayIndex]}`;
-  document.getElementById("stTime").textContent = timeStr();
-  document.getElementById("stLoc").textContent = S.location;
-  document.getElementById("stMoney").textContent = `¥${S.money}`;
-  document.getElementById("stMoneyPill").classList.toggle("warn", crisis.level >= 1);
-  const dp = document.getElementById("stDebtPill");
-  dp.style.display = S.debt > 0 ? "inline-block" : "none";
-  dp.classList.toggle("warn", S.debt > 0);
-  document.getElementById("stDebt").textContent = `¥${S.debt}`;
-  document.getElementById("stEnergy").textContent = S.energy;
-  document.getElementById("stCycle").textContent = `第${S.cycleDay}天·${cyc.phase}`;
+  const readyCount = S.orders.filter(o => o.status === "ready").length;
+  document.getElementById("topDateClock").textContent = `${S.month}月${S.day}日 ${DAYS[S.weekdayIndex]} ${timeStr()}`;
+  document.getElementById("topLoc").textContent = S.location;
+  document.getElementById("topMoney").textContent = `¥${S.money}`;
+  document.getElementById("topMoneyBtn").classList.toggle("warn", crisis.level >= 2);
+
+  const pd = document.getElementById("phoneDot"), cb = document.getElementById("cainiaoBadge");
+  pd.textContent = readyCount; pd.classList.toggle("show", readyCount > 0);
+  cb.textContent = readyCount; cb.classList.toggle("show", readyCount > 0);
 
   document.getElementById("iosClock").textContent = timeStr();
   document.getElementById("iosDate").textContent = `${S.month}月${S.day}日`;
   document.getElementById("iosSub").textContent = `${DAYS[S.weekdayIndex]} · 第${getWeek()}周`;
-  document.getElementById("widgetTitle").textContent = S.weekdayIndex >= 5 ? "周末无必修课，自由安排" : `${S.department} · 课表进行中`;
-  document.getElementById("widgetDesc").textContent = `财务状态：${crisis.name} · 今日已花 ¥${S.spentToday} ›`;
+  document.getElementById("widgetTitle").textContent = S.weekdayIndex >= 5 ? "今天的课已告一段落" : `${S.department} · 课表进行中`;
+  document.getElementById("widgetDesc").textContent = readyCount > 0 ? `📦 你有 ${readyCount} 件包裹待取件 ›` : `点开教务，看看这周的安排 ›`;
+
   renderStory();
+  renderChoices();
 }
 function renderStory(){
   const box = document.getElementById("storyLog");
   box.innerHTML = S.history.map(m => {
     const cls = m.role === "user" ? "user" : (m.role === "system" ? "sys" : "ai");
-    return `<div class="msg ${cls}">${escapeHTML(m.content)}</div>`;
-  }).join("") + (isSending ? `<div class="msg ai"><div class="typing"><i></i><i></i><i></i></div></div>` : "");
+    return `<div class="entry ${cls}">${escapeHTML(m.content)}</div>`;
+  }).join("") + (isSending ? `<div class="entry ai"><div class="typing"><i></i><i></i><i></i></div></div>` : "");
   box.scrollTop = box.scrollHeight;
+}
+function renderChoices(){
+  const box = document.getElementById("choicesList");
+  box.innerHTML = (S.choices || []).slice(0, 3).map(c =>
+    `<button class="choice-item" onclick="sendUserMessage(${JSON.stringify(c)})">${escapeHTML(c)}</button>`
+  ).join("");
 }
 function escapeHTML(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-/* AI 提示词引擎 */
+/* AI 提示词 */
 function buildSystemPrompt(){
-  const cyc = getCycleInfo();
-  const crisis = getFinanceCrisis();
+  const cyc = getCycleInfo(), crisis = getFinanceCrisis(), outfit = getOutfit();
   const courseSummary = S.courses.map(c => `${c.name}(平时分${c.score},缺勤${c.absent})`).join("；");
   const npcSummary = S.npcs.map(n => `${n.name}(好感${n.rel})`).join("、");
   return `你是沉浸式文字人生模拟器《澜江市·澜江大学》的主持人。本故事纯属虚构，所有角色均为年满18周岁的成年人。
 【核心规则】
-1. 统一使用细腻的第二人称「你」叙事，聚焦环境、感官、神态动作与心理活动，绝不替玩家做决定，不擅自快进跨天。
+1. 统一使用细腻的第二人称「你」叙事，像高水准现代都市小说一样注重环境氛围、感官细节、神态动作与心理活动，分段清晰；绝不替玩家做决定，不擅自快进跨天。
 2. 真实记账与时间推进：每次行动、消费、移动都必须真实结算。
 3. NPC 生态：${npcSummary}。
 
 【当前实时状态】
-- 玩家：${S.playerName}（${S.department}，大一），背包：${S.bag.join("、")||"空"}
+- 玩家：${S.playerName}（${S.department}，大一），当前穿搭：${outfit.name}（${outfit.style}，魅力${outfit.charm + (S.charmBonus||0)}），背包：${S.bag.join("、")||"空"}
 - 时间：${S.year}年${S.month}月${S.day}日 ${DAYS[S.weekdayIndex]} ${timeStr()}（第${getWeek()}周）
 - 位置：${S.location}
 - 财务：余额 ¥${S.money}，今日已花 ¥${S.spentToday}（日预算 ¥${S.dailyBudget}），月光负债 ¥${S.debt}，危机等级：${crisis.name}
@@ -573,9 +665,11 @@ function buildSystemPrompt(){
 - 私密档案：初始状态(${S.priv.virgin?"是":"否"})，当前关系(${S.priv.currentPartner})，痕迹(${S.priv.marks})，健康(${S.priv.healthStatus})
 
 【强制输出协议】
-每次回复正文结束后，必须在最末尾另起一行附带隐藏的 JSON 状态更新块（只写发生变化的字段，无变化填 {}）：
-<update>{"minutes":30,"money":-18,"energy":-5,"mood":3,"location":"一食堂","ledger":"一食堂晚餐"}</update>
-可选进阶字段：purity(增减)、npcDelta({"name":"林知夏","rel":5})、courseDelta({"index":0,"score":3,"absent":0})、priv({"currentPartner":"...","marks":"..."})。`;
+每次回复正文结束后，必须在最末尾另起一行附带以下两个隐藏标签：
+1. 状态更新（只写变化字段，无变化填 {}）：
+<update>{"minutes":20,"money":0,"energy":-3,"location":"梅园 A 栋"}</update>
+2. 给玩家的 3 条下一步行动短句建议：
+<choices>["行动建议1","行动建议2","行动建议3"]</choices>`;
 }
 
 async function sendUserMessage(customText){
@@ -587,7 +681,7 @@ async function sendUserMessage(customText){
 
   S.history.push({role:"user", content:text});
   if(!CFG.apiKey){
-    S.history.push({role:"system", content:"⚠️ 尚未配置 API Key。请点击右上角「⚙️ 设置/API」填入你的接口地址与密钥。"});
+    S.history.push({role:"system", content:"⚠️ 尚未配置 API Key。请点击右上角「⚙️」填入你的接口地址与密钥，即可由 AI 实时演绎剧情。"});
     save(); render(); return;
   }
   isSending = true; document.getElementById("sendBtn").disabled = true; render();
@@ -603,10 +697,13 @@ async function sendUserMessage(customText){
     if(!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     let reply = data.choices?.[0]?.message?.content || "（AI 未返回内容）";
-    const match = reply.match(/<update>([\s\S]*?)<\/update>/);
-    if(match){
-      reply = reply.replace(/<update>[\s\S]*?<\/update>/g, "").trim();
-      applyAIUpdate(match[1]);
+
+    const uMatch = reply.match(/<update>([\s\S]*?)<\/update>/);
+    if(uMatch){ reply = reply.replace(/<update>[\s\S]*?<\/update>/g, "").trim(); applyAIUpdate(uMatch[1]); }
+    const cMatch = reply.match(/<choices>([\s\S]*?)<\/choices>/);
+    if(cMatch){
+      reply = reply.replace(/<choices>[\s\S]*?<\/choices>/g, "").trim();
+      try{ const arr = JSON.parse(cMatch[1].trim()); if(Array.isArray(arr) && arr.length) S.choices = arr.slice(0, 3).map(String); }catch(e){}
     }
     S.history.push({role:"assistant", content: reply});
   }catch(err){
@@ -621,8 +718,7 @@ function applyAIUpdate(jsonStr){
     const u = JSON.parse(jsonStr.trim());
     if(typeof u.minutes === "number" && u.minutes > 0) addMinutes(u.minutes);
     if(typeof u.money === "number" && u.money !== 0){
-      S.money += u.money;
-      if(u.money < 0) S.spentToday += Math.abs(u.money);
+      S.money += u.money; if(u.money < 0) S.spentToday += Math.abs(u.money);
       addLedger(u.ledger || (u.money < 0 ? "日常消费" : "收入"), u.money);
     }
     if(typeof u.energy === "number") S.energy = clamp(S.energy + u.energy, 0, S.cycleDay <= 5 ? 80 : 100);
@@ -646,13 +742,86 @@ function applyAIUpdate(jsonStr){
       if(p.currentPartner) S.priv.currentPartner = p.currentPartner;
       if(p.marks) S.priv.marks = p.marks;
       if(p.healthStatus) S.priv.healthStatus = p.healthStatus;
-      if(p.counts){
-        for(const k of ["oral","vaginal","anal","unprotected","creampie"]){
-          if(typeof p.counts[k] === "number") S.priv.counts[k] = Math.max(0, S.priv.counts[k] + p.counts[k]);
-        }
-      }
+      if(p.counts){ for(const k of ["oral","vaginal","anal","unprotected","creampie"]) if(typeof p.counts[k]==="number") S.priv.counts[k]=Math.max(0,S.priv.counts[k]+p.counts[k]); }
     }
   }catch(e){}
+}
+
+/* 穿搭衣柜 */
+function openWardrobe(){
+  const cur = getOutfit();
+  const list = OUTFIT_CATALOG.filter(o => S.ownedOutfits.includes(o.id));
+  document.getElementById("wardrobeBody").innerHTML = list.map(o => `
+    <div class="outfit-card ${o.id===cur.id?'active':''}">
+      <div>
+        <b style="font-size:13.5px">${o.name}</b> <span class="tag ok">${o.style} · 魅力${o.charm}</span>
+        <div class="muted" style="margin-top:4px">${o.desc}</div>
+      </div>
+      <button class="btn ${o.id===cur.id?'soft':''}" ${o.id===cur.id?'disabled':''} onclick="wearOutfit('${o.id}')">${o.id===cur.id?'穿着中':'换上'}</button>
+    </div>`).join("");
+  document.getElementById("wardrobeModal").classList.add("show");
+}
+function wearOutfit(id){ S.outfitId = id; save(); render(); openWardrobe(); toast(`已换上：${getOutfit().name}`); }
+
+/* 状态 + 可使用背包 */
+function openStatusModal(){
+  const cyc = getCycleInfo(), crisis = getFinanceCrisis(), outfit = getOutfit(), p = S.priv;
+  const totalCharm = outfit.charm + (S.charmBonus||0) + (S.cycleDay>=6&&S.cycleDay<=11?5:0);
+  document.getElementById("statusBody").innerHTML = `
+    <div class="card">
+      <h4>${S.playerName} · ${S.department} <span class="tag ${crisis.cls}">${crisis.name}</span></h4>
+      <div class="kv"><span class="muted">体力 / 心情</span><b>${S.energy}/${S.cycleDay<=5?80:100} · 心情 ${S.mood}</b></div>
+      <div class="kv"><span class="muted">当前魅力</span><b>${totalCharm}</b></div>
+      <div class="kv"><span class="muted">余额 / 负债</span><b>¥${S.money} / <span class="${S.debt>0?'minus':''}">¥${S.debt}</span></b></div>
+    </div>
+    <div class="card">
+      <h4>🎒 我的背包（点击使用物品）</h4>
+      ${S.bag.length ? S.bag.map((item, idx) => `<div class="kv" style="align-items:center"><span>${escapeHTML(item)}</span><button class="btn soft" style="padding:4px 10px" onclick="useBagItem(${idx})">使用</button></div>`).join("") : '<p class="muted">背包空空如也，去淘饱买点日用品吧。</p>'}
+    </div>
+    <div class="card">
+      <h4>🌸 生理周期：第 ${S.cycleDay} / 28 天 <span class="tag ${S.cycleDay>=12&&S.cycleDay<=17?'danger':(S.cycleDay<=5?'warn':'ok')}">${cyc.phase}</span></h4>
+      <p class="muted">${cyc.desc}</p>
+    </div>
+    <div class="card">
+      <h4>⚖️ 心理天平</h4>
+      <div class="row"><span class="muted">纯真度 ${S.purity}%</span><span class="muted">沉沦度 ${100-S.purity}%</span></div>
+      <div class="progress"><i style="width:${S.purity}%;background:linear-gradient(90deg,#2f6f4e,#ec4899)"></i></div>
+    </div>
+    <div class="card">
+      <details>
+        <summary>🔒 私密记录面板（点击展开/折叠） <span>▾</span></summary>
+        <div style="margin-top:10px">
+          <div class="kv"><span class="muted">初始状态</span><b>${p.virgin ? "是（白纸）" : "否"}</b></div>
+          <div class="kv"><span class="muted">初次对象</span><b>${escapeHTML(p.firstPartner)}</b></div>
+          <div class="kv"><span class="muted">当前明确关系</span><b>${escapeHTML(p.currentPartner)}</b></div>
+          <div class="kv"><span class="muted">特殊痕迹 / 健康</span><b>${escapeHTML(p.marks)} · ${escapeHTML(p.healthStatus)}</b></div>
+          <div class="kv"><span class="muted">分类累计</span><b>口:${p.counts.oral} / 阴:${p.counts.vaginal} / 肛:${p.counts.anal} / 无套:${p.counts.unprotected} / 内射:${p.counts.creampie}</b></div>
+        </div>
+      </details>
+    </div>`;
+  document.getElementById("statusModal").classList.add("show");
+}
+
+function useBagItem(idx){
+  const item = S.bag[idx]; if(!item) return;
+  if(item.includes("布洛芬")){
+    S.energy = clamp(S.energy + 20, 0, 100); S.bag.splice(idx, 1); toast("服用了布洛芬，腹痛缓解，体力 +20");
+  } else if(item.includes("卫生巾")){
+    S.mood = clamp(S.mood + 6); S.bag.splice(idx, 1); toast("更换了卫生巾，感觉清爽舒适多了");
+  } else if(item.includes("口红")){
+    S.charmBonus = (S.charmBonus||0) + 6; S.mood = clamp(S.mood + 8); S.bag.splice(idx, 1); toast("涂上了大牌口红，今日魅力 +6");
+  } else if(item.includes("面膜")){
+    S.mood = clamp(S.mood + 10); S.bag.splice(idx, 1); toast("敷了补水面膜，皮肤状态极佳，心情 +10");
+  } else if(item.includes("验孕棒")){
+    S.bag.splice(idx, 1);
+    toast(S.priv.healthStatus === "妊娠" ? "两条红杠……结果呈阳性！" : "一条红杠，虚惊一场，未怀孕。");
+  } else if(item.includes("紧急避孕药")){
+    S.bag.splice(idx, 1); S.energy = clamp(S.energy - 8); toast("服用了紧急避孕药，身体略感疲惫。");
+  } else {
+    toast(`「${item}」可在对应剧情场景中直接使用`);
+    return;
+  }
+  save(); render(); openStatusModal();
 }
 
 /* 手机系统 */
@@ -673,31 +842,10 @@ function triggerAppAI(appName, promptText){
 
 /* 地图 SVG */
 function getCampusSVG(){
-  return `<svg class="map-svg" viewBox="0 0 360 520" preserveAspectRatio="none">
-    <rect width="360" height="520" fill="#d9e7cf"/><rect x="16" y="18" width="328" height="484" rx="14" fill="#cde0c1"/>
-    <path d="M180 0 V520 M0 120 H360 M0 270 H360 M0 420 H360 M95 40 V480 M265 40 V480" stroke="#f6f7f2" stroke-width="11" fill="none"/>
-    <ellipse cx="122" cy="315" rx="28" ry="20" fill="#a8d5e5" stroke="#eef7fa" stroke-width="2"/>
-    <circle cx="180" cy="270" r="22" fill="#e8ece4" stroke="#f7f9f5" stroke-width="3"/><circle cx="180" cy="270" r="9" fill="#9bcce0"/>
-    <rect x="276" y="135" width="56" height="106" rx="26" fill="#d48c70" stroke="#f7efe8" stroke-width="2.5"/><rect x="287" y="148" width="34" height="80" rx="16" fill="#82b87a"/>
-    <g fill="#ecebe4" stroke="#c8cfc2" stroke-width="1.5">
-      <rect x="42" y="55" width="76" height="40" rx="6"/><rect x="224" y="56" width="84" height="42" rx="6"/>
-      <rect x="142" y="135" width="68" height="42" rx="6"/><rect x="34" y="155" width="66" height="48" rx="6"/>
-      <rect x="200" y="156" width="58" height="44" rx="6"/><rect x="34" y="255" width="56" height="44" rx="6"/>
-      <rect x="278" y="260" width="52" height="44" rx="6"/><rect x="44" y="362" width="88" height="40" rx="6"/>
-      <rect x="218" y="362" width="94" height="40" rx="6"/><rect x="108" y="428" width="60" height="34" rx="6"/>
-      <rect x="196" y="432" width="64" height="34" rx="6"/>
-    </g>
-  </svg>`;
+  return `<svg class="map-svg" viewBox="0 0 360 520" preserveAspectRatio="none"><rect width="360" height="520" fill="#d9e7cf"/><rect x="16" y="18" width="328" height="484" rx="14" fill="#cde0c1"/><path d="M180 0 V520 M0 120 H360 M0 270 H360 M0 420 H360 M95 40 V480 M265 40 V480" stroke="#f6f7f2" stroke-width="11" fill="none"/><ellipse cx="122" cy="315" rx="28" ry="20" fill="#a8d5e5" stroke="#eef7fa" stroke-width="2"/><circle cx="180" cy="270" r="22" fill="#e8ece4" stroke="#f7f9f5" stroke-width="3"/><circle cx="180" cy="270" r="9" fill="#9bcce0"/><rect x="276" y="135" width="56" height="106" rx="26" fill="#d48c70" stroke="#f7efe8" stroke-width="2.5"/><rect x="287" y="148" width="34" height="80" rx="16" fill="#82b87a"/><g fill="#ecebe4" stroke="#c8cfc2" stroke-width="1.5"><rect x="42" y="55" width="76" height="40" rx="6"/><rect x="224" y="56" width="84" height="42" rx="6"/><rect x="142" y="135" width="68" height="42" rx="6"/><rect x="34" y="155" width="66" height="48" rx="6"/><rect x="200" y="156" width="58" height="44" rx="6"/><rect x="34" y="255" width="56" height="44" rx="6"/><rect x="278" y="260" width="52" height="44" rx="6"/><rect x="44" y="362" width="88" height="40" rx="6"/><rect x="218" y="362" width="94" height="40" rx="6"/><rect x="108" y="428" width="60" height="34" rx="6"/><rect x="196" y="432" width="64" height="34" rx="6"/></g></svg>`;
 }
 function getCitySVG(){
-  return `<svg class="map-svg" viewBox="0 0 360 520" preserveAspectRatio="none">
-    <rect width="360" height="520" fill="#e9ece8"/>
-    <ellipse cx="90" cy="110" rx="65" ry="50" fill="#d3e3cb"/><ellipse cx="280" cy="400" rx="70" ry="55" fill="#d3e3cb"/>
-    <path d="M-20 295 Q110 245 190 278 T380 230" stroke="#9fcce0" stroke-width="38" fill="none" stroke-linecap="round"/>
-    <path d="M-20 295 Q110 245 190 278 T380 230" stroke="#b7dceb" stroke-width="20" fill="none"/>
-    <path d="M120 0 V520 M255 0 V520 M0 175 H360 M0 375 H360" stroke="#ffffff" stroke-width="9" fill="none"/>
-    <path d="M120 0 V520 M255 0 V520 M0 175 H360 M0 375 H360" stroke="#f2cf7e" stroke-width="2" fill="none"/>
-  </svg>`;
+  return `<svg class="map-svg" viewBox="0 0 360 520" preserveAspectRatio="none"><rect width="360" height="520" fill="#e9ece8"/><ellipse cx="90" cy="110" rx="65" ry="50" fill="#d3e3cb"/><ellipse cx="280" cy="400" rx="70" ry="55" fill="#d3e3cb"/><path d="M-20 295 Q110 245 190 278 T380 230" stroke="#9fcce0" stroke-width="38" fill="none" stroke-linecap="round"/><path d="M-20 295 Q110 245 190 278 T380 230" stroke="#b7dceb" stroke-width="20" fill="none"/><path d="M120 0 V520 M255 0 V520 M0 175 H360 M0 375 H360" stroke="#ffffff" stroke-width="9" fill="none"/><path d="M120 0 V520 M255 0 V520 M0 175 H360 M0 375 H360" stroke="#f2cf7e" stroke-width="2" fill="none"/></svg>`;
 }
 function renderMapApp(){
   const body = document.getElementById("appBody");
@@ -705,18 +853,7 @@ function renderMapApp(){
   const cats = mapScope === "校内" ? ["全部","教学","生活","运动","服务"] : ["全部","商圈","交通","休闲","服务"];
   if(!cats.includes(mapCat)) mapCat = "全部";
   document.getElementById("appNavRight").innerHTML = `当前位置 · <b>${S.location}</b><br>点气泡查看详情`;
-  body.innerHTML = `
-    <div class="map-seg">
-      <button class="${mapScope==='校内'?'active':''}" onclick="setMapScope('校内')">校内</button>
-      <button class="${mapScope==='澜江市'?'active':''}" onclick="setMapScope('澜江市')">澜江市</button>
-    </div>
-    <div class="map-chips">${cats.map(c => `<button class="m-chip ${mapCat===c?'active':''}" onclick="setMapCat('${c}')">${c}</button>`).join("")}</div>
-    <div class="map-canvas" onclick="if(event.target.classList.contains('map-svg'))closeMapCard()">
-      ${mapScope === "校内" ? getCampusSVG() : getCitySVG()}
-      <div class="compass">北<span>↑</span></div>
-      ${list.map(p => `<button class="map-pin ${S.location===p.name?'current':''} ${mapCat!=='全部'&&p.cat!==mapCat?'dim':''}" style="left:${p.x}%;top:${p.y}%" onclick="selectMapPlace('${p.name}')"><div class="pin-dot"></div><div class="pin-label">${p.name} ›</div></button>`).join("")}
-      <div class="map-card" id="mapCard"></div>
-    </div>`;
+  body.innerHTML = `<div class="map-seg"><button class="${mapScope==='校内'?'active':''}" onclick="setMapScope('校内')">校内</button><button class="${mapScope==='澜江市'?'active':''}" onclick="setMapScope('澜江市')">澜江市</button></div><div class="map-chips">${cats.map(c => `<button class="m-chip ${mapCat===c?'active':''}" onclick="setMapCat('${c}')">${c}</button>`).join("")}</div><div class="map-canvas" onclick="if(event.target.classList.contains('map-svg'))closeMapCard()">${mapScope === "校内" ? getCampusSVG() : getCitySVG()}<div class="compass">北<span>↑</span></div>${list.map(p => `<button class="map-pin ${S.location===p.name?'current':''} ${mapCat!=='全部'&&p.cat!==mapCat?'dim':''}" style="left:${p.x}%;top:${p.y}%" onclick="selectMapPlace('${p.name}')"><div class="pin-dot"></div><div class="pin-label">${p.name} ›</div></button>`).join("")}<div class="map-card" id="mapCard"></div></div>`;
   if(selectedPlace && selectedPlace.scope === mapScope) showMapCard(selectedPlace);
 }
 function setMapScope(sc){ mapScope = sc; mapCat = "全部"; selectedPlace = null; renderMapApp(); }
@@ -725,14 +862,144 @@ function selectMapPlace(name){ const p = PLACES.find(x => x.name === name); if(p
 function showMapCard(p){
   const card = document.getElementById("mapCard"); if(!card) return;
   const isCur = S.location === p.name;
-  card.innerHTML = `<div class="row"><div><b style="font-size:14px">${p.name}</b> <span class="muted">${p.cat} · 约${p.mins}分钟 · ${p.fare?'车费 ¥'+p.fare:'步行免费'}</span></div><button class="back-btn" style="background:#f1f5f9;color:#64748b" onclick="closeMapCard()">✕</button></div>
-    <p class="muted" style="margin:6px 0 10px;line-height:1.45">${p.desc}</p>
-    <button class="btn olive" style="width:100%" ${isCur?'disabled':''} onclick="travelTo('${p.name}')">${isCur ? '当前已在此处' : `立即前往（${p.mins}分钟${p.fare?' / ¥'+p.fare:''}）`}</button>`;
+  card.innerHTML = `<div class="row"><div><b style="font-size:14px">${p.name}</b> <span class="muted">${p.cat} · 约${p.mins}分钟 · ${p.fare?'车费 ¥'+p.fare:'步行免费'}</span></div><button class="back-btn" style="background:#f1f5f9;color:#64748b" onclick="closeMapCard()">✕</button></div><p class="muted" style="margin:6px 0 10px;line-height:1.45">${p.desc}</p><button class="btn olive" style="width:100%" ${isCur?'disabled':''} onclick="travelTo('${p.name}')">${isCur ? '当前已在此处' : `立即前往（${p.mins}分钟${p.fare?' / ¥'+p.fare:''}）`}</button>`;
   card.classList.add("show");
 }
 function closeMapCard(){ selectedPlace = null; const c = document.getElementById("mapCard"); if(c) c.classList.remove("show"); }
 
-/* 全部 App 路由器 */
+/* 淘饱真商城 + 购物车 + 菜鸟物流 + 闲置二手 */
+function renderShopApp(){
+  const cats = ["全部","穿搭服饰","美妆护肤","日用医药","私密专区"];
+  const list = SHOP_CATALOG.filter(p => shopCat === "全部" || p.cat === shopCat);
+  const total = shopCart.reduce((sum, id) => sum + (SHOP_CATALOG.find(x=>x.id===id)?.price || 0), 0);
+  document.getElementById("appNavRight").innerHTML = `余额 <b>¥${S.money}</b>`;
+  document.getElementById("appBody").innerHTML = `
+    <div class="map-chips">${cats.map(c => `<button class="m-chip orange ${shopCat===c?'active':''}" onclick="shopCat='${c}';renderShopApp()">${c}</button>`).join("")}</div>
+    <div class="card" style="padding:9px 12px;margin-bottom:8px">
+      <div class="row">
+        <div><b style="font-size:12px">🔒 隐私保密发货</b><div class="muted">${shopSecret ? "已开启：外包装隐藏商品名" : "未开启：驿站取件可能被熟人看见"}</div></div>
+        <button class="btn ${shopSecret?'olive':'red'}" style="padding:5px 10px" onclick="shopSecret=!shopSecret;renderShopApp()">${shopSecret?'已开启':'已关闭'}</button>
+      </div>
+    </div>
+    <div class="shop-grid">
+      ${list.map(p => {
+        const owned = p.type === "outfit" && (S.ownedOutfits.includes(p.outfitId) || S.orders.some(o => o.outfitId === p.outfitId));
+        const inCart = shopCart.filter(id => id === p.id).length;
+        return `<div class="prod-card">
+          <div>
+            <div class="prod-img">${p.emoji}</div>
+            <div class="prod-name" style="margin-top:6px">${p.name} ${p.sensitive?'<span class="tag danger">私密</span>':''}</div>
+            <div class="prod-desc" style="margin-top:2px">${p.desc}</div>
+          </div>
+          <div class="prod-foot">
+            <span class="prod-price">¥${p.price}</span>
+            ${owned ? '<span class="muted">已拥有</span>' : `<button class="btn orange" style="padding:5px 9px;font-size:11px" onclick="addToCart('${p.id}')">${inCart ? `已加(${inCart})` : '+ 加购'}</button>`}
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+    <div class="cart-bar">
+      <div><b style="font-size:13px">🛒 已选 ${shopCart.length} 件</b><div class="muted">合计 <b style="color:#f2551f">¥${total}</b></div></div>
+      <div style="display:flex;gap:6px">
+        ${shopCart.length ? `<button class="btn soft" onclick="shopCart=[];renderShopApp()">清空</button>` : ""}
+        <button class="btn orange" ${!shopCart.length?'disabled':''} onclick="checkoutCart()">立即下单</button>
+      </div>
+    </div>`;
+}
+
+function addToCart(id){
+  const p = SHOP_CATALOG.find(x => x.id === id); if(!p) return;
+  if(p.type === "outfit" && shopCart.includes(id)){ toast("该服饰已在购物车中"); return; }
+  shopCart.push(id); renderShopApp();
+}
+
+function checkoutCart(){
+  const items = shopCart.map(id => SHOP_CATALOG.find(x => x.id === id)).filter(Boolean);
+  const total = items.reduce((s, p) => s + p.price, 0);
+  if(S.money < total){ toast("余额不足，请删减商品或去赚钱"); return; }
+  S.money -= total; S.spentToday += total;
+  addLedger(`淘饱购物（${items.length}件）`, -total);
+  items.forEach(p => {
+    S.orders.unshift({
+      id: "ord_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+      prodId: p.id, name: p.name, type: p.type, outfitId: p.outfitId || null,
+      sensitive: p.sensitive, secret: shopSecret, status: "shipping",
+      code: "", arriveDay: S.dayCount + 1
+    });
+  });
+  shopCart = [];
+  save(); render(); renderShopApp();
+  toast(`下单成功！¥${total} 已扣款，包裹预计明日达菜鸟驿站`);
+}
+
+function renderCainiaoApp(){
+  const ready = S.orders.filter(o => o.status === "ready");
+  const shipping = S.orders.filter(o => o.status === "shipping");
+  document.getElementById("appNavRight").innerHTML = `待取 <b>${ready.length}</b> 件`;
+  document.getElementById("appBody").innerHTML = `
+    <div class="card">
+      <h4>📦 待取包裹（梅园旁菜鸟驿站）</h4>
+      ${ready.length ? ready.map(o => `
+        <div class="kv" style="align-items:center">
+          <div>
+            <div class="pickup-code">${o.code}</div>
+            <b style="font-size:12.5px">${o.name}</b>
+            <div class="muted">${o.secret ? "🔒 保密包装" : (o.sensitive ? "⚠️ 普通透明袋（有掉马风险）" : "普通纸箱")}</div>
+          </div>
+          <button class="btn orange" onclick="pickupOrder('${o.id}')">凭码取件</button>
+        </div>`).join("") : '<p class="muted">暂无待取件包裹。</p>'}
+    </div>
+    <div class="card">
+      <h4>🚚 运输中（预计次日入库）</h4>
+      ${shipping.length ? shipping.map(o => `<div class="kv"><span>${o.name}</span><span class="tag warn">运输中</span></div>`).join("") : '<p class="muted">暂无在途快递。</p>'}
+    </div>`;
+}
+
+function pickupOrder(id){
+  const idx = S.orders.findIndex(o => o.id === id); if(idx < 0) return;
+  const o = S.orders[idx];
+  S.orders.splice(idx, 1);
+  if(o.type === "outfit" && o.outfitId && !S.ownedOutfits.includes(o.outfitId)){
+    S.ownedOutfits.push(o.outfitId);
+  } else {
+    S.bag.push(o.name);
+  }
+  addMinutes(10);
+  if(o.sensitive && !o.secret && Math.random() < 0.65){
+    S.history.push({role:"system", content:`😳 尴尬掉马！你在菜鸟驿站签收「${o.name}」时因未勾选保密发货，外包装被路过的唐小果一眼瞥见了！`});
+    toast("取件成功，但未保密包装被唐小果看见了！");
+  } else {
+    toast(o.type === "outfit" ? `已签收「${o.name}」，已自动放入衣柜！` : `已签收「${o.name}」，已放入背包！`);
+  }
+  save(); render(); renderCainiaoApp();
+}
+
+function renderIdleApp(){
+  document.getElementById("appNavRight").innerHTML = `余额 <b>¥${S.money}</b>`;
+  document.getElementById("appBody").innerHTML = `
+    <div class="card">
+      <h4>♻️ 卖出我的闲置物品（即时回血）</h4>
+      ${S.bag.length ? S.bag.map((item, idx) => {
+        const ref = SHOP_CATALOG.find(p => p.name === item);
+        const sellPrice = ref ? Math.max(10, Math.round(ref.price * 0.55)) : 25;
+        return `<div class="kv" style="align-items:center"><span>${escapeHTML(item)}</span><button class="btn soft" onclick="sellBagItem(${idx},${sellPrice})">卖出 +¥${sellPrice}</button></div>`;
+      }).join("") : '<p class="muted">背包里暂无可卖的闲置物品。</p>'}
+    </div>
+    <div class="card warn-card">
+      <h4>🕶️ 匿名私信 · 高价求购</h4>
+      <p class="muted" style="margin-bottom:8px">收到一条同城匿名买家的私信：「小姐姐，出不出穿过的白袜或贴身小衣服？单件 300~800，同城闪送或快递都行，绝对保密。」</p>
+      <button class="btn red" onclick="triggerAppAI('闲置二手','我在闲置二手里点开了那条匿名高价求购贴身衣物的私信，犹豫着要不要回复对方。')">查看私信详情（AI）</button>
+    </div>`;
+}
+function sellBagItem(idx, price){
+  const item = S.bag[idx]; if(!item) return;
+  S.bag.splice(idx, 1); S.money += price;
+  addLedger(`闲置变卖：${item}`, price);
+  save(); render(); renderIdleApp();
+  toast(`已卖出「${item}」，回血 +¥${price}`);
+}
+
+/* App 路由器 */
 function openApp(type){
   const app = document.getElementById("phoneApp");
   const title = document.getElementById("appTitle");
@@ -742,170 +1009,30 @@ function openApp(type){
   document.getElementById("iosStatusBar").classList.add("dark");
   document.getElementById("phoneCloseBtn").style.display = "none";
 
-  if(type === "map"){
-    title.textContent = "地图"; selectedPlace = null; renderMapApp();
-  } else if(type === "wetalk"){
-    title.textContent = "微聊 WeTalk";
-    navRight.innerHTML = `${S.npcs.length} 位联系人`;
-    body.innerHTML = `
-      <div class="card">
-        <h4>梅园 A 栋 402 寝室群 <button class="btn soft" onclick="triggerAppAI('微聊','我打开微聊的「梅园402寝室群」，看看林知夏、苏蔓和唐小果刚才在聊什么。')">进入群聊</button></h4>
-        <p class="muted">室友日常、拼单与八卦消息</p>
-      </div>
-      <div class="card">
-        <h4>全部联系人</h4>
-        ${S.npcs.map(n => `
-          <div class="npc-row">
-            <div class="avatar">${n.emoji}</div>
-            <div style="flex:1;min-width:0">
-              <div class="row"><b style="font-size:13px">${n.name}</b><span class="tag ${n.rel>=50?'ok':'warn'}">好感 ${n.rel}</span></div>
-              <div class="muted">${n.role} · ${n.desc}</div>
-            </div>
-            <button class="btn soft" onclick="triggerAppAI('微聊','我在微聊上给${n.name}发了条消息，想聊聊近况。')">私聊</button>
-          </div>`).join("")}
-      </div>`;
+  if(type === "map"){ title.textContent = "地图"; selectedPlace = null; renderMapApp(); }
+  else if(type === "shop"){ title.textContent = "淘饱商城"; renderShopApp(); }
+  else if(type === "cainiao"){ title.textContent = "菜鸟驿站"; renderCainiaoApp(); }
+  else if(type === "idle"){ title.textContent = "闲置二手"; renderIdleApp(); }
+  else if(type === "wetalk"){
+    title.textContent = "微聊 WeTalk"; navRight.innerHTML = `${S.npcs.length} 位联系人`;
+    body.innerHTML = `<div class="card"><h4>梅园 A 栋 402 寝室群 <button class="btn soft" onclick="triggerAppAI('微聊','我打开微聊的「梅园402寝室群」，看看室友们刚才在聊什么。')">进入群聊</button></h4><p class="muted">室友日常、拼单与八卦消息</p></div><div class="card"><h4>全部联系人</h4>${S.npcs.map(n => `<div class="npc-row"><div class="avatar">${n.emoji}</div><div style="flex:1;min-width:0"><div class="row"><b style="font-size:13px">${n.name}</b><span class="tag ${n.rel>=50?'ok':'warn'}">好感 ${n.rel}</span></div><div class="muted">${n.role} · ${n.desc}</div></div><button class="btn soft" onclick="triggerAppAI('微聊','我在微聊上给${n.name}发了条消息，想聊聊近况。')">私聊</button></div>`).join("")}</div>`;
   } else if(type === "wall"){
     title.textContent = "青禾校园墙";
-    body.innerHTML = `
-      <div class="card">
-        <div class="btn-row" style="margin-top:0">
-          <button class="btn" style="flex:1" onclick="triggerAppAI('青禾校园墙','我刷新了青禾校园墙，看看今天澜江大学有哪些最新的匿名吃瓜帖、表白墙或关于我的讨论。')">🔄 刷新今日新瓜（AI）</button>
-          <button class="btn soft" onclick="triggerAppAI('青禾校园墙','我想在青禾校园墙上匿名发一条帖子。')">✍️ 匿名发帖</button>
-        </div>
-      </div>
-      ${S.wallPosts.map(p => `
-        <div class="card">
-          <h4><span class="tag warn">#${escapeHTML(p.tag)}</span> <span class="muted">${escapeHTML(p.time)}</span></h4>
-          <p style="font-size:13px;line-height:1.6">${escapeHTML(p.text)}</p>
-        </div>`).join("")}`;
-  } else if(type === "shop"){
-    title.textContent = "淘饱购物 · 闲置";
-    navRight.innerHTML = `余额 <b>¥${S.money}</b>`;
-    body.innerHTML = `
-      <div class="card">
-        <div class="row">
-          <div><b style="font-size:13px">🔒 隐私保密发货</b><div class="muted">${shopSecret ? "已开启：外包装不显示商品名" : "未开启：菜鸟驿站取件有掉马风险"}</div></div>
-          <button class="btn ${shopSecret?'olive':'red'}" onclick="shopSecret=!shopSecret;openApp('shop')">${shopSecret?'已开启':'已关闭'}</button>
-        </div>
-      </div>
-      <div class="card">
-        <h4>校园商城</h4>
-        ${SHOP_ITEMS.map((item, i) => `
-          <div class="kv" style="align-items:center">
-            <div><b>${item.name}</b> ${item.sensitive?'<span class="tag danger">私密</span>':''}<div class="muted">${item.desc}</div></div>
-            <button class="btn soft" onclick="buyItem(${i})">¥${item.price}</button>
-          </div>`).join("")}
-      </div>
-      <div class="card">
-        <h4>♻️ 闲置二手回血</h4>
-        <p class="muted" style="margin-bottom:8px">当前背包：${S.bag.join("、") || "暂无物品"}</p>
-        <div class="btn-row">
-          <button class="btn soft" onclick="triggerAppAI('闲置二手','我打开闲置二手，看看能不能把不用的衣物或闲置物品挂出去卖掉回血。')">挂出普通闲置</button>
-          <button class="btn red" onclick="triggerAppAI('闲置二手','我注意到闲置区角落有一条匿名高价求购女生贴身衣物的私信。')">查看匿名高价求购</button>
-        </div>
-      </div>`;
+    body.innerHTML = `<div class="card"><div class="btn-row" style="margin-top:0"><button class="btn" style="flex:1" onclick="triggerAppAI('青禾校园墙','我刷新了青禾校园墙，看看今天澜江大学有哪些最新的匿名吃瓜帖、表白墙或关于我的讨论。')">🔄 刷新今日新瓜</button><button class="btn soft" onclick="triggerAppAI('青禾校园墙','我想在青禾校园墙上匿名发一条帖子。')">✍️ 匿名发帖</button></div></div>${S.wallPosts.map(p => `<div class="card"><h4><span class="tag warn">#${escapeHTML(p.tag)}</span> <span class="muted">${escapeHTML(p.time)}</span></h4><p style="font-size:13px;line-height:1.6">${escapeHTML(p.text)}</p></div>`).join("")}`;
   } else if(type === "jobs"){
     title.textContent = "兼职猫";
-    body.innerHTML = `
-      <div class="card">
-        <h4>✅ 正规兼职专区（现结工资）</h4>
-        ${REGULAR_JOBS.map((j, i) => `
-          <div class="kv" style="align-items:center">
-            <div><b>${j.name}</b> <span class="tag ok">+¥${j.pay}</span><div class="muted">${j.mins}分钟 · 体力-${j.energy} · ${j.desc}</div></div>
-            <button class="btn soft" onclick="doRegularJob(${i})">去打工</button>
-          </div>`).join("")}
-      </div>
-      <div class="card grey-card">
-        <h4>🕶️ 灰色高薪专区 <span class="tag danger">高风险</span></h4>
-        <p class="muted" style="color:#94a3b8;margin-bottom:8px">报酬远高于普通兼职，但伴随底线试探与隐私风险，请谨慎抉择。</p>
-        ${GREY_JOBS.map(j => `
-          <div class="kv" style="border-color:#334155;align-items:center">
-            <div><b style="color:#fff">${j.name}</b> <span class="tag dark">${j.pay}</span><div class="muted" style="color:#94a3b8">${j.desc}</div></div>
-            <button class="btn purple" onclick="triggerAppAI('兼职猫灰色专区','我在兼职猫灰色专区点开了「${j.name}」（报酬${j.pay}），打算先联系对方了解具体要求。')">咨询</button>
-          </div>`).join("")}
-      </div>`;
+    body.innerHTML = `<div class="card"><h4>✅ 正规兼职专区（现结工资）</h4>${REGULAR_JOBS.map((j, i) => `<div class="kv" style="align-items:center"><div><b>${j.name}</b> <span class="tag ok">+¥${j.pay}</span><div class="muted">${j.mins}分钟 · 体力-${j.energy} · ${j.desc}</div></div><button class="btn soft" onclick="doRegularJob(${i})">去打工</button></div>`).join("")}</div><div class="card grey-card"><h4>🕶️ 灰色高薪专区 <span class="tag danger">高风险</span></h4>${GREY_JOBS.map(j => `<div class="kv" style="border-color:#334155;align-items:center"><div><b style="color:#fff">${j.name}</b> <span class="tag dark">${j.pay}</span><div class="muted" style="color:#94a3b8">${j.desc}</div></div><button class="btn purple" onclick="triggerAppAI('兼职猫灰色专区','我在兼职猫灰色专区点开了「${j.name}」（报酬${j.pay}），打算先联系对方了解具体要求。')">咨询</button></div>`).join("")}</div>`;
   } else if(type === "wallet"){
     title.textContent = "钱包与每日记账";
-    const crisis = getFinanceCrisis();
-    const over = S.spentToday > S.dailyBudget;
-    const pct = clamp((S.spentToday / Math.max(1, S.dailyBudget)) * 100);
-    body.innerHTML = `
-      <div class="card ${crisis.level>=2?'warn-card':''}">
-        <h4>财务风险评估 <span class="tag ${crisis.cls}">${crisis.name}</span></h4>
-        <p class="muted">${crisis.desc}</p>
-      </div>
-      <div class="card">
-        <div class="row"><span class="muted">可用余额</span><b style="font-size:24px">¥${S.money}</b></div>
-        <div class="row" style="margin-top:6px"><span class="muted">待还负债：<b class="${S.debt>0?'minus':''}">¥${S.debt}</b></span><span class="muted">月生活费：¥${S.monthlyAllowance}</span></div>
-      </div>
-      <div class="card">
-        <div class="row"><b>今日支出 ¥${S.spentToday}</b><span class="${over?'minus':'muted'}">${over ? `超支 ¥${S.spentToday - S.dailyBudget}` : `预算 ¥${S.dailyBudget}`}</span></div>
-        <div class="progress"><i style="width:${pct}%;background:${over?'var(--red)':'var(--green)'}"></i></div>
-      </div>
-      <div class="card"><h4>收支明细</h4>${S.ledger.slice(0,20).map(x=>`<div class="kv"><span>${x.date} · ${escapeHTML(x.text)}</span><b class="${x.amount>=0?'plus':'minus'}">${x.amount>=0?'+':'-'}¥${Math.abs(x.amount)}</b></div>`).join("")}</div>`;
+    const crisis = getFinanceCrisis(), over = S.spentToday > S.dailyBudget, pct = clamp((S.spentToday / Math.max(1, S.dailyBudget)) * 100);
+    body.innerHTML = `<div class="card ${crisis.level>=2?'warn-card':''}"><h4>财务风险评估 <span class="tag ${crisis.cls}">${crisis.name}</span></h4><p class="muted">${crisis.desc}</p></div><div class="card"><div class="row"><span class="muted">可用余额</span><b style="font-size:24px">¥${S.money}</b></div><div class="row" style="margin-top:6px"><span class="muted">待还负债：<b class="${S.debt>0?'minus':''}">¥${S.debt}</b></span><span class="muted">月生活费：¥${S.monthlyAllowance}</span></div></div><div class="card"><div class="row"><b>今日支出 ¥${S.spentToday}</b><span class="${over?'minus':'muted'}">${over ? `超支 ¥${S.spentToday - S.dailyBudget}` : `预算 ¥${S.dailyBudget}`}</span></div><div class="progress"><i style="width:${pct}%;background:${over?'var(--red)':'var(--green)'}"></i></div></div><div class="card"><h4>收支明细</h4>${S.ledger.slice(0,20).map(x=>`<div class="kv"><span>${x.date} · ${escapeHTML(x.text)}</span><b class="${x.amount>=0?'plus':'minus'}">${x.amount>=0?'+':'-'}¥${Math.abs(x.amount)}</b></div>`).join("")}</div>`;
   } else if(type === "loan"){
     title.textContent = "月光借贷";
-    body.innerHTML = `
-      <div class="card dark-card">
-        <small style="opacity:.8">当前待还总额（含高额周息）</small>
-        <div style="font-size:28px;font-weight:800;margin:6px 0">¥${S.debt}</div>
-        <div style="font-size:11px;opacity:.85">${S.debt > 0 ? (S.debtDueDays >= 0 ? `距离还款日还有 ${S.debtDueDays} 天` : `⚠️ 已逾期 ${Math.abs(S.debtDueDays)} 天，每日滚利 5%`) : "暂无借款 · 秒批额度 ¥500 ~ ¥5000"}</div>
-      </div>
-      <div class="card">
-        <h4>极速借款（7天期 · 周息 20%）</h4>
-        <p class="muted" style="margin-bottom:10px">¥3000 及以上需额外抵押私密照，逾期将触发强哥催收。</p>
-        <div class="grid2">
-          <button class="btn soft" onclick="takeLoan(500,false)">借 ¥500<br><small>应还 ¥600</small></button>
-          <button class="btn soft" onclick="takeLoan(1000,false)">借 ¥1000<br><small>应还 ¥1200</small></button>
-          <button class="btn purple" onclick="takeLoan(3000,true)">借 ¥3000（抵押）<br><small>应还 ¥3600</small></button>
-          <button class="btn purple" onclick="takeLoan(5000,true)">借 ¥5000（抵押）<br><small>应还 ¥6000</small></button>
-        </div>
-      </div>
-      ${S.debt > 0 ? `<div class="card"><h4>主动还款</h4><div class="btn-row"><button class="btn" onclick="repayLoan(500)">还 ¥500</button><button class="btn olive" onclick="repayLoan(S.debt)">一次性结清 ¥${S.debt}</button></div></div>` : ""}`;
+    body.innerHTML = `<div class="card dark-card"><small style="opacity:.8">当前待还总额（含高额周息）</small><div style="font-size:28px;font-weight:800;margin:6px 0">¥${S.debt}</div><div style="font-size:11px;opacity:.85">${S.debt > 0 ? (S.debtDueDays >= 0 ? `距离还款日还有 ${S.debtDueDays} 天` : `⚠️ 已逾期 ${Math.abs(S.debtDueDays)} 天，每日滚利 5%`) : "暂无借款 · 秒批额度 ¥500 ~ ¥5000"}</div></div><div class="card"><h4>极速借款（7天期 · 周息 20%）</h4><div class="grid2"><button class="btn soft" onclick="takeLoan(500,false)">借 ¥500<br><small>应还 ¥600</small></button><button class="btn soft" onclick="takeLoan(1000,false)">借 ¥1000<br><small>应还 ¥1200</small></button><button class="btn purple" onclick="takeLoan(3000,true)">借 ¥3000（抵押）<br><small>应还 ¥3600</small></button><button class="btn purple" onclick="takeLoan(5000,true)">借 ¥5000（抵押）<br><small>应还 ¥6000</small></button></div></div>${S.debt > 0 ? `<div class="card"><h4>主动还款</h4><div class="btn-row"><button class="btn" onclick="repayLoan(500)">还 ¥500</button><button class="btn olive" onclick="repayLoan(S.debt)">一次性结清 ¥${S.debt}</button></div></div>` : ""}`;
   } else if(type === "study"){
     title.textContent = "澜大教务系统";
-    const avg = Math.round(S.courses.reduce((a,b)=>a+b.score,0) / Math.max(1, S.courses.length));
-    const failCount = S.courses.filter(c => c.score < 60).length;
-    body.innerHTML = `
-      <div class="card ${failCount>0?'warn-card':''}">
-        <h4>${S.department} · 大一上 <span class="tag ${failCount>0?'danger':(avg>=85?'ok':'warn')}">${failCount>0?`${failCount}科挂科预警`:`均分 ${avg}`}</span></h4>
-        <p class="muted">总评 = 平时分(40%) + 期末(60%)。低于 60 分即挂科，无缘国家奖学金。</p>
-      </div>
-      ${S.courses.map((c, idx) => `
-        <div class="card">
-          <h4>${c.name} <span class="tag ${c.score<60?'danger':(c.score>=80?'ok':'warn')}">平时分 ${c.score}</span></h4>
-          <div class="muted">${c.day} · ${c.room} · 缺勤 ${c.absent} 次</div>
-          <div class="progress"><i style="width:${c.score}%;background:${c.score<60?'var(--red)':'var(--blue)'}"></i></div>
-          <div class="btn-row"><button class="btn soft" onclick="attendCourse(${idx})">去上课/复习（+4平时分）</button></div>
-        </div>`).join("")}`;
-  } else if(type === "health"){
-    const cyc = getCycleInfo();
-    const p = S.priv;
-    title.textContent = "健康与私密档案";
-    body.innerHTML = `
-      <div class="card">
-        <h4>🌸 生理周期：第 ${S.cycleDay} / 28 天 <span class="tag ${S.cycleDay>=12&&S.cycleDay<=17?'danger':(S.cycleDay<=5?'warn':'ok')}">${cyc.phase}</span></h4>
-        <p class="muted">${cyc.desc}</p>
-      </div>
-      <div class="card">
-        <h4>⚖️ 心理天平</h4>
-        <div class="row"><span class="muted">纯真度 ${S.purity}%</span><span class="muted">沉沦度 ${100-S.purity}%</span></div>
-        <div class="progress"><i style="width:${S.purity}%;background:linear-gradient(90deg,#3478f6,#ec4899)"></i></div>
-      </div>
-      <div class="card">
-        <details open>
-          <summary>🔒 私密记录面板（点击折叠/展开） <span>▾</span></summary>
-          <div style="margin-top:10px">
-            <div class="kv"><span class="muted">初始状态</span><b>${p.virgin ? "是（白纸）" : "否"}</b></div>
-            <div class="kv"><span class="muted">初次对象</span><b>${escapeHTML(p.firstPartner)}</b></div>
-            <div class="kv"><span class="muted">初次情境</span><b>${escapeHTML(p.firstContext)}</b></div>
-            <div class="kv"><span class="muted">当前明确关系</span><b>${escapeHTML(p.currentPartner)}</b></div>
-            <div class="kv"><span class="muted">特殊痕迹</span><b>${escapeHTML(p.marks)}</b></div>
-            <div class="kv"><span class="muted">当前健康</span><b class="${p.healthStatus==='完全健康'?'plus':'minus'}">${escapeHTML(p.healthStatus)}</b></div>
-            <div class="kv"><span class="muted">分类累计次数</span><b>口:${p.counts.oral} / 阴:${p.counts.vaginal} / 肛:${p.counts.anal} / 无套:${p.counts.unprotected} / 内射:${p.counts.creampie}</b></div>
-          </div>
-        </details>
-      </div>`;
+    const avg = Math.round(S.courses.reduce((a,b)=>a+b.score,0) / Math.max(1, S.courses.length)), failCount = S.courses.filter(c => c.score < 60).length;
+    body.innerHTML = `<div class="card ${failCount>0?'warn-card':''}"><h4>${S.department} · 大一上 <span class="tag ${failCount>0?'danger':(avg>=85?'ok':'warn')}">${failCount>0?`${failCount}科挂科预警`:`均分 ${avg}`}</span></h4><p class="muted">总评 = 平时分(40%) + 期末(60%)。低于 60 分即挂科。</p></div>${S.courses.map((c, idx) => `<div class="card"><h4>${c.name} <span class="tag ${c.score<60?'danger':(c.score>=80?'ok':'warn')}">平时分 ${c.score}</span></h4><div class="muted">${c.day} · ${c.room} · 缺勤 ${c.absent} 次</div><div class="progress"><i style="width:${c.score}%;background:${c.score<60?'var(--red)':'var(--brand)'}"></i></div><div class="btn-row"><button class="btn soft" onclick="attendCourse(${idx})">去上课/复习（+4平时分）</button></div></div>`).join("")}`;
   } else if(type === "memo"){
     title.textContent = "备忘录";
     body.innerHTML = `<div class="card">${S.memos.map(m=>`<div class="kv"><span>• ${escapeHTML(m)}</span></div>`).join("")}</div>`;
@@ -913,69 +1040,42 @@ function openApp(type){
   app.classList.add("show");
 }
 
-/* 购物、打工、借贷、上课、移动 */
-function buyItem(idx){
-  const item = SHOP_ITEMS[idx]; if(!item) return;
-  if(S.money < item.price){ toast("余额不足，无法下单"); return; }
-  S.money -= item.price; S.spentToday += item.price;
-  S.bag.push(item.name);
-  addLedger(`淘饱购买：${item.name}`, -item.price);
-  save(); render(); openApp("shop");
-  const riskNote = item.sensitive && !shopSecret ? "（未勾选保密发货，取件时注意隐私！）" : "";
-  toast(`已购买 ${item.name} ${riskNote}`);
-}
 function doRegularJob(idx){
   const j = REGULAR_JOBS[idx]; if(!j) return;
   if(S.energy < j.energy){ toast("体力不足，先休息一下吧"); return; }
-  S.energy = clamp(S.energy - j.energy);
-  S.money += j.pay;
-  addLedger(`兼职收入：${j.name}`, j.pay);
-  addMinutes(j.mins);
+  S.energy = clamp(S.energy - j.energy); S.money += j.pay;
+  addLedger(`兼职收入：${j.name}`, j.pay); addMinutes(j.mins);
   closeApp(); closePhone(); save(); render();
   sendUserMessage(`我去了「${j.name}」兼职，忙了${j.mins}分钟，赚到了 ¥${j.pay}。`);
 }
 function takeLoan(amount, collateral){
   if(collateral && !confirm(`借款 ¥${amount} 需要上传个人私密抵押照，逾期后果严重。确定借款吗？`)) return;
   const totalRepay = Math.round(amount * 1.2);
-  S.money += amount; S.debt += totalRepay;
-  S.debtDueDays = S.debtDueDays > 0 ? Math.min(S.debtDueDays, 7) : 7;
+  S.money += amount; S.debt += totalRepay; S.debtDueDays = S.debtDueDays > 0 ? Math.min(S.debtDueDays, 7) : 7;
   if(collateral) S.debtCollateral = true;
-  addLedger(`月光借贷放款（应还¥${totalRepay}）`, amount);
-  save(); render(); openApp("loan");
-  toast(`已到账 ¥${amount}，当前总负债 ¥${S.debt}`);
+  addLedger(`月光借贷放款（应还¥${totalRepay}）`, amount); save(); render(); openApp("loan"); toast(`已到账 ¥${amount}`);
 }
 function repayLoan(amount){
-  const pay = Math.min(amount, S.debt);
-  if(S.money < pay){ toast("余额不足，无法还款"); return; }
-  S.money -= pay; S.debt -= pay;
-  if(S.debt === 0){ S.debtDueDays = 0; S.debtCollateral = false; }
-  addLedger("月光借贷还款", -pay);
-  save(); render(); openApp("loan");
-  toast(S.debt === 0 ? "负债已全部结清！" : `已还款 ¥${pay}`);
+  const pay = Math.min(amount, S.debt); if(S.money < pay){ toast("余额不足"); return; }
+  S.money -= pay; S.debt -= pay; if(S.debt === 0){ S.debtDueDays = 0; S.debtCollateral = false; }
+  addLedger("月光借贷还款", -pay); save(); render(); openApp("loan"); toast(S.debt === 0 ? "负债已结清！" : `已还款 ¥${pay}`);
 }
 function attendCourse(idx){
-  const c = S.courses[idx]; if(!c) return;
-  if(S.energy < 12){ toast("体力不足，先休息一下吧"); return; }
-  c.score = clamp(c.score + 4); S.energy = clamp(S.energy - 12);
-  addMinutes(90); S.location = c.room;
-  closeApp(); closePhone(); save(); render();
-  sendUserMessage(`我前往${c.room}认真上了《${c.name}》，并完成了课堂作业。`);
+  const c = S.courses[idx]; if(!c) return; if(S.energy < 12){ toast("体力不足"); return; }
+  c.score = clamp(c.score + 4); S.energy = clamp(S.energy - 12); addMinutes(90); S.location = c.room;
+  closeApp(); closePhone(); save(); render(); sendUserMessage(`我前往${c.room}认真上了《${c.name}》，并完成了课堂作业。`);
 }
 function travelTo(name){
   const p = PLACES.find(x => x.name === name); if(!p) return;
   if(S.location === p.name){ toast("你已经在这里了"); return; }
   if(S.money < p.fare){ toast("余额不足，无法支付路费"); return; }
   if(p.fare){ S.money -= p.fare; S.spentToday += p.fare; addLedger(`前往${p.name}交通费`, -p.fare); }
-  addMinutes(p.mins); S.location = p.name;
-  closeApp(); closePhone(); save(); render();
-  sendUserMessage(`我花了${p.mins}分钟${p.fare?`、车费¥${p.fare}`:""}来到了「${p.name}」。`);
+  addMinutes(p.mins); S.location = p.name; closeApp(); closePhone(); save(); render();
+  sendUserMessage(`我离开原来的地方，前往「${p.name}」。`);
 }
 
-/* 睡前结算 */
 function sleepDay(){
-  const over = S.spentToday > S.dailyBudget;
-  const crisis = getFinanceCrisis();
-  const nextCycle = (S.cycleDay % 28) + 1;
+  const over = S.spentToday > S.dailyBudget, crisis = getFinanceCrisis(), nextCycle = (S.cycleDay % 28) + 1;
   document.getElementById("sleepBody").innerHTML = `
     <div>📅 日期：<b>${S.month}月${S.day}日（${DAYS[S.weekdayIndex]}）</b></div>
     <div>💸 今日支出：<b>¥${S.spentToday}</b> ${over ? '<span class="minus">（已超预算）</span>' : '<span class="plus">（预算内）</span>'}</div>
@@ -985,14 +1085,11 @@ function sleepDay(){
   document.getElementById("sleepModal").classList.add("show");
 }
 function confirmSleep(){
-  closeModal("sleepModal");
-  advanceDayInternal();
-  S.minutes = 8 * 60; S.location = "梅园 A 栋";
+  closeModal("sleepModal"); advanceDayInternal(); S.minutes = 8 * 60; S.location = "梅园 A 栋";
   S.history.push({role:"system", content:`☀️ 新的一天开始了：${S.month}月${S.day}日 ${DAYS[S.weekdayIndex]} 08:00，体力已恢复至 ${S.energy}。`});
   save(); render(); toast(`已进入 ${S.month}月${S.day}日`);
 }
 
-/* 设置与存档 */
 function openSettings(){
   document.getElementById("cfgBaseUrl").value = CFG.baseUrl;
   document.getElementById("cfgApiKey").value = CFG.apiKey;
@@ -1011,10 +1108,7 @@ function saveSettings(){
   localStorage.setItem(CFG_KEY, JSON.stringify(CFG));
   S.playerName = document.getElementById("cfgName").value.trim() || "林晚";
   const newDept = document.getElementById("cfgDept").value;
-  if(newDept !== S.department){
-    S.department = newDept;
-    S.courses = JSON.parse(JSON.stringify(DEPT_COURSES[newDept] || DEPT_COURSES["新闻与传媒学院"]));
-  }
+  if(newDept !== S.department){ S.department = newDept; S.courses = JSON.parse(JSON.stringify(DEPT_COURSES[newDept] || DEPT_COURSES["新闻与传媒学院"])); }
   S.monthlyAllowance = clamp(document.getElementById("cfgAllow").value, 500, 20000);
   S.dailyBudget = clamp(document.getElementById("cfgBudget").value, 20, 5000);
   save(); render(); closeModal("settingsModal"); toast("配置已保存");
@@ -1029,8 +1123,7 @@ function importSave(e){
   const r = new FileReader();
   r.onload = () => {
     try{
-      const d = JSON.parse(r.result);
-      if(!d || d.version !== 1) throw new Error();
+      const d = JSON.parse(r.result); if(!d || d.version !== 1) throw new Error();
       S = {...defaultState(), ...d}; save(); render(); closeModal("settingsModal"); toast("存档导入成功");
     }catch{ toast("存档格式无效"); }
   };
